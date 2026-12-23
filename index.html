@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Steinbach &amp; Söhne — 88键物理三角钢琴</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-bleed Photorealistic 3D Grand Piano Viewport -->
+      <div id="piano-stage" aria-label="88键三角钢琴交互画布"></div>
+
+      <!-- Subtle real-camera optical lens edge vignette -->
+      <div class="lens-vignette" aria-hidden="true"></div>
+
+      <!-- Whisper-quiet Top Camera Bar -->
+      <header class="hud-top" id="hud-top">
+        <div class="hud-group glass-pill" role="tablist" aria-label="相机视角">
+          <button class="hud-btn active" data-preset="full" title="全景 88 键 (1)">88键全景</button>
+          <button class="hud-btn" data-preset="closeup" title="近景演奏特写 (2)">特写演奏</button>
+          <button class="hud-btn" data-preset="grand" title="三角钢琴全景 (3)">三角琴体</button>
+          <button class="hud-btn" data-preset="overhead" title="顶部俯拍视角 (4)">俯拍全貌</button>
+        </div>
+
+        <!-- Subtle Live Pitch & Chord Readout (illuminates gently when playing) -->
+        <div class="note-readout glass-pill" id="note-readout" aria-live="polite">
+          <span class="note-symbol" id="note-symbol">STEINBACH · 88</span>
+          <span class="note-freq" id="note-freq">A0 — C8 · 440 Hz</span>
+        </div>
+
+        <div class="hud-group glass-pill">
+          <button class="hud-btn" id="btn-labels" title="切换琴键音名显示 (N)">音名: 关</button>
+
+          <div class="demo-wrap">
+            <button class="hud-btn" id="btn-demo" title="自动演奏示范曲">
+              <span class="play-dot" id="demo-dot"></span>
+              <span id="demo-label">试听演奏</span>
+            </button>
+            <div class="demo-menu" id="demo-menu" hidden>
+              <button class="demo-item" data-demo="cocoon-rebirth">
+                <strong>破茧 · 破晓之时（原创）</strong>
+                <span>影视配乐 · 逆境破茧重生 (~3分53秒)</span>
+              </button>
+              <button class="demo-item" data-demo="astral-chronicle">
+                <strong>星穹纪元（原创）</strong>
+                <span>宏大叙事交响钢琴曲 · d小调转D大调 (~3分57秒)</span>
+              </button>
+              <button class="demo-item" data-demo="secret-jay">
+                <strong>不能说的秘密（完整版）</strong>
+                <span>周杰伦 · G大调钢琴独奏 (~4分58秒)</span>
+              </button>
+              <button class="demo-item" data-demo="rainbow-jay">
+                <strong>彩虹（完整版）</strong>
+                <span>周杰伦 · C大调钢琴独奏 (~4分40秒)</span>
+              </button>
+              <button class="demo-item" data-demo="gymnopedie">
+                <strong>Gymnopédie No. 1</strong>
+                <span>Erik Satie · 舒缓抒情</span>
+              </button>
+              <button class="demo-item" data-demo="clair-de-lune">
+                <strong>Clair de Lune</strong>
+                <span>Claude Debussy · 月光</span>
+              </button>
+              <button class="demo-item" data-demo="chromatic-88">
+                <strong>88 键全音域试音</strong>
+                <span>A0 (27.5 Hz) — C8 (4186 Hz)</span>
+              </button>
+              <button class="demo-item demo-stop" id="btn-demo-stop" hidden>
+                <strong>停止演奏</strong>
+                <span>释放所有琴键</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="volume-control" title="主音量">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <input type="range" id="volume-slider" min="0" max="100" value="88" aria-label="主音量" />
+          </label>
+
+          <button class="hud-btn icon-only" id="btn-help" title="键盘演奏与快捷说明 (?)">?</button>
+          <button class="hud-btn icon-only" id="btn-zen" title="纯净摄影模式 (M)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating restore pill when Zen Photography Mode is active -->
+      <button class="zen-restore glass-pill" id="btn-zen-restore" hidden>显示控制栏 (M)</button>
+
+      <!-- Close-Up Mode Horizontal 88-Key Scrubber (visible only in Close-Up view) -->
+      <div class="closeup-scrubber glass-pill" id="closeup-scrubber" hidden>
+        <span class="scrubber-end">A0</span>
+        <input
+          type="range"
+          id="pan-slider"
+          min="-100"
+          max="100"
+          value="0"
+          aria-label="特写视角水平移动"
+        />
+        <span class="scrubber-end">C8</span>
+      </div>
+
+      <!-- Subtle Brass Pedal Control Dock at Bottom Center -->
+      <footer class="hud-bottom" id="hud-bottom">
+        <div class="pedal-dock glass-pill" aria-label="钢琴三踏板控制">
+          <button class="pedal-btn" data-pedal="soft" id="pedal-soft" title="左踏板：弱音 Una Corda (Shift)">
+            <span class="brass-cap"></span>
+            <span class="pedal-name">弱音</span>
+          </button>
+          <button class="pedal-btn" data-pedal="sostenuto" id="pedal-sostenuto" title="中踏板：选择性延音 Sostenuto">
+            <span class="brass-cap"></span>
+            <span class="pedal-name">持音</span>
+          </button>
+          <button class="pedal-btn" data-pedal="sustain" id="pedal-sustain" title="右踏板：延音 Sustain (长按空格键，单击锁定)">
+            <span class="brass-cap"></span>
+            <span class="pedal-name">延音</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Concise Keyboard & MIDI Reference Popover -->
+      <aside class="help-popover glass-pill" id="help-popover" hidden>
+        <div class="help-head">
+          <span>演奏指南</span>
+          <button class="help-close" id="btn-help-close" aria-label="关闭">&times;</button>
+        </div>
+        <ul>
+          <li><strong>鼠标 / 触控</strong>：直接点击任意 88 个黑白键发声；按住并横向滑动可奏出滑音（Glissando）。</li>
+          <li><strong>位置力度</strong>：点击琴键靠近前缘力度饱满，靠近上方绒布位置音色轻柔。</li>
+          <li><strong>电脑键盘</strong>：白键 <code>A S D F G H J K L ; '</code>，黑键 <code>W E T Y U O P</code>；<code>Z / X</code> 切换八度（当前 <span id="octave-indicator">C4</span>）。</li>
+          <li><strong>三踏板</strong>：长按 <code>Space</code> 延音，<code>Shift</code> 弱音；也可点击底部黄铜踏板锁定/取消。</li>
+          <li><strong>外接 MIDI</strong>：<span id="midi-status">支持浏览器 Web MIDI 自动直连物理电钢。</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
