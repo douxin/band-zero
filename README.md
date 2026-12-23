@@ -6,6 +6,8 @@ Compose music with a coding agent and listen to the result in your browser. Ask 
 
 Your agent writes a multi-track score through the `band-zero` CLI. The local web app follows each save, displays a read-only piano roll, and renders the music using 27 built-in instruments. You can play and export the included pieces **without an agent, API key, or separate sound library**.
 
+![Band Zero showing the 21-track piano roll for The First Reply (Orchestral), with playback controls and WAV and MIDI export](docs/images/band-zero-score.png)
+
 [Quick start](#quick-start) · [Compose with an agent](#compose-with-an-agent) · [Export](#export) · [CLI](#cli) · [Troubleshooting](#troubleshooting)
 
 ## Quick start
