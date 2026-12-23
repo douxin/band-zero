@@ -115,7 +115,7 @@ Open *Piano Test* in the library. The three notes are now part of the saved scor
 
 ## Project files
 
-Each piece lives in `projects/<id>/score.json`. Back up the whole project folder or commit it to Git to keep revisions. Before revising an existing piece, use **… → 复制项目** (Duplicate) and give your agent the copy's ID. **删除项目** (Delete) removes the project directory from disk.
+Each score lives in `projects/<id>/score.json`. Git ignores local compositions by default. To keep a backup, copy the entire `projects/<id>/` folder outside the repository. Before revising an existing piece, use **… → 复制项目** (Duplicate) and give your agent the copy's ID. **删除项目** (Delete) removes the project directory from disk.
 
 - Use `score apply` for a complete score and `track patch` for local changes. The CLI validates each write. Tracks can share an instrument if each has a unique track ID. There is no fixed ensemble size.
 - To store your music elsewhere, set `BAND_ZERO_PROJECTS_DIR` to the same absolute path in the server and agent environments before starting them. This replaces the default library.

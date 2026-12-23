@@ -115,7 +115,7 @@ npm run band-zero -- score validate piano-test
 
 ## 作品文件
 
-每首作品的乐谱都保存在 `projects/<id>/score.json`。备份整个作品目录或提交到 Git 可以保留历史版本。想保留原作再尝试改编，先点击 **… → 复制项目**，把副本的 ID 发给 Agent。**删除项目**会删除磁盘上的对应目录。
+每首作品的乐谱都保存在 `projects/<id>/score.json`。Git 默认忽略本地作品。如需备份，请将整个 `projects/<id>/` 目录复制到仓库之外。想保留原作再尝试改编，先点击 **… → 复制项目**，把副本的 ID 发给 Agent。**删除项目**会删除磁盘上的对应目录。
 
 - **写入乐谱**　用 `score apply` 写入完整乐谱，用 `track patch` 局部修改。CLI 在写入时校验数据。编制没有固定轨数，多条音轨可以共用一种乐器，每轨使用独立 ID。
 - **更换作品目录**　在启动服务和 Agent 前，给两者设置相同的 `BAND_ZERO_PROJECTS_DIR` 环境变量，指向同一个绝对路径。该目录会替代默认作品库。

@@ -10,6 +10,10 @@ lerna-debug.log*
 # Dependencies
 node_modules
 
+# Local compositions
+/projects/*
+!/projects/.gitkeep
+
 # Build output
 dist
 dist-ssr
