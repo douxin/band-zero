@@ -1,15 +1,8 @@
-const originals = [
-  'doomsday-droplet', 'do-not-answer', 'pale-blue-horizon', 'midnight-harbor',
-  'cocoon-rebirth', 'astral-chronicle', 'secret-jay', 'rainbow-jay',
-  'gymnopedie', 'clair-de-lune', 'chromatic-88',
-];
-
 // The two locally bundled sheets each contain two columns and four rows.
 export function Cover({ id, version }: { id: string; version?: string }) {
   const base = id.replace(/(-copy(-\d+)?)+$/, '');
-  const known = originals.indexOf(base);
   const hash = [...base].reduce((v, c) => (v * 31 + c.charCodeAt(0)) >>> 0, 0);
-  const index = known < 0 ? 11 + hash % 5 : known;
+  const index = hash % 16;
   const sheet = index < 8 ? 'collection' : 'studio';
   const cell = index % 8;
   return (

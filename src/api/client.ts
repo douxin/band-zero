@@ -1,4 +1,4 @@
-import type { ProjectSummary, Score, TimeSignature } from '../shared/schema';
+import type { ProjectSummary, Score } from '../shared/schema';
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -25,26 +25,6 @@ export async function fetchProjectDetail(id: string): Promise<{ project: Score; 
   return requestJson<{ project: Score; summary: ProjectSummary }>(
     `/api/projects/${encodeURIComponent(id)}`
   );
-}
-
-export interface CreateProjectPayload {
-  id?: string;
-  title: string;
-  subtitle?: string;
-  genre?: string;
-  description?: string;
-  bpm?: number;
-  timeSignature?: TimeSignature;
-  keySignature?: string;
-}
-
-export async function createProject(
-  payload: CreateProjectPayload
-): Promise<{ project: Score; summary: ProjectSummary }> {
-  return requestJson<{ project: Score; summary: ProjectSummary }>('/api/projects', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
 }
 
 export async function renameOrUpdateProject(

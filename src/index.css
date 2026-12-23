@@ -223,3 +223,29 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 body:has(dialog[open]) { overflow: hidden }
 .cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
 .piece:hover .cover > img { transform: scale(1.03) }
+
+/* Agent instructions appear inline for an empty library and on demand thereafter. */
+.masthead .brand + .sync { margin-left: auto }
+.agent-guide { max-width: 600px; margin-inline: auto; color: var(--muted); font-size: 15px; line-height: 1.8 }
+main > .agent-guide { padding-block: clamp(40px, 11vh, 128px) 52px; text-align: center }
+.guide-roll { width: min(92%, 380px); margin: 0 auto 28px; mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent) }
+.agent-guide h1 { color: #f6f7f8; font-size: clamp(24px, 4vw, 34px); font-weight: 680; line-height: 1.4; letter-spacing: -.6px; margin-bottom: 12px }
+.agent-guide strong, .agent-guide code { color: #e8ebef }
+.agent-guide code { font-size: .9em }
+.guide-example { text-align: left; background: var(--panel); border: 1px solid var(--stroke); border-radius: 16px; padding: 18px 22px 21px; margin: 26px 0 18px }
+.guide-example-head { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cdd1d7; font-weight: 550; margin-bottom: 12px }
+.guide-example-head > svg { color: var(--mint) }
+.guide-example .primary { height: 34px; font-size: 13px; margin-left: auto; padding-inline: 13px }
+.guide-example p { color: #f1f2f4; user-select: text }
+.guide-example p[role="status"] { color: var(--mint); font-size: 13px; margin-top: 10px }
+.guide-note { font-size: 13px; text-wrap: pretty }
+.guide-dialog { background: #101114; border: 1px solid var(--stroke); color: inherit; margin: auto; width: min(612px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border-radius: 18px; padding: clamp(18px, 4vw, 30px) }
+.guide-dialog::backdrop { background: #040506b8; backdrop-filter: blur(6px) }
+.guide-dialog > button { position: absolute; top: 16px; right: 16px; border: 0 }
+.guide-dialog h1 { font-size: 22px; padding-right: 40px }
+@media (max-width: 600px) {
+  .agent-guide { font-size: 14px }
+  main > .agent-guide { padding-block: 42px 32px }
+  .guide-example { padding: 15px 16px 17px; margin-block: 20px 16px }
+  .masthead .outline-btn { padding-inline: 9px }
+}

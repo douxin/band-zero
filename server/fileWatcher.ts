@@ -37,11 +37,11 @@ export class ProjectFileWatcher {
     }
   }
 
-  private async watch(usePolling: boolean): Promise<void> {
+  private async watch(usePolling: boolean, previous?: ReturnType<FSWatcher['getWatched']>): Promise<void> {
     this.watcher = chokidar.watch(this.projectsDir, {
       usePolling,
       interval: 150,
-      ignoreInitial: true,
+      ignoreInitial: !previous,
       depth: 2,
       ignored: (filePath: string) => {
         const base = path.basename(filePath);
@@ -71,7 +71,11 @@ export class ProjectFileWatcher {
       });
     };
 
-    this.watcher.on('add', (fp) => handleFileEvent('project:created', fp));
+    this.watcher.on('add', (fp) => {
+      // On failover, include scores saved during the switch, but skip existing files.
+      if (previous?.[path.dirname(fp)]?.includes(path.basename(fp))) return;
+      handleFileEvent('project:created', fp);
+    });
     this.watcher.on('change', (fp) => handleFileEvent('project:updated', fp));
     this.watcher.on('unlink', (fp) => handleFileEvent('project:deleted', fp));
     this.watcher.on('unlinkDir', (dirPath) => {
@@ -85,13 +89,25 @@ export class ProjectFileWatcher {
         timestamp: new Date().toISOString(),
       });
     });
-    const ready = once(this.watcher, 'ready');
-    // Multiple native handles may fail at once while switching to polling.
-    this.watcher.on('error', error => {
+    const watcher = this.watcher;
+    const ready = once(watcher, 'ready');
+    let started = false;
+    watcher.on('error', error => {
       const code = (error as NodeJS.ErrnoException).code;
-      if (code !== 'EMFILE' && code !== 'ENOSPC') console.error('Project watcher:', error);
+      if (usePolling || (code !== 'EMFILE' && code !== 'ENOSPC')) {
+        console.error('Project watcher:', error);
+        return;
+      }
+      // Native handles can fail after ready, even before the first score is saved.
+      // Startup failures are handled by start(). Switch only once per watcher.
+      if (!started || this.watcher !== watcher || watcher.closed) return;
+      const snapshot = watcher.getWatched();
+      void watcher.close().catch(err => console.error('Closing project watcher:', err));
+      void this.watch(true, snapshot).catch(err => console.error('Project polling unavailable:', err));
     });
     await ready;
+    previous = undefined;
+    started = true;
   }
 
   public subscribe(listener: EventListener): () => void {

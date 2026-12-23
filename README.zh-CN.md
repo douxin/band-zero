@@ -4,7 +4,7 @@
 
 用自然语言告诉编程 Agent 你想听什么，在浏览器里试听它写出的音乐。你可以从一段钢琴独奏开始，逐步扩展成交响乐，也可以只改某个声部的四个小节。
 
-Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显示只读的多轨钢琴卷帘谱，并用内置的 27 种乐器合成音乐。**试听和导出仓库里的示例作品，无需安装 Agent、配置 API Key 或额外下载音色库。**
+Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显示只读多轨钢琴卷帘谱，并用内置的 27 种乐器合成音乐。**作品库初始为空，截图仅展示创作后的界面。**
 
 ![Band Zero《第一句回音 · 交响版》的 21 轨钢琴卷帘谱、播放控件及 WAV 和 MIDI 导出按钮](docs/images/band-zero-score.png)
 
@@ -23,9 +23,9 @@ Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显�
    ```
 
 3. 保持终端运行，打开 [http://127.0.0.1:5173](http://127.0.0.1:5173)。如果 Vite 显示了其他端口，以终端输出的地址为准。
-4. 在**作品库**搜索 `first-reply`，点击《第一句回音 · The First Reply》的**标题**进入谱面，按**空格键**播放。再打开《第一句回音 · 交响版》（`first-reply-orchestral`），听听同一个主题扩展到 21 轨后有哪些变化。
+4. 用 **pi、Codex** 等 Agent 打开同一份仓库的根目录（包含 `AGENTS.md`）。点击网页上的**复制指令**，粘贴到 Agent 对话框并发送，或使用[下方的创作示例](#用-agent-创作)。
 
-点击作品卡片上的播放按钮可以直接试听。进入谱面后，按**空格键**播放或暂停，按 **Esc** 停止并回到起点，点击**全曲**查看整首作品。
+Agent 保存乐谱后，作品会自动出现在作品库。点击卡片上的播放按钮试听，或点击标题进入谱面。按**空格键**播放或暂停，按 **Esc** 停止并回到起点，点击**全曲**查看整首作品。
 
 在终端按 **Ctrl+C** 可以停止服务。下次使用时，在同一目录运行 `npm run dev` 即可。
 
@@ -43,7 +43,7 @@ Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显�
 新建作品《夜行列车》，项目 ID 为 night-train。
 如果这个 ID 已存在，请停止操作，保留原作品。
 
-写一首 16 小节的曲子，4/4 拍，80 BPM，D 小调。
+写一首 16 小节的曲子，4/4 拍，80 BPM，D 小调。钢琴轨道 ID 用 piano。
 钢琴先奏出一个短小的动机，第 5–8 小节让大提琴回应。
 第 9–12 小节让两个声部合奏，最后一句留给钢琴独奏。
 保存乐谱，运行 score validate，告诉我项目 ID 和校验警告。
@@ -61,7 +61,7 @@ Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显�
 
 页面显示**已同步**时，Agent 保存后谱面会自动更新。如果更新时正在播放，请再次点击播放，试听新版本。
 
-你也可以先在作品库点击**新建项目**。新建的是空白乐谱，页面上有一段包含项目 ID 的示例指令。复制后补充创作要求，发给 Agent，让它在这个已有项目中谱曲。
+作品库中已有作品时，点击顶部的**创作指南**可以再次查看并复制示例指令。
 
 ## 导出作品
 
@@ -76,15 +76,20 @@ MIDI 的实际音色取决于播放软件。大型编曲可能使用多个 MIDI 
 
 ## 命令行工具
 
-在仓库根目录另开一个终端，通过 `npm run band-zero -- <命令>` 或 `npx band-zero <命令>` 调用 CLI。以下命令只查看或校验示例作品，不会修改乐谱。
+在仓库根目录另开一个终端，通过 `npm run band-zero -- <命令>` 或 `npx band-zero <命令>` 调用 CLI。作品库为空时，也可以运行以下命令。
 
 ```sh
 npm run band-zero -- help
 npm run band-zero -- project list
 npm run band-zero -- instruments
-npm run band-zero -- score summary first-reply
-npm run band-zero -- score inspect first-reply --track question --bars 1-4
-npm run --silent band-zero -- score validate first-reply --json
+```
+
+创作《夜行列车》后，可用以下命令检查乐谱。如果项目 ID 不同，请替换 `night-train`。用 `score summary` 中列出的音轨 ID 替换 `piano`。
+
+```sh
+npm run band-zero -- score summary night-train
+npm run band-zero -- score inspect night-train --track piano --bars 1-4
+npm run --silent band-zero -- score validate night-train --json
 ```
 
 加上 `--json` 可以获得结构化输出，使用 `npm run --silent` 可以隐藏 npm 自身的提示信息。小节从 1 开始编号，范围包含首尾小节。音符位置从全曲第 0 拍开始计算，以四分音符为一拍。例如，4/4 拍的第 5 小节从第 16 拍开始。
@@ -116,7 +121,7 @@ npm run band-zero -- score validate piano-test
 
 ## 作品文件
 
-每首作品的乐谱都保存在 `projects/<id>/score.json`。备份整个作品目录或提交到 Git 可以保留历史版本。想在示例上试改，先点击 **… → 复制项目**，把副本的 ID 发给 Agent。**删除项目**会删除磁盘上的对应目录。
+每首作品的乐谱都保存在 `projects/<id>/score.json`。备份整个作品目录或提交到 Git 可以保留历史版本。想保留原作再尝试改编，先点击 **… → 复制项目**，把副本的 ID 发给 Agent。**删除项目**会删除磁盘上的对应目录。
 
 - **写入乐谱**　用 `score apply` 写入完整乐谱，用 `track patch` 局部修改。CLI 在写入时校验数据。编制没有固定轨数，多条音轨可以共用一种乐器，每轨使用独立 ID。
 - **更换作品目录**　在启动服务和 Agent 前，给两者设置相同的 `BAND_ZERO_PROJECTS_DIR` 环境变量，指向同一个绝对路径。该目录会替代默认作品库。
@@ -127,7 +132,7 @@ npm run band-zero -- score validate piano-test
 | 遇到的情况 | 排查方法 |
 | --- | --- |
 | 安装或启动失败 | 用 `node -v` 和 `npm -v` 检查版本。在包含锁文件的仓库根目录执行 `npm ci`，确保没有跳过开发依赖。 |
-| 播放和导出按钮不可用 | 当前项目还没有音符。可以先打开 `first-reply` 测试播放，或让 Agent 写入乐谱并校验。 |
+| 播放和导出按钮不可用 | 当前项目还没有音符。将谱面页的指令发给 Agent，让它为该项目写入乐谱并校验。 |
 | 找不到刚保存的作品 | 在 Agent 的终端执行 `npm run band-zero -- project list`。核对工作目录、`BAND_ZERO_PROJECTS_DIR` 和网页搜索条件。如果一直显示**重连中**，重启服务后刷新页面。 |
 | 采样乐器加载失败 | 确认 `public/soundfonts/TimGM6mb.sf2` 存在，并通过本地服务地址打开网页。 |
 

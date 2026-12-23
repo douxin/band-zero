@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  type CreateProjectPayload,
-  createProject,
   deleteProjectApi,
   duplicateProjectApi,
   fetchProjects,
@@ -91,12 +89,6 @@ export function App() {
     void refreshProjects(true);
   }, [navigateToProject, refreshProjects]);
 
-  const handleCreateProject = async (payload: CreateProjectPayload) => {
-    const { project } = await createProject(payload);
-    await refreshProjects(true);
-    navigateToProject(project.id);
-  };
-
   const handleRenameProject = async (
     id: string,
     patch: { title: string; subtitle?: string; genre?: string }
@@ -139,7 +131,6 @@ export function App() {
       onRetry={() => void refreshProjects()}
       syncStatus={syncStatus}
       onOpenProject={(id) => navigateToProject(id)}
-      onCreateProject={handleCreateProject}
       onRenameProject={handleRenameProject}
       onDuplicateProject={handleDuplicateProject}
       onDeleteProject={handleDeleteProject}

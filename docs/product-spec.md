@@ -23,7 +23,7 @@
 
 | 类别 | 包含（In Scope） | 明确不做（Out of Scope） |
 | :--- | :--- | :--- |
-| **项目管理** | 项目列表总览、搜索/排序、新建空项目、重命名、复制、删除 | 多用户权限、云端同步、版本历史与一键回退 |
+| **项目管理** | 项目列表总览、搜索/排序、Agent 创作引导、重命名、复制、删除 | 多用户权限、云端同步、版本历史与一键回退 |
 | **谱面展示** | 多乐器竖向轨道排列、乐器图标、同步时间标尺、音符可视化、播放高亮、横向缩放 | 3D 乐器界面、前端音符拖拽编辑、五线谱排版编辑器 |
 | **乐器控制** | 全部交由 Agent 通过 CLI/Skill 决定（增删乐器、编配、轨级音量/声像/混响） | 前端添加/删除乐器、单轨 Mute/Solo、单轨调音台、MIDI 键盘/电脑键盘弹奏 |
 | **播放与导出** | 播放/暂停/停止、进度条拖拽（Seek）、循环播放（Loop）、全局音量、导出 `.wav`、导出 `.mid` | 实时录音、VST 插件宿主、外部音频轨导入 |
@@ -71,19 +71,7 @@ flowchart TD
 ## 3. 核心数据结构设计（Score Schema v2）
 
 ### 3.1 存储组织
-每个作品对应 `projects/` 下的一个独立目录，避免所有曲子耦合在单个大文件中：
-
-```text
-projects/
-├── cocoon-rebirth/
-│   └── score.json
-├── astral-chronicle/
-│   └── score.json
-├── secret-jay/
-│   └── score.json
-└── my-new-song/
-    └── score.json
-```
+仓库默认不附带曲目。`projects/` 下每首作品独占一个目录。例如，Agent 保存《夜行列车》后，乐谱路径为 `projects/night-train/score.json`。
 
 - 项目 ID（目录名）：`kebab-case` 唯一标识（正则 `^[a-z0-9][a-z0-9-]{0,63}$`）。
 - 写入策略：所有写入必须先写入同目录临时文件 `score.json.tmp.<pid>`，落盘后再 `fs.rename` 原子替换 `score.json`，防止前端监听器读到残缺 JSON。
@@ -273,15 +261,15 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
   - `/projects/:id` — **作品谱面与试听页（Score & Playback Studio）**
 
 ### 5.2 页面一：作品库首页（Projects Dashboard）
-- **顶部栏**：产品标识（Band Zero）、搜索框（按标题/风格/乐器筛选）、排序切换（最近更新 / 名称）、`+ 新建项目` 按钮、连接状态指示灯（显示本地同步服务已就绪）。
+- **顶部栏**显示 Band Zero 标识和同步状态。有作品时提供搜索框和「创作指南」，支持按更新时间、名称或时长排序。
 - **作品卡片网格**：每个项目展示：
   - 作品标题与副标题/风格标签（如 `City Pop`、`影视配乐`）
   - 音乐参数摘要：时长（`03:36`）、`BPM`、拍号（`4/4`）、调号（`C Major`）、小节数
   - **乐器阵容徽章组**：以精致矢量图标列表展示该作品当前包含的全部乐器（一眼看出是钢琴独奏还是五件套乐队）
   - 最后更新时间
   - **卡片操作**：点击卡片进入详情页；右上角极简菜单提供 `重命名`、`复制项目`、`删除项目`（需二次确认弹窗）。
-- **新建空白项目弹窗**：仅需填写项目标题（自动生成可编辑的 `id` slug）、可选风格/简介、初始 BPM 与拍号；创建后提示用户“可在外部 Agent 中针对项目 `<id>` 开始作曲”，并支持直接进入作品详情页等待 Agent 推送。
-- **空状态引导**：当某项目尚无轨道或全部项目为空时，给出清晰的 CLI/Agent 引导提示（展示当前项目 ID，便于直接对 Agent 下达“给 `<id>` 创作一首……”的指令）。
+- **首次创作**引导用户用 pi、Codex 等 Agent 打开同一仓库根目录，将示例指令复制到 Agent 对话框。Agent 通过 CLI 保存乐谱后，页面自动显示作品。网页不提供空项目创建表单。
+- **搜索无结果**时提示更换关键词或清空搜索。已有项目尚无音符时，详情页提供包含其项目 ID 的创作指令。
 
 ### 5.3 页面二：作品谱面与试听页（Score & Playback View）
 
@@ -398,20 +386,9 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
   - `public/assets/sheet-music.jpg`、`public/assets/studio-backdrop.jpg`（仅用于 3D 钢琴场景背景）
   - v1 专属的电脑键盘弹奏、Web MIDI 实时输入、3D 相机视角与踏板手动按钮代码
 
-### 7.2 保留与迁移的 v1 曲目（7 首 → 7 个独立项目）
-编写一次性迁移脚本，将 v1 的 `src/piano/demoPieces.ts` 中的全部 7 首现有曲目转换为标准 v2 `projects/<id>/score.json`，保留原始音乐表现力（含精确 `tempoMap` 变速曲线、段落 `sections` 与延音踏板 `controls.sustain`），迁移完成后可移除旧的 `src/piano/` 构建代码：
+### 7.2 默认作品库
 
-| 迁移后 Project ID | 作品标题 | 副标题 / 风格 | 初始轨道 | 关键特征保留 |
-| :--- | :--- | :--- | :--- | :--- |
-| `cocoon-rebirth` | 破茧 · 破晓之时（原创） | 影视配乐 · 逆境破茧重生 (c#小调转E大调) | `grand-piano` | 6 段影视配乐 Cue 段落 + 分段渐变速 `tempoMap` + 踏板 |
-| `astral-chronicle` | 星穹纪元（原创） | 原创宏大叙事交响钢琴曲 · d小调转D大调 | `grand-piano` | 6 乐章段落标记 + 62–98 BPM 动态 `tempoMap` + 尾奏渐慢 |
-| `secret-jay` | 不能说的秘密（完整版） | 周杰伦 · G大调钢琴独奏 | `grand-piano` | 完整 Intro–Outro 曲式段落 + 74 BPM + 尾奏渐慢 |
-| `rainbow-jay` | 彩虹（完整版） | 周杰伦 · C大调钢琴独奏 | `grand-piano` | 完整曲式段落 + 77 BPM + 尾奏渐慢 |
-| `gymnopedie` | Gymnopédie No. 1 | Erik Satie · 3/4 抒情小品 | `grand-piano` | 3/4 拍抒情声部与完整延音踏板 |
-| `clair-de-lune` | Clair de Lune | Claude Debussy · 印象派钢琴 | `grand-piano` | 柔和声部力度与踏板共鸣 |
-| `chromatic-88` | 88 键全音域试音 | A0 — C8 Chromatic | `grand-piano` | 全音域 88 键音准与音色回归验证基准 |
-
-> 补充：额外内置 **1 首多乐器示范乐队曲目**（包含钢琴 + 贝斯 + 鼓组 + 弦乐等 4–5 件乐器），作为 v2 多轨谱面渲染、多乐器合奏同步与导出功能的直观验收样例。
+仓库中的 `projects/` 只保留目录占位文件。首次启动和删除最后一首作品后均显示创作引导。测试使用临时目录和独立乐谱，不向用户的作品库写入示范曲。
 
 ---
 
@@ -428,14 +405,8 @@ band-zero/
 ├── docs/
 │   ├── init-idea.md                  # v1 初始想法留档
 │   └── product-spec.md               # 本文档（v2 产品设计规格）
-├── projects/                         # 所有作品的本地单一数据源（每项目一目录）
-│   ├── cocoon-rebirth/score.json
-│   ├── astral-chronicle/score.json
-│   ├── secret-jay/score.json
-│   ├── rainbow-jay/score.json
-│   ├── gymnopedie/score.json
-│   ├── clair-de-lune/score.json
-│   └── chromatic-88/score.json
+├── projects/                         # 本地作品库，默认无曲目
+│   └── .gitkeep
 ├── public/
 │   └── soundfonts/                   # 离线内置轻量 SoundFont 音色资源
 ├── cli/
@@ -462,7 +433,7 @@ band-zero/
 │   ├── components/
 │   │   ├── icons/InstrumentIcon.tsx  # 27 种乐器专属矢量 SVG 图标
 │   │   ├── layout/                   # 顶栏与通用组件
-│   │   ├── projects/                 # 项目卡片、新建/重命名/删除弹窗
+│   │   ├── projects/                 # 项目卡片、Agent 创作指南、重命名和删除弹窗
 │   │   └── score/
 │   │       ├── TransportBar.tsx      # 极简播控栏（播放/暂停/停止/Seek/Loop/音量/缩放）
 │   │       ├── TimelineRuler.tsx     # 顶部段落标签、小节标尺与点击 Seek
@@ -485,7 +456,7 @@ band-zero/
 | 阶段 | 目标与交付物 |
 | :--- | :--- |
 | **Phase 1：基础架构与 Schema** | 引入 React + Tailwind + Zod，移除 `three` 与 3D 场景；完成 `src/shared/`（Score Schema、乐器注册表、Beat↔Seconds 时间轴编译器）与 `server/`（项目 CRUD API + 文件监听 SSE）。 |
-| **Phase 2：现有曲目迁移** | 编写迁移脚本将 v1 全部 7 首钢琴曲完整无损转为 `projects/*/score.json`，并创建 1 首多乐器示范曲验证多轨结构。 |
+| **Phase 2：首次创作** | 验证空作品库、Agent 通过 CLI 保存第一首曲子、作品库自动刷新。 |
 | **Phase 3：离线多乐器音频与导出引擎** | 内置离线 SoundFont 资源；升级 v1 钢琴引擎支持精确 `audioTime` 与 `OfflineAudioContext`；实现 27 种乐器发声、Lookahead 调度器、Seek/Loop、以及 `.wav` 与 `.mid` 导出。 |
 | **Phase 4：前端只读多轨谱面与项目管理** | 完成作品库首页与作品详情页；实现 Canvas 高性能多轨只读 Piano-Roll、鼓件分槽、音名内联标注、播放高亮、缩放与 SSE 实时热更新反馈。 |
 | **Phase 5：Agent CLI 与 Skill 闭环** | 实现 `band-zero` 全套 CLI 命令与校验体检；编写 `skills/band-zero/SKILL.md` 并更新 `AGENTS.md`；端到端联调验证“Agent 创作 → 前端自动更新 → 点击播放 & 导出 → Agent 局部修改 → 前端同步更新”完整链路。 |
@@ -497,11 +468,11 @@ band-zero/
 1. **离线可用性**：断开互联网连接后启动本地应用，所有 27 种内置乐器均能正常加载、发声并完成 `.wav` 离线渲染导出，无必须依赖外部 CDN 的报错。
 2. **多乐器合奏同步**：在同时包含鼓组、贝斯、钢琴、弦乐的作品中连续播放及多次 Seek 跳转后，各乐器节奏严丝合缝，无明显漂移、爆音或音符残留（卡音）。
 3. **谱面可读性与只读约束**：
-   - 进入首页可正常浏览、创建、重命名、复制、删除项目；
+   - 进入首页可正常浏览、重命名、复制、删除项目，随时可查看 Agent 创作指南；
    - 进入任意项目后，各乐器竖向排列，左侧明确显示乐器图标与名称，右侧能清晰看出对应时间点的音符（音名/时值/鼓件）且随播放实时高亮；
    - 界面中不存在任何供人工编辑音符、增删乐器或调节单轨混音的交互控件。
 4. **Agent 端到端闭环**：
    - 通过 `band-zero` CLI 创建新项目、添加多种乐器、写入谱面并校验通过后，已打开的前端页面在 1 秒内自动同步展示新作品与全部轨道，点击播放即可发声；
    - 通过 `band-zero track patch` / `band-zero track add` / `band-zero track remove` 修改已有作品后，前端谱面与乐器列表即时更新，重新播放立即生效。
 5. **导出一致性**：任意作品导出的 `.wav` 音频可被系统播放器正常播放且内容与网页试听一致；导出的 `.mid` 可被主流 DAW / 播放器正确识别多轨乐器、速度变化与鼓组声部。
-6. **v1 作品完整性**：原有的 7 首钢琴演示曲均以独立项目形式出现在首页列表中，谱面展示与完整演奏听感不低于 v1 水准。
+6. **首次使用**：新克隆的仓库中没有默认曲目。作品库为空时提供可复制的 Agent 创作指令，隐藏搜索、排序和视图切换。

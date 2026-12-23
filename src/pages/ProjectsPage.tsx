@@ -1,18 +1,17 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowUpDown, ChevronDown, Copy, Ellipsis, LayoutGrid, List, Loader2, Music2,
-  Pause, Pencil, Play, Plus, Search, Trash2, X,
+  ArrowUpDown, BookOpen, ChevronDown, Copy, Ellipsis, LayoutGrid, List, Loader2, Music2,
+  Pause, Pencil, Play, Search, Trash2, X,
 } from 'lucide-react';
 import { Cover } from '../components/projects/Cover';
 import { usePreview } from '../hooks/usePreview';
-import type { CreateProjectPayload } from '../api/client';
+import { AgentGuide } from '../components/projects/AgentGuide';
 import type { SyncConnectionState } from '../hooks/useProjectSync';
 import { INSTRUMENT_BY_ID } from '../shared/instruments';
 import { formatClock } from '../shared/musicTheory';
 import type { ProjectSummary } from '../shared/schema';
 import { InstrumentIcon } from '../components/icons/InstrumentIcon';
 import {
-  CreateProjectModal,
   DeleteProjectModal,
   RenameProjectModal,
 } from '../components/projects/ProjectModals';
@@ -22,7 +21,6 @@ interface ProjectsPageProps {
   loading: boolean;
   syncStatus: SyncConnectionState;
   onOpenProject: (id: string) => void;
-  onCreateProject: (payload: CreateProjectPayload) => Promise<void>;
   onRenameProject: (id: string, patch: { title: string; subtitle?: string; genre?: string }) => Promise<void>;
   onDuplicateProject: (id: string) => Promise<void>;
   onDeleteProject: (id: string) => Promise<void>;
@@ -49,7 +47,7 @@ const Dynamics = memo(function Dynamics({ values }: { values: number[] }) {
 });
 
 export function ProjectsPage({
-  projects, loading, syncStatus, onOpenProject, onCreateProject, onRenameProject,
+  projects, loading, syncStatus, onOpenProject, onRenameProject,
   onDuplicateProject, onDeleteProject, loadError, onRetry,
 }: ProjectsPageProps & { loadError: string; onRetry: () => void }) {
   const [query, setQuery] = useState('');
@@ -57,7 +55,14 @@ export function ProjectsPage({
   const [list, setList] = useState(
     () => typeof window !== 'undefined' && window.localStorage.getItem('band-zero.view') === 'list'
   );
-  const [createOpen, setCreateOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const hasProjects = projects.length > 0;
+  useEffect(() => {
+    if (!hasProjects) {
+      setQuery('');
+      setGuideOpen(false);
+    }
+  }, [hasProjects]);
   const [renaming, setRenaming] = useState<ProjectSummary | null>(null);
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -125,17 +130,23 @@ export function ProjectsPage({
       <header className="masthead">
         <div className="wrap">
           <div className="brand"><img src="/band-zero.svg" alt="" />Band Zero</div>
-          <label className="search-box">
-            <Search size={18} />
-            <input type="search" value={query} onChange={e => setQuery(e.target.value)}
-              aria-label="搜索作品、曲风、调性或乐器" placeholder="搜索作品、曲风或乐器…" />
-          </label>
+          {hasProjects && (
+            <label className="search-box">
+              <Search size={18} />
+              <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+                aria-label="搜索作品、曲风、调性或乐器" placeholder="搜索作品、曲风或乐器…" />
+            </label>
+          )}
           <SyncBadge status={syncStatus} />
-          <button className="primary" onClick={() => setCreateOpen(true)}><Plus size={19} />新建项目</button>
+          {hasProjects && (
+            <button className="outline-btn" aria-haspopup="dialog" onClick={() => setGuideOpen(true)}>
+              <BookOpen size={16} />创作指南
+            </button>
+          )}
         </div>
       </header>
       <main className="wrap">
-        <div className="library-tools">
+        {hasProjects && <div className="library-tools">
           <h1>作品库</h1><span className="count">{filtered.length}</span>
           <label className="sort">
             <ArrowUpDown size={16} />
@@ -150,17 +161,16 @@ export function ProjectsPage({
           <span className="divider" />
           <button className="icon-btn" title="网格视图" aria-pressed={!list} onClick={() => changeView(false)}><LayoutGrid size={18} /></button>
           <button className="icon-btn" title="列表视图" aria-pressed={list} onClick={() => changeView(true)}><List size={20} /></button>
-        </div>
+        </div>}
 
         {loadError && <div role="alert" className="error-line">{loadError}<button onClick={onRetry}>重新加载</button></div>}
         {loading ? <div className="empty"><Loader2 className="animate-spin" />正在加载作品…</div>
-          : !filtered.length && !loadError ? (
+          : !hasProjects ? (!loadError && <AgentGuide />)
+          : !filtered.length ? (
             <div className="empty">
-              <Music2 size={32} /><h2>{query ? '没有找到匹配的作品' : '还没有作品'}</h2>
-              <p>{query ? '试试其他标题、曲风或乐器。' : '新建一个项目，再让 Agent 在仓库里为它谱曲。'}</p>
-              <button className="primary" onClick={() => query ? setQuery('') : setCreateOpen(true)}>
-                {query ? '清空搜索' : '新建项目'}
-              </button>
+              <Music2 size={32} /><h2>没有找到匹配的作品</h2>
+              <p>试试其他标题、曲风或乐器。</p>
+              <button className="primary" onClick={() => setQuery('')}>清空搜索</button>
             </div>
           ) : (
             <div className={list ? 'collection as-list' : 'collection'}>
@@ -231,7 +241,7 @@ export function ProjectsPage({
       </main>
       {(message || preview.error) && <button className="notification" role="status"
         onClick={() => { setMessage(''); preview.clearError(); }}>{preview.error || message}<X size={15} /></button>}
-      <CreateProjectModal open={createOpen} onClose={() => setCreateOpen(false)} onCreate={onCreateProject} />
+      {hasProjects && guideOpen && <AgentGuide onClose={() => setGuideOpen(false)} />}
       <RenameProjectModal project={renaming} onClose={() => setRenaming(null)} onSave={onRenameProject} />
       <DeleteProjectModal project={deleting} onClose={() => setDeleting(null)} onConfirm={onDeleteProject} />
     </div>
