@@ -1,3 +1,112 @@
+import { midiToNoteName } from './musicTheory';
+
+const KIT_DRUMS = [
+  'kick', 'snare', 'rimshot', 'clap', 'hihat_closed', 'hihat_open',
+  'tom_low', 'tom_mid', 'tom_high', 'crash', 'ride',
+] as const;
+
+export const DRUM_IDS = [...KIT_DRUMS, 'concert_bass', 'concert_crash', 'gong'] as const;
+export type DrumId = (typeof DRUM_IDS)[number];
+
+const categories = {
+  keyboard: '键盘', plucked: '弹拨', bass: '低音', percussion: '打击乐', strings: '弦乐',
+  woodwind: '木管', brass: '铜管', vocal: '人声', synth: '合成器', chinese: '中国民乐',
+};
+export type InstrumentCategory = keyof typeof categories;
+export type SynthEngineKind = 'piano-physical' | 'soundfont' | 'synth-pad' | 'synth-lead' | 'pipe-organ';
+
+function voice<Id extends string>(
+  id: Id, name: string, zhName: string, category: InstrumentCategory,
+  gmProgram: number, [minMidi, maxMidi]: [number, number], color: string,
+  [volume, pan, reverbSend]: [number, number, number], description: string,
+  options: { supportsSustain?: boolean; drumIds?: readonly DrumId[]; modeledFrom?: string; engine?: SynthEngineKind } = {},
+) {
+  const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
+  return {
+    id, name, zhName, category, categoryLabel: categories[category], gmProgram, minMidi, maxMidi,
+    rangeLabel: options.drumIds ? options.drumIds.length + ' 鼓件' : midiToNoteName(minMidi) + '–' + midiToNoteName(maxMidi),
+    isPercussion: !!options.drumIds, ...(options.drumIds && { midiChannel: 9 }),
+    color, accentBg: 'rgba(' + rgb.join(', ') + ', 0.14)', defaultMix: { volume, pan, reverbSend },
+    description, supportsSustain: false, engine: 'soundfont' as const, ...options,
+  };
+}
+
+const extraVoices = [
+  voice('pipe-organ', 'Pipe Organ', '管风琴', 'keyboard', 19, [24, 96], '#b1b5fc',
+    [0.68, 0, 0.46], '低音踏板长音、庄严的和弦与高潮。', { engine: 'pipe-organ' }),
+  voice('orchestral-bass-drum', 'Concert Bass Drum', '交响大鼓', 'percussion', 48, [36, 36], '#e68a68',
+    [0.82, 0, 0.29], '低频重击，给鼓皮的共鸣留出空间。', { drumIds: ['concert_bass'] }),
+  voice('orchestral-cymbals', 'Orchestral Cymbals', '交响钹', 'percussion', 48, [57, 57], '#f4c863',
+    [0.68, 0.18, 0.41], '对钹重音，强调全奏的起点。', { drumIds: ['concert_crash'] }),
+  voice('gong', 'Gong', '锣', 'percussion', 48, [52, 52], '#dba34f',
+    [0.68, -0.14, 0.42], '低沉的金属余响，适合段落转折。', { drumIds: ['gong'], modeledFrom: 'Chinese Cymbal + resonators' }),
+  voice('taiko', 'Taiko', '太鼓', 'percussion', 116, [36, 72], '#ed896a',
+    [0.8, 0.08, 0.23], '用不同音高交替写大鼓和小鼓的呼应。'),
+
+  // GM has no dedicated programs for these instruments. Publish the source of each approximation.
+  voice('guzheng', 'Guzheng', '古筝', 'chinese', 107, [38, 86], '#6cdac2',
+    [0.73, -0.23, 0.31], '清亮的拨弦，适合分解和弦与刮奏。', { modeledFrom: 'Koto' }),
+  voice('guqin', 'Guqin', '古琴', 'chinese', 24, [36, 79], '#67bcac',
+    [0.79, -0.08, 0.34], '低音散音与留白，适合疏朗的独奏。', { modeledFrom: 'Nylon Guitar' }),
+  voice('erhu', 'Erhu', '二胡', 'chinese', 110, [62, 93], '#df9882',
+    [0.77, 0.06, 0.31], '长弓旋律，持续音带渐入揉弦。', { modeledFrom: 'Fiddle' }),
+  voice('pipa', 'Pipa', '琵琶', 'chinese', 106, [45, 88], '#f6ae71',
+    [0.71, 0.21, 0.21], '短促弹挑，快速重复音可表现轮指。', { modeledFrom: 'Shamisen' }),
+  voice('dizi', 'Dizi', '竹笛', 'chinese', 73, [62, 98], '#55d592',
+    [0.68, -0.16, 0.28], '明亮的高音与轻巧的装饰音。', { modeledFrom: 'Flute' }),
+  voice('xiao', 'Xiao', '箫', 'chinese', 77, [55, 86], '#7cc4bd',
+    [0.72, 0.13, 0.38], '气声柔和，适合慢速长句。', { modeledFrom: 'Shakuhachi' }),
+  voice('suona', 'Suona', '唢呐', 'chinese', 111, [55, 88], '#ff936b',
+    [0.6, 0.08, 0.26], '穿透力强，适合领奏和节庆旋律。', { modeledFrom: 'Shanai' }),
+  voice('yangqin', 'Yangqin', '扬琴', 'chinese', 15, [40, 100], '#ecc38c',
+    [0.75, -0.19, 0.29], '双槌交替与清脆的分解和弦。', { modeledFrom: 'Dulcimer' }),
+
+  voice('piccolo', 'Piccolo', '短笛', 'woodwind', 72, [74, 108], '#83e7ff',
+    [0.58, 0.2, 0.26], '在长笛上方加八度，突出高潮。'),
+  voice('english-horn', 'English Horn', '英国管', 'woodwind', 69, [52, 81], '#4ec3ba',
+    [0.69, -0.16, 0.31], '偏暗的中音独奏与木管答句。'),
+  voice('bass-clarinet', 'Bass Clarinet', '低音单簧管', 'woodwind', 71, [34, 79], '#60a2d4',
+    [0.72, 0.21, 0.27], '低音旋律与弦乐间的衔接。', { modeledFrom: 'Clarinet' }),
+  voice('contrabassoon', 'Contrabassoon', '低音大管', 'woodwind', 70, [22, 58], '#729ba8',
+    [0.67, 0.26, 0.21], '加厚大管下方的低八度。', { modeledFrom: 'Bassoon' }),
+  voice('soprano-sax', 'Soprano Sax', '高音萨克斯', 'woodwind', 64, [56, 88], '#f6d57a',
+    [0.67, -0.13, 0.23], '明亮的高音独奏。'),
+  voice('alto-sax', 'Alto Sax', '中音萨克斯', 'woodwind', 65, [49, 81], '#eebe69',
+    [0.72, -0.05, 0.24], '爵士与流行主旋律。'),
+  voice('tenor-sax', 'Tenor Sax', '次中音萨克斯', 'woodwind', 66, [44, 76], '#e8ad59',
+    [0.72, 0.12, 0.25], '厚实的即兴独奏与切分节奏。'),
+  voice('baritone-sax', 'Baritone Sax', '上低音萨克斯', 'woodwind', 67, [36, 69], '#d89758',
+    [0.72, 0.21, 0.19], '萨克斯组低音线和重拍。'),
+  voice('acoustic-bass', 'Acoustic Bass', '原声贝斯', 'bass', 32, [28, 67], '#58c29f',
+    [0.84, 0, 0.1], '拨奏低音与爵士走句。'),
+  voice('jazz-piano', 'Jazz Piano', '爵士钢琴', 'keyboard', 1, [21, 108], '#7ea8ec',
+    [0.82, -0.12, 0.2], '明亮的钢琴音色，适合切分和弦与即兴。', { supportsSustain: true }),
+  voice('vibraphone', 'Vibraphone', '颤音琴', 'percussion', 11, [53, 89], '#91d4f1',
+    [0.73, 0.16, 0.29], '金属琴键的延音与和声点缀。', { supportsSustain: true }),
+  voice('distortion-guitar', 'Distortion Guitar', '失真电吉他', 'plucked', 30, [40, 88], '#ef687d',
+    [0.73, -0.28, 0.15], '强力和弦与厚重的节奏型。'),
+  voice('overdrive-guitar', 'Overdrive Guitar', '过载电吉他', 'plucked', 29, [40, 88], '#f68b80',
+    [0.76, 0.25, 0.19], '布鲁斯乐句和摇滚主奏。'),
+  voice('electronic-drum-kit', 'Electronic Drum Kit', '电子鼓组', 'percussion', 24, [36, 51], '#ee80bf',
+    [0.85, 0, 0.09], '电子底鼓、军鼓与合成嗵鼓。', { drumIds: KIT_DRUMS }),
+  voice('synth-bass', 'Synth Bass', '合成贝斯', 'synth', 38, [24, 67], '#5ccba4',
+    [0.79, 0, 0.05], '低频脉冲和电子舞曲低音线。'),
+  voice('synth-arp', 'Synth Arp', '琶音合成器', 'synth', 80, [36, 96], '#a48bf2',
+    [0.66, 0.17, 0.23], '短衰减方波，按音符逐个写入琶音。'),
+  voice('synth-fx', 'Ice Rain FX', '电子音效（冰雨）', 'synth', 96, [36, 96], '#8eafff',
+    [0.64, -0.17, 0.44], '冰雨般的颗粒音效，适合科幻氛围。'),
+  voice('music-box', 'Music Box', '八音盒', 'keyboard', 10, [60, 96], '#f0abe4',
+    [0.7, 0.09, 0.35], '高音区的童谣与回忆主题。'),
+  voice('celesta', 'Celesta', '钢片琴', 'keyboard', 8, [60, 108], '#bcdcff',
+    [0.73, -0.21, 0.34], '轻盈的键盘旋律与梦幻点缀。', { supportsSustain: true }),
+  voice('marimba', 'Marimba', '马林巴', 'percussion', 12, [36, 96], '#eab478',
+    [0.76, -0.18, 0.24], '温暖的木质律动与轮奏。'),
+  voice('xylophone', 'Xylophone', '木琴', 'percussion', 13, [65, 108], '#f4bf64',
+    [0.67, 0.2, 0.21], '清脆的快速音型与重音。'),
+  voice('accordion', 'Accordion', '手风琴', 'keyboard', 21, [41, 93], '#e4889c',
+    [0.72, 0.1, 0.22], '民谣舞曲与连贯的和弦伴奏。'),
+];
+
 export const INSTRUMENT_IDS = [
   'grand-piano',
   'electric-piano',
@@ -26,29 +135,10 @@ export const INSTRUMENT_IDS = [
   'tubular-bells',
   'glockenspiel',
   'choir',
+  ...extraVoices.map(voice => voice.id),
 ] as const;
 
 export type InstrumentId = (typeof INSTRUMENT_IDS)[number];
-
-export const DRUM_IDS = [
-  'kick',
-  'snare',
-  'rimshot',
-  'clap',
-  'hihat_closed',
-  'hihat_open',
-  'tom_low',
-  'tom_mid',
-  'tom_high',
-  'crash',
-  'ride',
-] as const;
-
-export type DrumId = (typeof DRUM_IDS)[number];
-
-export type InstrumentCategory = 'keyboard' | 'plucked' | 'bass' | 'percussion' | 'strings' | 'woodwind' | 'brass' | 'vocal' | 'synth';
-
-export type SynthEngineKind = 'piano-physical' | 'soundfont' | 'synth-pad' | 'synth-lead';
 
 export interface InstrumentSpec {
   id: InstrumentId;
@@ -56,8 +146,10 @@ export interface InstrumentSpec {
   zhName: string;
   category: InstrumentCategory;
   categoryLabel: string;
-  /** True only for unpitched drum-kit events using the GM percussion bank. */
+  /** Unpitched events use drumIds and MIDI channel 10. */
   isPercussion: boolean;
+  drumIds?: readonly DrumId[];
+  modeledFrom?: string;
   supportsSustain: boolean;
   minMidi: number;
   maxMidi: number;
@@ -184,6 +276,7 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     category: 'percussion',
     categoryLabel: '打击乐',
     isPercussion: true,
+    drumIds: KIT_DRUMS,
     supportsSustain: false,
     minMidi: 35,
     maxMidi: 59,
@@ -201,7 +294,7 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     name: 'Strings Ensemble',
     zhName: '弦乐合奏',
     category: 'strings',
-    categoryLabel: '管弦',
+    categoryLabel: '弦乐',
     isPercussion: false,
     supportsSustain: false,
     minMidi: 36,
@@ -219,7 +312,7 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     name: 'Violin',
     zhName: '独奏小提琴',
     category: 'strings',
-    categoryLabel: '管弦',
+    categoryLabel: '弦乐',
     isPercussion: false,
     supportsSustain: false,
     minMidi: 55,
@@ -237,7 +330,7 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     name: 'Cello',
     zhName: '独奏大提琴',
     category: 'strings',
-    categoryLabel: '管弦',
+    categoryLabel: '弦乐',
     isPercussion: false,
     supportsSustain: false,
     minMidi: 36,
@@ -439,6 +532,7 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     defaultMix: { volume: 0.6, pan: 0, reverbSend: 0.45 },
     description: '无词元音合唱，适合分声部长音与和声。',
   },
+  ...extraVoices,
 ];
 
 export const INSTRUMENT_BY_ID: ReadonlyMap<InstrumentId, InstrumentSpec> = new Map(
@@ -457,6 +551,9 @@ export const DRUM_REGISTRY: readonly DrumPieceSpec[] = [
   { id: 'rimshot', name: 'Side Stick', zhName: '边击', shortLabel: 'RS', midi: 37, laneOrder: 8, shape: 'diamond', color: '#fb7185' },
   { id: 'snare', name: 'Acoustic Snare', zhName: '军鼓', shortLabel: 'SD', midi: 38, laneOrder: 9, shape: 'diamond', color: '#f43f5e' },
   { id: 'kick', name: 'Bass Drum', zhName: '底鼓', shortLabel: 'BD', midi: 36, laneOrder: 10, shape: 'circle', color: '#ef4444' },
+  { id: 'concert_bass', name: 'Concert Bass Drum', zhName: '交响大鼓', shortLabel: 'CB', midi: 36, laneOrder: 11, shape: 'circle', color: '#e68a68' },
+  { id: 'concert_crash', name: 'Orchestral Cymbals', zhName: '交响钹', shortLabel: 'CY', midi: 57, laneOrder: 12, shape: 'cross', color: '#f4c863' },
+  { id: 'gong', name: 'Gong', zhName: '锣', shortLabel: 'GO', midi: 52, laneOrder: 13, shape: 'diamond', color: '#dba34f' },
 ];
 
 export const DRUM_BY_ID: ReadonlyMap<DrumId, DrumPieceSpec> = new Map(

@@ -132,11 +132,11 @@ export const ScoreSchema = z
 
       track.notes.forEach((note, nIdx) => {
         if (instSpec.isPercussion) {
-          if (!note.drum) {
+          if (!note.drum || !instSpec.drumIds?.includes(note.drum)) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
               path: ['tracks', tIdx, 'notes', nIdx, 'drum'],
-              message: `Percussion track "${track.id}" note #${nIdx} must specify a valid "drum" field`,
+              message: `Percussion track "${track.id}" note #${nIdx} must specify "drum" from: ${instSpec.drumIds?.join(', ')}`,
             });
           }
           if (note.pitch !== undefined) {

@@ -1,4 +1,4 @@
-import { INSTRUMENT_BY_ID, type InstrumentId } from '../shared/instruments';
+import { INSTRUMENT_BY_ID, type InstrumentId, type SynthEngineKind } from '../shared/instruments';
 import type { Score } from '../shared/schema';
 import { type CompiledTimeline, compileTimeline } from '../shared/timeline';
 import { PianoPhysicalEngine } from './PianoPhysicalEngine';
@@ -388,7 +388,7 @@ export class BandZeroAudioEngine {
   }
 
   private dispatchNote(
-    engineKind: 'piano-physical' | 'soundfont' | 'synth-pad' | 'synth-lead',
+    engineKind: SynthEngineKind,
     instrumentId: InstrumentId,
     output: AudioNode,
     midi: number,
@@ -400,6 +400,8 @@ export class BandZeroAudioEngine {
       this.pianoEngine.scheduleNote(output, midi, startTime, releaseTime, velocity);
     } else if (engineKind === 'soundfont' && this.soundfontEngine) {
       this.soundfontEngine.scheduleNote(output, instrumentId, midi, startTime, releaseTime, velocity);
+    } else if (engineKind === 'pipe-organ' && this.synthEngine) {
+      this.synthEngine.scheduleOrgan(output, midi, startTime, releaseTime, velocity);
     } else if (engineKind === 'synth-pad' && this.synthEngine) {
       this.synthEngine.schedulePad(output, midi, startTime, releaseTime, velocity);
     } else if (engineKind === 'synth-lead' && this.synthEngine) {

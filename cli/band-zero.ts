@@ -252,21 +252,26 @@ async function run(): Promise<void> {
   // 1. instruments
   if (cmd === 'instruments') {
     const arrangement = {
-      guide: 'skills/band-zero/SKILL.md',
+      guide: '.agents/skills/band-zero/SKILL.md',
+      catalog: 'docs/instruments.md',
       trackPolicy: 'No fixed ensemble size. Use independent parts as needed. Instruments may repeat with unique track IDs.',
-      pitchPolicy: 'Only drum-kit uses drum IDs. Use concert pitch for all other instruments, including timpani and bells.',
+      pitchPolicy: 'For isPercussion=true use drum from that instrument’s drumIds. Otherwise use concert pitch, including taiko, timpani and bells.',
     };
     const payload = { instruments: INSTRUMENT_REGISTRY, drums: DRUM_REGISTRY, arrangement };
     const lines = [
       arrangement.trackPolicy,
       arrangement.pitchPolicy,
       `Built-in Instruments (${INSTRUMENT_REGISTRY.length}):`,
-      ...INSTRUMENT_REGISTRY.map(
-        (i) =>
-          `  - ${i.id.padEnd(18)} ${i.name.padEnd(18)} (${i.zhName}) | ${i.rangeLabel.padEnd(9)} | sustain=${i.supportsSustain ? 'yes' : 'no'} | engine=${i.engine}`
-      ),
+      ...INSTRUMENT_REGISTRY.map(i => [
+        `  - ${i.id.padEnd(22)} ${i.name.padEnd(21)} (${i.zhName})`,
+        i.rangeLabel.padEnd(9),
+        `sustain=${i.supportsSustain ? 'yes' : 'no'}`,
+        `engine=${i.engine}`,
+        i.drumIds && 'drum=' + i.drumIds.join(','),
+        i.modeledFrom && 'modeled from ' + i.modeledFrom,
+      ].filter(Boolean).join(' | ')),
       '',
-      `Drum Kit Pieces (${DRUM_REGISTRY.length}, for instrument="drum-kit"):`,
+      `Drum IDs (${DRUM_REGISTRY.length}, see each instrument for allowed IDs):`,
       ...DRUM_REGISTRY.map(
         (d) => `  - ${d.id.padEnd(14)} [${d.shortLabel}] ${d.name} (${d.zhName}) | MIDI ${d.midi}`
       ),

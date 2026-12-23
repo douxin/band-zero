@@ -4,11 +4,11 @@
 
 Compose music with a coding agent and listen to the result in your browser. Ask for a piano solo, build it into an orchestral arrangement, or change just four bars of one part.
 
-Your agent writes a multi-track score through the `band-zero` CLI. The web app follows each save, displays a read-only piano roll, and renders the music with 27 built-in instruments. **The library starts empty. The screenshot shows what a finished arrangement looks like.**
+Your agent writes a multi-track score through the `band-zero` CLI. The web app follows each save, displays a read-only piano roll, and renders the music with 62 built-in instruments and sounds. **The library starts empty. The screenshot shows what a finished arrangement looks like.**
 
 ![Band Zero showing the 21-track piano roll for The First Reply (Orchestral), with playback controls and WAV and MIDI export](docs/images/band-zero-score.png)
 
-[Quick start](#quick-start) · [Compose with an agent](#compose-with-an-agent) · [Export](#export) · [CLI](#cli) · [Troubleshooting](#troubleshooting)
+[Quick start](#quick-start) · [Compose with an agent](#compose-with-an-agent) · [Instruments](#instruments) · [Export](#export) · [CLI](#cli) · [Troubleshooting](#troubleshooting)
 
 ## Quick start
 
@@ -50,6 +50,12 @@ Continue in the same conversation.
 When **已同步** (Connected) is visible, saved changes appear automatically. If a revision arrives during playback, press **Play** again to hear it.
 
 Once you have a piece, click **创作指南** (Creation guide) in the header to see the sample prompt again.
+
+## Instruments
+
+The [instrument catalog](docs/instruments.md) lists all 62 sounds by family, with English and Chinese names, CLI IDs, playable ranges, sustain support, MIDI programs and drum keys. You can ask your agent for a specific sound by name, such as pipe organ, tenor sax or guzheng.
+
+All sounds work offline. The eight Chinese instruments use processed samples of related instruments. The catalog identifies each approximation and its source. Run `npm run band-zero -- instruments --json` for the current registry and default mix settings.
 
 ## Export
 
@@ -134,4 +140,4 @@ npm run start
 
 The built app runs at [http://127.0.0.1:4173](http://127.0.0.1:4173) by default. The Node server provides project management and live updates, so serving only `dist/` on a static host such as GitHub Pages is insufficient. Keep the server local. The project API has no authentication.
 
-**Further reading** · [Agent workflow](skills/band-zero/SKILL.md) · [Score schema and CLI](skills/band-zero/references/schema-cheatsheet.md) · [Arrangement and mixing](skills/band-zero/references/arrangement-guide.md) · [Product design (Chinese)](docs/product-spec.md)
+**Further reading** · [Agent workflow](.agents/skills/band-zero/SKILL.md) · [Score schema and CLI](.agents/skills/band-zero/references/schema-cheatsheet.md) · [Arrangement and mixing](.agents/skills/band-zero/references/arrangement-guide.md) · [Product design (Chinese)](docs/product-spec.md)

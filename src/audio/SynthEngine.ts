@@ -2,7 +2,7 @@ import { midiToFrequency } from '../shared/musicTheory';
 import type { ActiveVoiceHandle } from './PianoPhysicalEngine';
 
 /**
- * Built-in Offline Web Audio Analog Synthesizer Engine for `synth-pad` and `synth-lead`.
+ * Built-in Offline Web Audio synthesizer for pads, leads and pipe organ.
  * Works identically on AudioContext and OfflineAudioContext.
  */
 export class SynthEngine {
@@ -13,6 +13,40 @@ export class SynthEngine {
   constructor(ctx: BaseAudioContext) {
     this.ctx = ctx;
     this.isOffline = typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext;
+  }
+
+  private organWave?: PeriodicWave;
+
+  public scheduleOrgan(
+    output: AudioNode, midi: number, startTime: number, releaseTime: number, velocity: number
+  ): ActiveVoiceHandle {
+    // Principal chorus: 8', 4', 2 2/3' and 2' ranks, with a quiet, slightly detuned octave.
+    const ctx = this.ctx;
+    const partials = new Float32Array([0, 1, 0.62, 0.31, 0.42, 0.09, 0.14, 0.04, 0.08]);
+    this.organWave ??= ctx.createPeriodicWave(new Float32Array(partials.length), partials);
+    const amp = ctx.createGain();
+    const end = Math.max(releaseTime, startTime + 0.07);
+    const level = 0.25 * Math.pow(velocity, 0.8);
+    amp.gain.setValueAtTime(0.0001, startTime);
+    amp.gain.linearRampToValueAtTime(level, startTime + 0.055);
+    amp.gain.setValueAtTime(level, end);
+    amp.gain.exponentialRampToValueAtTime(0.00005, end + 0.26);
+    amp.connect(output);
+    const principal = ctx.createOscillator();
+    principal.setPeriodicWave(this.organWave);
+    principal.frequency.setValueAtTime(midiToFrequency(midi), startTime);
+    principal.connect(amp);
+    const octave = ctx.createOscillator();
+    octave.frequency.setValueAtTime(midiToFrequency(midi) * 2.003, startTime);
+    const blend = ctx.createGain();
+    blend.gain.value = 0.13;
+    octave.connect(blend);
+    blend.connect(amp);
+    for (const pipe of [principal, octave]) {
+      pipe.start(startTime);
+      pipe.stop(end + 0.28);
+    }
+    return this.registerHandle([principal, octave], [amp, blend], amp);
   }
 
   public schedulePad(

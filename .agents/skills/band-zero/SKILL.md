@@ -7,7 +7,7 @@ description: Compose, arrange, inspect, and surgically revise multi-instrument d
 
 Band Zero is an **Agent-First digital band** application. Every song is a project stored as `projects/<id>/score.json` (Schema v2, beat-based). Whenever you write or patch a project via `npm run band-zero -- ...`, the open web UI automatically refreshes via SSE so the user can inspect the multi-track score and click Play.
 
-Follow `AGENTS.md` and `skills/band-zero/SKILL.md` if a local copy differs. Choose the number of tracks and instruments to fit the music. There is no fixed minimum or maximum for the ensemble. Preserve a requested solo, ensemble or track count. Compose music only by default, keeping any existing artwork unchanged.
+Follow the repository’s `AGENTS.md` and this workflow. Resolve the reference files below relative to this skill directory. Choose the number of tracks and instruments to fit the music. There is no fixed minimum or maximum for the ensemble. Preserve a requested solo, ensemble or track count. Compose music only by default, keeping any existing artwork unchanged.
 
 Use these references:
 - Schema & CLI cheat sheet: `references/schema-cheatsheet.md`
@@ -35,7 +35,7 @@ Use these references:
    - Pick `id` (`kebab-case`), `title`, `subtitle`, `genre`, `keySignature`, `bpm` (plus optional `tempoMap` for ritardando/accelerando), and `timeSignature`.
    - Define `sections` with explicit beat boundaries (e.g., 4/4 = 4 beats/bar: Intro 0–16, Verse 16–48, Chorus 48–80, Bridge 80–96, Final Chorus 96–128, Outro 128–144).
    - Read `references/arrangement-guide.md` for ensemble writing. Plan the foreground, supporting voices, registers, entrances, rests and peak of each section. Give each independently phrased part a unique track ID and a name describing its function. Several tracks can share the same instrument.
-   - Pick playable concert pitches from the live CLI registry. Only `drum-kit` uses drum names. Timpani, tubular bells and glockenspiel take pitches.
+   - Pick playable concert pitches from the live CLI registry. Use `drum` only for `isPercussion: true`, choosing from that instrument’s `drumIds`. All others, including taiko and timpani, use `pitch`. See `docs/instruments.md` at the repository root for sound sources and examples.
    - Check the busiest bars for masking, accidental unisons, competing rhythms and lost headroom. Remove redundant copies and let sections rest where their role is finished.
 3. **Generate & apply the score**:
    - Create a temporary generator script that builds the full Score v2 JSON with musical phrasing, phrase-level velocity contours (including quieter dynamics for supporting voices), tasteful humanization (`microOffsetSec` within `±0.008s`), and sustain pedal spans for piano/electric-piano.

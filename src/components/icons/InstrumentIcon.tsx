@@ -28,6 +28,8 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
   };
 
   switch (instrument) {
+    case 'jazz-piano':
+    case 'celesta':
     case 'grand-piano':
       return (
         <svg {...common}>
@@ -54,6 +56,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'pipa':
     case 'acoustic-guitar':
       return (
         <svg {...common}>
@@ -65,6 +68,8 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'overdrive-guitar':
+    case 'distortion-guitar':
     case 'electric-guitar':
       return (
         <svg {...common}>
@@ -87,6 +92,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'electronic-drum-kit':
     case 'drum-kit':
       return (
         <svg {...common}>
@@ -119,6 +125,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'acoustic-bass':
     case 'contrabass':
     case 'cello':
       return (
@@ -130,6 +137,9 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'dizi':
+    case 'xiao':
+    case 'piccolo':
     case 'flute':
       return (
         <svg {...common}>
@@ -180,6 +190,9 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
           <path d="M3 3h11l-4 6v7a2 2 0 1 0 4 0V9a3 3 0 0 1 6 0v6a7 7 0 0 1-14 0V9ZM10 12h7m-7 3h7" />
         </svg>
       );
+    case 'english-horn':
+    case 'bass-clarinet':
+    case 'suona':
     case 'oboe':
     case 'clarinet':
       return (
@@ -188,6 +201,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
           {instrument === 'clarinet' && <path d="M18 5l1 1m-6 2 3 3" />}
         </svg>
       );
+    case 'contrabassoon':
     case 'bassoon':
       return (
         <svg {...common}>
@@ -207,6 +221,9 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
           <path d="M3 3h18M5 4v17h4V4m1 0v14h4V4m1 0v11h4V4" />
         </svg>
       );
+    case 'xylophone':
+    case 'vibraphone':
+    case 'marimba':
     case 'glockenspiel':
       return (
         <svg {...common}>
@@ -220,6 +237,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
           <path d="M2 18v-3q1-2 3-2m17 5v-3q-1-2-3-2M7 13l5 2 5-2v6l-5 2-5-2ZM12 15v6" />
         </svg>
       );
+    case 'synth-fx':
     case 'synth-pad':
       return (
         <svg {...common}>
@@ -228,12 +246,80 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'synth-bass':
     case 'synth-lead':
       return (
         <svg {...common}>
           <path d="M2.5 16L7.5 7v10L13 7v10l5.5-9v8l3-3.5" />
         </svg>
       );
+
+    case 'soprano-sax':
+    case 'alto-sax':
+    case 'tenor-sax':
+    case 'baritone-sax':
+      return (
+        <svg {...common}>
+          <path d="M5 4h3q5-4 6 2l3 10a5 5 0 1 1-10 1l-1-4-2-3 7-2-1 4 1 4q1 2 2 0L11 6Q10 4 8 5H5Z" />
+          <path d="M13 9l2-.5m-1 4 2-.5" />
+        </svg>
+      );
+    case 'pipe-organ':
+      return (
+        <svg {...common}>
+          <path d="M3 18V9h3v9m1 0V5h3v13m0 0V2h4v16m0 0V5h3v13m1 0V9h3v9M2 18h20v3H2Z" />
+        </svg>
+      );
+    case 'guzheng':
+    case 'guqin':
+    case 'yangqin':
+      return (
+        <svg {...common}>
+          <path d="M5 6h14l3 12H2ZM5 10h14M4 14h16m-9-6-2 8m7-8-2 8" />
+        </svg>
+      );
+    case 'erhu':
+      return (
+        <svg {...common}>
+          <path d="M10 2v18M8 4h5M8 7h5M6 16h9v5H6zM2 15l20-5M2 15l1-2 18-5" />
+        </svg>
+      );
+    case 'taiko':
+    case 'orchestral-bass-drum':
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="12" r="8" /><circle cx="11" cy="12" r="5" />
+          <path d="m11 12 10-9M6 19l-1 2m11-2 1 2" />
+        </svg>
+      );
+    case 'gong':
+      return (
+        <svg {...common}>
+          <path d="M2 3h20M4 4v17M20 4v17M9 3v4m6-4v4" />
+          <circle cx="12" cy="13" r="6.5" /><circle cx="12" cy="13" r="2" />
+        </svg>
+      );
+    case 'orchestral-cymbals':
+      return (
+        <svg {...common}>
+          <path d="M2 11 19 5M5 19l17-6M7 9q1-5 5-2m0 10q3 3 5-2M9 2l1 2m4 16 1 2" />
+        </svg>
+      );
+    case 'music-box':
+      return (
+        <svg {...common}>
+          <path d="M3 14h16v7H3Zm2-2L3 5l14-3 2 7M9 17h4m6 1h3v-4M14 6v5" />
+          <ellipse cx="12" cy="11" rx="2" ry="1.4" />
+        </svg>
+      );
+    case 'accordion':
+      return (
+        <svg {...common}>
+          <path d="M2 5h5v14H2zM17 5h5v14h-5zM7 7l3-2 2 2 2-2 3 2M7 17l3 2 2-2 2 2 3-2M10 5v14m4-14v14M2 9h3m-3 3h3m-3 3h3" />
+        </svg>
+      );
+    case 'synth-arp':
+      return <svg {...common}><path d="M2 18h4v-5h4V8h4V3h4v15h4" /></svg>;
 
     default:
       return (

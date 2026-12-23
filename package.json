@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --import tsx --test tests/*.test.ts",
     "dev": "vite",
+    "docs:instruments": "node --import tsx cli/write-instrument-catalog.ts",
     "build": "tsc && vite build",
     "start": "node --import tsx server/standalone.ts",
     "preview": "node --import tsx server/standalone.ts",

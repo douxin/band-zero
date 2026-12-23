@@ -74,10 +74,9 @@ export function TrackLaneCanvas({
 
   const drumLanes: DrumId[] = useMemo(() => {
     if (!spec.isPercussion) return [];
-    return compiledTrack.usedDrums.length > 0
-      ? compiledTrack.usedDrums
-      : ['crash', 'hihat_closed', 'snare', 'kick'];
-  }, [compiledTrack.usedDrums, spec.isPercussion]);
+    if (compiledTrack.usedDrums.length > 0) return compiledTrack.usedDrums;
+    return spec.drumIds?.length === 1 ? [...spec.drumIds] : ['crash', 'hihat_closed', 'snare', 'kick'];
+  }, [compiledTrack.usedDrums, spec.isPercussion, spec.drumIds]);
 
   const drumLaneIndexMap = useMemo(() => {
     const map = new Map<DrumId, number>();

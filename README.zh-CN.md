@@ -4,11 +4,11 @@
 
 用自然语言告诉编程 Agent 你想听什么，在浏览器里试听它写出的音乐。你可以从一段钢琴独奏开始，逐步扩展成交响乐，也可以只改某个声部的四个小节。
 
-Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显示只读多轨钢琴卷帘谱，并用内置的 27 种乐器合成音乐。**作品库初始为空，截图仅展示创作后的界面。**
+Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显示只读多轨钢琴卷帘谱，并用内置的 62 种乐器与音色合成音乐。**作品库初始为空，截图仅展示创作后的界面。**
 
 ![Band Zero《第一句回音 · 交响版》的 21 轨钢琴卷帘谱、播放控件及 WAV 和 MIDI 导出按钮](docs/images/band-zero-score.png)
 
-[快速开始](#快速开始) · [用 Agent 创作](#用-agent-创作) · [导出作品](#导出作品) · [命令行工具](#命令行工具) · [常见问题](#常见问题)
+[快速开始](#快速开始) · [用 Agent 创作](#用-agent-创作) · [乐器与音色](#乐器与音色) · [导出作品](#导出作品) · [命令行工具](#命令行工具) · [常见问题](#常见问题)
 
 ## 快速开始
 
@@ -50,6 +50,12 @@ Agent 保存后，在作品库点击新作品的标题，打开谱面并试听�
 页面显示**已同步**时，Agent 保存后谱面会自动更新。如果更新时正在播放，请再次点击播放，试听新版本。
 
 作品库中已有作品时，点击顶部的**创作指南**可以再次查看并复制示例指令。
+
+## 乐器与音色
+
+[乐器与音色目录](docs/instruments.md)按 10 个类别列出全部 62 种音色，包含中英文名称、乐器 ID、推荐音域、延音踏板支持、MIDI 编号和鼓件映射。创作时可以直接告诉 Agent 使用哪些乐器，例如“用古筝弹分解和弦，二胡在第二段接过主旋律”。
+
+所有音色均可离线使用。8 种中国民乐使用相近采样模拟，目录中逐项标注了基础音源。运行 `npm run band-zero -- instruments --json` 可查看当前乐器清单和默认混音参数。
 
 ## 导出作品
 
@@ -134,4 +140,4 @@ npm run start
 
 构建后的服务默认运行在 [http://127.0.0.1:4173](http://127.0.0.1:4173)。作品管理和实时同步依赖 Node 服务，只把 `dist/` 部署到 GitHub Pages 等静态托管平台无法使用完整功能。项目接口没有身份验证，请仅在本机运行。
 
-**延伸阅读** · [Agent 创作流程](skills/band-zero/SKILL.md) · [乐谱格式与 CLI 速查](skills/band-zero/references/schema-cheatsheet.md) · [编曲与混音指南](skills/band-zero/references/arrangement-guide.md) · [产品设计文档](docs/product-spec.md)
+**延伸阅读** · [Agent 创作流程](.agents/skills/band-zero/SKILL.md) · [乐谱格式与 CLI 速查](.agents/skills/band-zero/references/schema-cheatsheet.md) · [编曲与混音指南](.agents/skills/band-zero/references/arrangement-guide.md) · [产品设计文档](docs/product-spec.md)

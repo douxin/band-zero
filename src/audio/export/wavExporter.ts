@@ -93,6 +93,8 @@ export async function exportScoreToWav(
           releaseTime,
           span.note.velocity
         );
+      } else if (spec.engine === 'pipe-organ') {
+        synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
       } else if (spec.engine === 'synth-pad') {
         synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
       } else if (spec.engine === 'synth-lead') {

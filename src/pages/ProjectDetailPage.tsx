@@ -277,7 +277,7 @@ export function ProjectDetailPage({
       : `${Math.round(score?.timing.bpm ?? 120)} BPM`
     : '';
 
-  const agentPromptHint = `请阅读 skills/band-zero/SKILL.md，使用 band-zero CLI 为项目 "${projectId}" 创作并保存一首多乐器作品。完成后执行 npm run band-zero -- score validate ${projectId} --json 校验乐谱。`;
+  const agentPromptHint = `请阅读 .agents/skills/band-zero/SKILL.md，使用 band-zero CLI 为项目 "${projectId}" 创作并保存一首多乐器作品。完成后执行 npm run band-zero -- score validate ${projectId} --json 校验乐谱。`;
 
   const copyHint = async () => {
     try {
