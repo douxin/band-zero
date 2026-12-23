@@ -58,6 +58,12 @@ export async function exportScoreToWav(
   const soundfontEngine = sf ? new SoundfontEngine(offlineCtx, sf) : null;
   const synthEngine = new SynthEngine(offlineCtx);
 
+  // Avoid creating thousands of future voices at once. Keep one continuous
+  // render graph so held notes, compressor state and reverb cross each boundary.
+  const batchSeconds = typeof offlineCtx.suspend === 'function' && typeof offlineCtx.resume === 'function'
+    ? 4 : totalSec;
+  const batches = Array.from({ length: Math.floor(timeline.totalSeconds / batchSeconds) + 1 }, () => [] as Array<() => void>);
+
   for (const ct of timeline.tracks) {
     const spec = INSTRUMENT_BY_ID.get(ct.track.instrument);
     if (!spec || ct.notes.length === 0) continue;
@@ -82,29 +88,42 @@ export async function exportScoreToWav(
       const startTime = LEAD_IN_SECONDS + span.note.startSec;
       const releaseTime = Math.max(startTime + 0.03, LEAD_IN_SECONDS + span.releaseSec);
 
-      if (spec.engine === 'piano-physical') {
-        pianoEngine.scheduleNote(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-      } else if (spec.engine === 'soundfont' && soundfontEngine) {
-        soundfontEngine.scheduleNote(
-          trackGain,
-          ct.track.instrument,
-          span.note.midi,
-          startTime,
-          releaseTime,
-          span.note.velocity
-        );
-      } else if (spec.engine === 'pipe-organ') {
-        synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-      } else if (spec.engine === 'synth-pad') {
-        synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-      } else if (spec.engine === 'synth-lead') {
-        synthEngine.scheduleLead(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-      }
+      const batch = Math.floor(span.note.startSec / batchSeconds);
+      batches[batch].push(() => {
+        if (spec.engine === 'piano-physical') {
+          pianoEngine.scheduleNote(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+        } else if (spec.engine === 'soundfont' && soundfontEngine) {
+          soundfontEngine.scheduleNote(
+            trackGain,
+            ct.track.instrument,
+            span.note.midi,
+            startTime,
+            releaseTime,
+            span.note.velocity
+          );
+        } else if (spec.engine === 'pipe-organ') {
+          synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+        } else if (spec.engine === 'synth-pad') {
+          synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+        } else if (spec.engine === 'synth-lead') {
+          synthEngine.scheduleLead(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+        }
+      });
     }
   }
 
+  // The lead-in keeps the next attack safely beyond the suspension quantum.
+  const checkpoints = batches.slice(1).map((batch, index) => {
+    const time = (index + 1) * batchSeconds;
+    return offlineCtx.suspend(time).then(async () => {
+      for (const schedule of batch) schedule();
+      onProgress?.('正在离线合成 WAV · ' + Math.floor(time / totalSec * 100) + '%');
+      await offlineCtx.resume();
+    });
+  });
+  for (const schedule of batches[0]) schedule();
   onProgress?.('正在离线合成 WAV 音频...');
-  const renderedBuffer = await offlineCtx.startRendering();
+  const [renderedBuffer] = await Promise.all([offlineCtx.startRendering(), ...checkpoints]);
 
   onProgress?.('正在编码 16-bit WAV 文件...');
   return encodeAudioBufferToWavBlob(renderedBuffer);

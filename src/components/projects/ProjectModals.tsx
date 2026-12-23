@@ -69,7 +69,7 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
 
   return (
     <Dialog onClose={onClose} busy={saving}>
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#191b1f] shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[var(--raised)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
           <h2 className="text-base font-semibold text-zinc-100">编辑作品信息</h2>
           <button
@@ -167,7 +167,7 @@ export function DeleteProjectModal({ project, onClose, onConfirm }: DeleteProjec
 
   return (
     <Dialog onClose={onClose} busy={deleting}>
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#191b1f] p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[var(--raised)] p-6 shadow-2xl">
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
             <AlertTriangle className="h-5 w-5" />

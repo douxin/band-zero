@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import type { Monitor, MonitorMode } from '../../audio/monitor';
 import { DRUM_BY_ID, INSTRUMENT_BY_ID } from '../../shared/instruments';
 import { beatToBarInfo, midiToNoteName } from '../../shared/musicTheory';
 import type { Score } from '../../shared/schema';
@@ -7,6 +8,10 @@ import { InstrumentIcon } from '../icons/InstrumentIcon';
 import { type HoveredNoteInfo, TrackLaneCanvas } from './TrackLaneCanvas';
 
 interface ScoreViewerProps {
+  monitor: Monitor;
+  silent: ReadonlySet<string>;
+  onMonitor: (id: string, mode: MonitorMode) => void;
+  onResetMonitor: () => void;
   score: Score;
   timeline: CompiledTimeline;
   currentTimeSec: number;
@@ -22,7 +27,7 @@ interface ScoreViewerProps {
 const RULER_HEIGHT = 48;
 
 export function ScoreViewer({
-  score,
+  score, monitor, silent, onMonitor, onResetMonitor,
   timeline,
   currentTimeSec,
   isPlaying,
@@ -33,7 +38,7 @@ export function ScoreViewer({
   onSeekSec,
 }: ScoreViewerProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [headerWidth, setHeaderWidth] = useState(200);
+  const [headerWidth, setHeaderWidth] = useState(256);
   const [height, setHeight] = useState(600);
   const [scrollLeft, setScrollLeft] = useState(0);
   const [viewportWidth, setViewportWidth] = useState(900);
@@ -48,7 +53,7 @@ export function ScoreViewer({
     if (!el) return;
 
     const update = () => {
-      const column = el.clientWidth < 650 ? 112 : el.clientWidth < 960 ? 168 : 208;
+      const column = el.clientWidth < 650 ? 132 : el.clientWidth < 960 ? 212 : 256;
       setHeaderWidth(column);
       setHeight(el.clientHeight);
       const w = Math.max(1, el.clientWidth - column);
@@ -82,6 +87,7 @@ export function ScoreViewer({
     const active = new Set<string>();
     if (!isPlaying) return active;
     for (const ct of timeline.tracks) {
+      if (silent.has(ct.track.id)) continue;
       const drums = INSTRUMENT_BY_ID.get(ct.track.instrument)?.isPercussion;
       if (ct.notes.some(n => currentTimeSec >= n.startSec &&
           currentTimeSec <= (drums ? n.startSec + 0.14 : n.endSec))) {
@@ -89,7 +95,7 @@ export function ScoreViewer({
       }
     }
     return active;
-  }, [isPlaying, timeline.tracks, currentTimeSec]);
+  }, [isPlaying, timeline.tracks, currentTimeSec, silent]);
 
   // Visible bar ticks for the top ruler
   const barTicks = useMemo(() => {
@@ -103,6 +109,7 @@ export function ScoreViewer({
 
     const list: Array<{ bar: number; x: number; showLabel: boolean }> = [];
     for (let bar = startBar; bar <= endBar && bar < timeline.totalBars; bar++) {
+      if (barPx < 7 && bar % step !== 0) continue;
       list.push({
         bar: bar + 1,
         x: bar * timeline.beatsPerBar * pxPerBeat,
@@ -124,7 +131,7 @@ export function ScoreViewer({
   };
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden bg-[#101216]">
+    <div className="relative flex flex-1 flex-col overflow-hidden bg-[#15171b]">
       <div
         ref={scrollRef}
         onWheel={e => {
@@ -138,19 +145,19 @@ export function ScoreViewer({
           {/* Sticky Top Timeline Ruler Row */}
           <div
             style={{ height: `${RULER_HEIGHT}px` }}
-            className="sticky top-0 z-30 flex border-b border-white/10 bg-[#181a1f]/95 backdrop-blur"
+            className="sticky top-0 z-30 flex border-b border-white/10 bg-[#202228]/95 backdrop-blur"
           >
             {/* Corner Sticky Cell */}
             <div
               style={{ width: `${headerWidth}px` }}
-              className="sticky left-0 z-40 flex shrink-0 items-center justify-between border-r border-white/10 bg-[#181a1f] px-3"
+              className="sticky left-0 z-40 flex shrink-0 items-center justify-between border-r border-white/10 bg-[#202228] px-3"
             >
               <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
                 乐器
               </span>
-              <span className="text-[11px] text-zinc-400">
-                只读谱面
-              </span>
+              {monitor.size ? <button className="reset-monitor" onClick={onResetMonitor} title="清除所有静音和独奏">
+                重置 M/S
+              </button> : <span className="text-[11px] text-zinc-400">只读谱面</span>}
             </div>
 
             {/* Interactive Timeline Ruler */}
@@ -161,9 +168,11 @@ export function ScoreViewer({
             >
               {/* Sections Colored Strip */}
               <div className="relative h-5 border-b border-white/6 bg-[#14161a]">
-                {(score.sections ?? []).map((sec) => {
+                {(score.sections ?? []).map((sec, index) => {
                   const left = sec.startBeat * pxPerBeat;
                   const width = Math.max(4, (sec.endBeat - sec.startBeat) * pxPerBeat);
+                  const shortName = sec.name.split(' · ')[0];
+                  const label = width < 48 ? index + 1 : width < sec.name.length * 7 + 20 ? shortName : sec.name;
                   const color = sec.color ?? '#6366f1';
                   return (
                     <div
@@ -175,10 +184,10 @@ export function ScoreViewer({
                         borderLeft: `2px solid ${color}`,
                       }}
                       title={`${sec.name} · 点击定位`}
-                      className="absolute inset-y-0 flex items-center overflow-hidden px-2"
+                      className="absolute inset-y-0 flex items-center overflow-hidden px-1"
                     >
                       <span className="truncate text-[10px] font-semibold text-zinc-200">
-                        {sec.name}
+                        {label}
                       </span>
                     </div>
                   );
@@ -218,7 +227,9 @@ export function ScoreViewer({
             {timeline.tracks.map((ct) => {
               const spec = INSTRUMENT_BY_ID.get(ct.track.instrument)!;
               const isActive = activeTrackIds.has(ct.track.id);
-              const minimum = spec.isPercussion ? Math.max(82, ct.usedDrums.length * 14) : 80;
+              const minimum = Math.max(headerWidth === 132 ? 110 : 96, ct.usedDrums.length * 14);
+              const isSilent = silent.has(ct.track.id);
+              const mode = monitor.get(ct.track.id);
               const laneHeight = Math.max(minimum, Math.floor((height - RULER_HEIGHT) / timeline.tracks.length) - 1);
 
               const rangeSummary = spec.isPercussion
@@ -229,49 +240,29 @@ export function ScoreViewer({
 
               return (
                 <div key={ct.track.id} className="flex">
-                  {/* Sticky Left Instrument Identity Column (strictly read-only, zero controls) */}
                   <div
-                    style={{ width: `${headerWidth}px`, height: `${laneHeight}px` }}
-                    className="lane-title sticky left-0 z-20 flex shrink-0 items-center gap-3 border-r border-white/10 px-4" title={ct.track.name + " · " + spec.zhName + " · " + rangeSummary}
+                    style={{ width: headerWidth, height: laneHeight, '--tone': spec.color } as CSSProperties}
+                    className={'lane-title sticky left-0 z-20 shrink-0' + (isActive ? ' sounding' : '') + (isSilent ? ' silent' : '')}
+                    title={[ct.track.name, spec.zhName, rangeSummary, ct.notes.length + ' 音符'].join(' · ')}
                   >
-                    <div
-                      style={{
-                        filter: isActive ? 'drop-shadow(0 0 7px ' + spec.color + ')' : undefined,
-                      }}
-                      className="lane-icon shrink-0"
-                    >
-                      <InstrumentIcon instrument={ct.track.instrument} size={36} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-semibold text-zinc-100">
-                          {ct.track.name}
-                        </span>
-                        {isActive && (
-                          <span
-                            style={{ backgroundColor: spec.color }}
-                            className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full"
-                          />
-                        )}
-                      </div>
-                      <div className="mt-0.5 truncate text-[11px] text-zinc-400">
-                        {spec.zhName}
-                      </div>
-                      <div className="lane-stats mt-1 flex items-center gap-2 text-[11px] text-zinc-400">
-                        <span>{rangeSummary}</span>
-                        <span>·</span>
-                        <span>{ct.notes.length} 音符</span>
-                      </div>
+                    <InstrumentIcon instrument={ct.track.instrument} size={48} />
+                    <div className="lane-name">{ct.track.name}</div>
+                    <div className="lane-spec">{spec.zhName} · {rangeSummary}</div>
+                    <div className="lane-controls">
+                      <button aria-pressed={mode === 'mute'} title={'静音 · ' + ct.track.name}
+                        aria-label={'静音 · ' + ct.track.name} onClick={() => onMonitor(ct.track.id, 'mute')}>M</button>
+                      <button aria-pressed={mode === 'solo'} title={'独奏 · ' + ct.track.name}
+                        aria-label={'独奏 · ' + ct.track.name} onClick={() => onMonitor(ct.track.id, 'solo')}>S</button>
+                      <span>{ct.notes.length} 音符</span>
                     </div>
                   </div>
 
-                  {/* Synchronized Canvas Timeline Lane */}
                   <div
-                    style={{ width: `${timelineWidthPx}px`, height: `${laneHeight}px` }}
-                    className="relative bg-[#101216]"
+                    style={{ width: timelineWidthPx, height: laneHeight }}
+                    className={'relative bg-[#15171b]' + (isSilent ? ' opacity-40' : '')}
                   >
                     <TrackLaneCanvas
+                      sections={score.sections}
                       compiledTrack={ct}
                       beatsPerBar={timeline.beatsPerBar}
                       totalBeats={timeline.totalBeats}
@@ -282,7 +273,7 @@ export function ScoreViewer({
                       scrollLeft={scrollLeft}
                       playheadBeat={playheadBeat}
                       currentTimeSec={currentTimeSec}
-                      isPlaying={isPlaying}
+                      isPlaying={isPlaying && !isSilent}
                       onHoverNote={setHovered}
                       onSeekBeat={handleSeekBeat}
                     />
@@ -322,7 +313,7 @@ function NoteTooltip({
     ? `${drumSpec.zhName} (${drumSpec.name})`
     : `${note.pitchName} · MIDI ${note.midi}`;
 
-  const left = Math.min(window.innerWidth - 230, info.clientX + 14);
+  const left = Math.max(4, Math.min(window.innerWidth - 230, info.clientX + 14));
   const top = Math.max(12, info.clientY - 76);
 
   return (

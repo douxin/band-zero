@@ -230,3 +230,36 @@ test('live and WAV paths schedule all sampled parts, retaining distinct low harp
   assert.deepEqual(AudioGraph.rates, live);
   assert.deepEqual(AudioGraph.oscillators.slice(frequencies.length), frequencies);
 });
+
+test('WAV batches keep one graph and schedule each attack once across render checkpoints', async t => {
+  localBank(t);
+  const counts: number[] = [];
+  const checkpoints: number[] = [];
+  class BatchedGraph extends AudioGraph {
+    suspend(time: number) {
+      checkpoints.push(time);
+      return Promise.resolve();
+    }
+    async resume() { counts.push(AudioGraph.rates.length); }
+    startRendering() {
+      counts.push(AudioGraph.rates.length);
+      return super.startRendering();
+    }
+  }
+  Object.defineProperty(globalThis, 'OfflineAudioContext', { configurable: true, value: BatchedGraph });
+  t.after(() => { Reflect.deleteProperty(globalThis, 'OfflineAudioContext'); });
+  AudioGraph.rates = [];
+  const score = ensemble([INSTRUMENT_BY_ID.get('violin')!]);
+  score.timing.bpm = 60;
+  score.tracks[0].notes = [
+    { pitch: 60, startBeat: 0, durationBeats: 6, velocity: .7 },
+    { pitch: 62, startBeat: 4, durationBeats: 1, velocity: .7, microOffsetSec: -.01 },
+    { pitch: 64, startBeat: 4, durationBeats: 1, velocity: .7 },
+    { pitch: 67, startBeat: 8, durationBeats: 1, velocity: .7 },
+  ];
+  const stages: string[] = [];
+  await exportScoreToWav(score, stage => stages.push(stage));
+  assert.deepEqual(checkpoints, [4, 8]);
+  assert.deepEqual(counts, [2, 3, 4]);
+  assert.equal(stages.filter(stage => stage.endsWith('%')).length, 2);
+});

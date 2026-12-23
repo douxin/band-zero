@@ -11,6 +11,7 @@ import {
 import { Cover } from '../components/projects/Cover';
 import { fetchProjectDetail } from '../api/client';
 import { BandZeroAudioEngine, type PlaybackStatus } from '../audio/BandZeroAudioEngine';
+import { silentTracks, type Monitor, type MonitorMode } from '../audio/monitor';
 import { exportScoreToMidiBlob, midiPortCount } from '../audio/export/midiExporter';
 import { exportScoreToWav } from '../audio/export/wavExporter';
 import type { ProjectSyncMessage, SyncConnectionState } from '../hooks/useProjectSync';
@@ -19,7 +20,7 @@ import type { Score } from '../shared/schema';
 import { compileTimeline } from '../shared/timeline';
 import { ScoreViewer } from '../components/score/ScoreViewer';
 import { TransportBar } from '../components/score/TransportBar';
-import { SyncBadge } from './ProjectsPage';
+import { SyncBadge } from '../components/projects/LibraryHeader';
 
 interface ProjectDetailPageProps {
   projectId: string;
@@ -55,6 +56,9 @@ export function ProjectDetailPage({
   const [playbackStatus, setPlaybackStatus] = useState<PlaybackStatus>('stopped');
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
   const [loopEnabled, setLoopEnabled] = useState(false);
+  const [monitor, setMonitor] = useState<Monitor>(() => new Map());
+  const silent = useMemo(() => silentTracks(score?.tracks ?? [], monitor), [score, monitor]);
+  const levelRef = useRef<HTMLMeterElement>(null);
   const [volume, setVolume] = useState(0.88);
   const [zoom, setZoom] = useState<number | null>(null);
   const [autoFollow, setAutoFollow] = useState(true);
@@ -111,6 +115,7 @@ export function ProjectDetailPage({
         loaded.current = project;
         const wasPlaying = engineRef.current?.getStatus() === 'playing';
         setScore(project);
+        setMonitor(new Map());
         engineRef.current?.loadScore(project);
 
         if (isLiveUpdate) {
@@ -152,9 +157,23 @@ export function ProjectDetailPage({
     }
   }, [lastSyncEvent, projectId, loadProject, onBack]);
 
+  useEffect(() => {
+    engineRef.current?.setSilentTracks(silent);
+  }, [silent]);
+
+  const toggleMonitor = useCallback((id: string, mode: MonitorMode) => {
+    setMonitor(prev => {
+      const next = new Map(prev);
+      if (next.get(id) === mode) next.delete(id);
+      else next.set(id, mode);
+      return next;
+    });
+  }, []);
+
   // 60fps smooth playhead sync while playing
   useEffect(() => {
     if (playbackStatus !== 'playing') {
+      if (levelRef.current) levelRef.current.value = 0;
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -165,6 +184,11 @@ export function ProjectDetailPage({
     const tick = () => {
       if (engineRef.current) {
         setCurrentTimeSec(engineRef.current.getCurrentTimeSec());
+        const meter = levelRef.current;
+        if (meter) {
+          const db = 20 * Math.log10(engineRef.current.readPeak());
+          meter.value = Math.max(meter.value - .035, 1 + db / 60, 0);
+        }
       }
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -214,13 +238,14 @@ export function ProjectDetailPage({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+      if (target && (target.matches('input, textarea') || target.isContentEditable ||
+        (e.code === 'Space' && target.matches('summary, button:focus-visible')))) {
         return;
       }
       if (e.code === 'Space' && !e.repeat) {
         e.preventDefault();
         handleTogglePlay();
-      } else if (e.code === 'Escape') {
+      } else if (e.code === 'Escape' && !e.defaultPrevented) {
         handleStop();
       }
     };
@@ -291,7 +316,7 @@ export function ProjectDetailPage({
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#0a0b0d] text-zinc-400">
+      <div className="flex h-screen items-center justify-center bg-[#101114] text-zinc-400">
         <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#54efb0]" />
         <span className="text-sm">正在加载作品谱面...</span>
       </div>
@@ -300,7 +325,7 @@ export function ProjectDetailPage({
 
   if (error || !score || !timeline) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#0a0b0d] p-6 text-center">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#101114] p-6 text-center">
         <p className="text-sm text-rose-300">{error || '未找到该作品'}</p>
         <button
           type="button"
@@ -321,19 +346,18 @@ export function ProjectDetailPage({
         <div className="thumbnail"><Cover id={score.id} version={coverVersion} /></div>
         <div className="identity">
           <h1 title={score.meta.subtitle}>{score.meta.title}</h1>
-          <p>{bpmDisplay}　·　{score.timing.timeSignature.numerator}/{score.timing.timeSignature.denominator}　·　{score.timing.keySignature}　·　{timeline.totalBars} 小节</p>
+          <p>{bpmDisplay}　·　{score.timing.keySignature}　·　{timeline.totalBars} 小节</p>
         </div>
         <SyncBadge status={syncStatus} />
-        <div className="exports">
-          <button disabled={!hasNotes || !!exportingWavStage} className="outline-btn" onClick={handleExportWav}>
-            {exportingWavStage ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
-            <span>{exportingWavStage ? '导出中…' : '导出 WAV'}</span>
-          </button>
-          <button disabled={!hasNotes} onClick={handleExportMidi} className="outline-btn"><Download size={16} />导出 MIDI</button>
-        </div>
       </header>
       {exportingWavStage && <div className="notification" role="status">{exportingWavStage}</div>}
       <TransportBar
+        bpm={Math.round(timeline.bpmAtBeat(currentBeat))}
+        meter={score.timing.timeSignature.numerator + '/' + score.timing.timeSignature.denominator}
+        levelRef={levelRef}
+        onExportWav={handleExportWav}
+        onExportMidi={handleExportMidi}
+        exporting={!!exportingWavStage}
         count={score.tracks.length}
         projectId={score.id}
         fit={fit}
@@ -362,7 +386,7 @@ export function ProjectDetailPage({
       {/* Main Read-Only Multi-Track Score Area */}
       {!hasNotes ? (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <div className="max-w-lg rounded-2xl border border-dashed border-white/12 bg-[#16181b] p-8">
+          <div className="max-w-lg rounded-2xl border border-dashed border-white/12 bg-[#1c1e23] p-8">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-[#54efb0]">
               <Sparkles className="h-6 w-6" />
             </div>
@@ -373,7 +397,7 @@ export function ProjectDetailPage({
               ）中打开本仓库目录并下达作曲指令，生成结果将自动同步呈现在这里。
             </p>
 
-            <div className="mt-5 rounded-xl border border-white/8 bg-[#0a0b0d] p-3 text-left">
+            <div className="mt-5 rounded-xl border border-white/8 bg-[#101114] p-3 text-left">
               <div className="flex items-center justify-between text-[11px] text-zinc-500">
                 <span className="inline-flex items-center gap-1.5">
                   <Terminal className="h-3.5 w-3.5 text-[#54efb0]" />
@@ -399,6 +423,10 @@ export function ProjectDetailPage({
         </div>
       ) : (
         <ScoreViewer
+          monitor={monitor}
+          silent={silent}
+          onMonitor={toggleMonitor}
+          onResetMonitor={() => setMonitor(new Map())}
           score={score}
           timeline={timeline}
           currentTimeSec={currentTimeSec}

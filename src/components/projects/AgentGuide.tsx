@@ -4,6 +4,7 @@ import { Check, Copy, Terminal, X } from 'lucide-react';
 const prompt = '请为一部科幻电影创作配乐。人类首次飞入太空，舷窗外的地球渐渐远去，浩瀚的星海在眼前展开。开场只听见微弱的心跳，随后让音乐层层铺开，展现宇宙的恢宏与辽阔。到高潮时，让最初的心跳化作坚定有力的节奏，传达人类面对未知时的勇气与坚韧，以及无畏探索的决心。';
 
 function GuideContent({ first }: { first: boolean }) {
+  const titleId = first ? 'first-guide-title' : 'guide-title';
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
   const example = useRef<HTMLParagraphElement>(null);
 
@@ -24,7 +25,7 @@ function GuideContent({ first }: { first: boolean }) {
   }
 
   return (
-    <section className="agent-guide" aria-labelledby="guide-title">
+    <section className="agent-guide" aria-labelledby={titleId}>
       {first && (
         <svg className="guide-roll" viewBox="0 0 400 96" fill="none" aria-hidden="true">
           <defs>
@@ -42,7 +43,7 @@ function GuideContent({ first }: { first: boolean }) {
           <path d="M185 0h14l-7 9z" fill="#54efb0" />
         </svg>
       )}
-      <h1 id="guide-title">{first ? '用 Agent 创作第一首作品' : '用 Agent 创作新作品'}</h1>
+      <h1 id={titleId}>{first ? '用 Agent 创作第一首作品' : '用 Agent 创作新作品'}</h1>
       <p>用 <strong>pi</strong>、<strong>Codex</strong> 等 Agent 打开当前 Band Zero 仓库的根目录（包含 <code>AGENTS.md</code> 的文件夹），把你的创作想法发给它。</p>
       <div className="guide-example">
         <div className="guide-example-head">
@@ -54,7 +55,7 @@ function GuideContent({ first }: { first: boolean }) {
         <p ref={example}>{prompt}</p>
         {status === 'manual' && <p role="status">请手动复制上面的指令，粘贴到 Agent 对话框。</p>}
       </div>
-      <p className="guide-note">Agent 保存乐谱后，作品会自动出现在作品库。点击标题即可查看谱面、试听或导出。</p>
+      <p className="guide-note">Agent 保存乐谱后，作品会自动出现在作品库。点击作品卡片即可查看谱面、试听或导出。</p>
     </section>
   );
 }

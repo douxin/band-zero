@@ -14,6 +14,7 @@ interface TrackPlaybackState {
   instrument: InstrumentId;
   spans: ScheduledNoteSpan[];
   nextIdx: number;
+  volume: number;
   inputNode: GainNode;
   panNode: StereoPannerNode;
   reverbSendNode: GainNode;
@@ -33,6 +34,9 @@ const START_LEAD_SEC = 0.045;
 export class BandZeroAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
+  private analyser: AnalyserNode | null = null;
+  private samples = new Float32Array(2048);
+  private silentTracks: ReadonlySet<string> = new Set();
   private dryBus: GainNode | null = null;
   private reverbBus: ConvolverNode | null = null;
   private wetReturn: GainNode | null = null;
@@ -66,6 +70,7 @@ export class BandZeroAudioEngine {
 
   public loadScore(score: Score): CompiledTimeline {
     this.stop();
+    this.silentTracks = new Set();
     this.score = score;
     this.timeline = compileTimeline(score);
     this.pauseOffsetSec = 0;
@@ -102,6 +107,30 @@ export class BandZeroAudioEngine {
     if (this.masterGain && this.ctx) {
       this.masterGain.gain.setTargetAtTime(this.masterVolume, this.ctx.currentTime, 0.02);
     }
+  }
+
+  // Monitor changes affect both the dry bus and new reverb sends, never the score.
+  public setSilentTracks(ids: ReadonlySet<string>): void {
+    this.silentTracks = ids;
+    if (!this.ctx) return;
+    for (const track of this.trackStates) {
+      const target = ids.has(track.trackId) ? 0 : track.volume;
+      track.inputNode.gain.setTargetAtTime(target, this.ctx.currentTime, .008);
+    }
+  }
+
+  // Tap the post-fader signal only when a meter is visible.
+  public readPeak(): number {
+    if (!this.ctx || !this.masterGain || this.status !== 'playing') return 0;
+    if (!this.analyser) {
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = this.samples.length;
+      this.masterGain.connect(this.analyser);
+    }
+    this.analyser.getFloatTimeDomainData(this.samples);
+    let peak = 0;
+    for (const value of this.samples) peak = Math.max(peak, Math.abs(value));
+    return peak;
   }
 
   // Unlock Web Audio inside the library click, before the asynchronous score fetch.
@@ -195,6 +224,7 @@ export class BandZeroAudioEngine {
       void this.ctx.close();
       this.ctx = null;
     }
+    this.analyser = null;
     this.pianoEngine = null;
     this.soundfontEngine = null;
     this.synthEngine = null;
@@ -269,7 +299,7 @@ export class BandZeroAudioEngine {
       const mix = ct.track.mix ?? spec.defaultMix;
 
       const inputNode = ctx.createGain();
-      inputNode.gain.value = mix.volume;
+      inputNode.gain.value = this.silentTracks.has(ct.track.id) ? 0 : mix.volume;
 
       const panNode = ctx.createStereoPanner();
       panNode.pan.value = mix.pan;
@@ -288,6 +318,7 @@ export class BandZeroAudioEngine {
         trackId: ct.track.id,
         instrument: ct.track.instrument,
         spans,
+        volume: mix.volume,
         nextIdx: 0,
         inputNode,
         panNode,

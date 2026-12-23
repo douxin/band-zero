@@ -25,7 +25,9 @@ Install [Node.js](https://nodejs.org/) with npm (Node.js 24 or 26 recommended) a
 3. Keep the terminal open and visit [http://127.0.0.1:5173](http://127.0.0.1:5173). If Vite prints a different port, use the URL it prints.
 4. Open the same repository root (the folder containing `AGENTS.md`) in **pi**, **Codex**, or another coding agent. Click **复制指令** (Copy prompt) on the page and send the prompt in your agent’s chat, or use the [English example below](#compose-with-an-agent).
 
-Once the agent saves the score, the piece appears in the library. Click the play button to preview it or the title to open the score. **Space** toggles playback, **Esc** returns to the beginning, and **全曲** fits the whole piece on screen.
+Once the agent saves the score, the piece appears in the library. Click the play button to preview it or the card to open the score. **Space** toggles playback, **Esc** returns to the beginning, and **全曲** fits the whole piece on screen.
+
+In the score, click **M** to mute a track or **S** to solo it. You can solo several tracks together. Click **重置 M/S** to restore all parts. Reloading the score clears these settings.
 
 Press **Ctrl+C** in the terminal to stop the server. Next time, run `npm run dev` from the same folder.
 
@@ -39,7 +41,7 @@ Send this prompt to your agent.
 
 > Compose a score for a science fiction film. On humanity’s first journey into space, Earth slowly recedes from the spacecraft window, revealing an endless sea of stars. Open with nothing but a faint heartbeat. Let the music build in layers to capture the vastness and grandeur of the universe. At the climax, turn that first heartbeat into a powerful, steady rhythm that conveys the courage and resilience it takes to venture fearlessly into the unknown.
 
-Once the agent saves the piece, click its title in the library to open the score and press play. Listen for how the opening heartbeat changes as the music reaches its climax.
+Once the agent saves the piece, click its card in the library to open the score and press play. Listen for how the opening heartbeat changes as the music reaches its climax.
 
 ### 2. Revise one part
 
@@ -53,7 +55,7 @@ Once you have a piece, click **创作指南** (Creation guide) in the header to 
 
 ## Instruments
 
-Open **乐器库** (Instrument Library) in the upper right of the home page to browse by family or search by English name, Chinese name or instrument ID. Expand an entry for arranging tips. The catalog is available even before you create your first piece.
+Open **乐器库** (Instrument Library) in the top navigation to browse by family or search by English name, Chinese name or instrument ID. Click the play button to audition a sound, or the instrument image to see its range, arranging tips and sound source. The catalog is available even before you create your first piece.
 
 The [instrument catalog](docs/instruments.md) lists all 62 sounds by family, with English and Chinese names, CLI IDs, playable ranges, sustain support, MIDI programs and drum keys. You can ask your agent for a specific sound by name, such as pipe organ, tenor sax or guzheng.
 
@@ -61,7 +63,7 @@ All sounds work offline. The eight Chinese instruments use processed samples of 
 
 ## Export
 
-Open a piece and choose a format in the upper right. The browser downloads the file.
+Open a piece and choose a format from **导出** (Export) on the right of the transport bar. WAV and MIDI exports include all tracks and ignore temporary mute and solo settings.
 
 | Button | Output | Best for |
 | --- | --- | --- |

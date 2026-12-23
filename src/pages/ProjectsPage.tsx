@@ -1,12 +1,12 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowUpDown, BookOpen, ChevronDown, Copy, Ellipsis, LayoutGrid, List, Loader2, Music2,
-  Pause, Pencil, Piano, Play, Search, Trash2, X,
+  ArrowUpDown, ChevronDown, Copy, Ellipsis, Loader2, Music2,
+  Pause, Pencil, Play, Trash2, X,
 } from 'lucide-react';
 import { Cover } from '../components/projects/Cover';
 import { usePreview } from '../hooks/usePreview';
 import { AgentGuide } from '../components/projects/AgentGuide';
-import { InstrumentCatalog } from '../components/projects/InstrumentCatalog';
+import { LibraryHeader, ViewSwitch } from '../components/projects/LibraryHeader';
 import type { SyncConnectionState } from '../hooks/useProjectSync';
 import { INSTRUMENT_BY_ID } from '../shared/instruments';
 import { formatClock } from '../shared/musicTheory';
@@ -56,14 +56,9 @@ export function ProjectsPage({
   const [list, setList] = useState(
     () => typeof window !== 'undefined' && window.localStorage.getItem('band-zero.view') === 'list'
   );
-  const [guideOpen, setGuideOpen] = useState(false);
-  const [catalogOpen, setCatalogOpen] = useState(false);
   const hasProjects = projects.length > 0;
   useEffect(() => {
-    if (!hasProjects) {
-      setQuery('');
-      setGuideOpen(false);
-    }
+    if (!hasProjects) setQuery('');
   }, [hasProjects]);
   const [renaming, setRenaming] = useState<ProjectSummary | null>(null);
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
@@ -129,30 +124,10 @@ export function ProjectsPage({
 
   return (
     <div className="library">
-      <header className="masthead">
-        <div className="wrap">
-          <div className="brand"><img src="/band-zero.svg" alt="" />Band Zero</div>
-          {hasProjects && (
-            <label className="search-box">
-              <Search size={18} />
-              <input type="search" value={query} onChange={e => setQuery(e.target.value)}
-                aria-label="搜索作品、曲风、调性或乐器" placeholder="搜索作品、曲风或乐器…" />
-            </label>
-          )}
-          <SyncBadge status={syncStatus} />
-          <button className="outline-btn" aria-haspopup="dialog" onClick={() => setCatalogOpen(true)}>
-            <Piano size={16} />乐器库
-          </button>
-          {hasProjects && (
-            <button className="outline-btn" aria-haspopup="dialog" onClick={() => setGuideOpen(true)}>
-              <BookOpen size={16} />创作指南
-            </button>
-          )}
-        </div>
-      </header>
+      <LibraryHeader status={syncStatus} query={hasProjects ? query : undefined} onQuery={setQuery} />
       <main className="wrap">
         {hasProjects && <div className="library-tools">
-          <h1>作品库</h1><span className="count">{filtered.length}</span>
+          <h1>作品库</h1><span className="count">共 {filtered.length} 首</span>
           <label className="sort">
             <ArrowUpDown size={16} />
             {({ updatedAt: '最近更新', title: '作品名称', duration: '曲目时长' })[sortBy]}
@@ -163,9 +138,7 @@ export function ProjectsPage({
               <option value="duration">曲目时长</option>
             </select>
           </label>
-          <span className="divider" />
-          <button className="icon-btn" title="网格视图" aria-pressed={!list} onClick={() => changeView(false)}><LayoutGrid size={18} /></button>
-          <button className="icon-btn" title="列表视图" aria-pressed={list} onClick={() => changeView(true)}><List size={20} /></button>
+          <ViewSwitch list={list} onChange={changeView} />
         </div>}
 
         {loadError && <div role="alert" className="error-line">{loadError}<button onClick={onRetry}>重新加载</button></div>}
@@ -178,7 +151,7 @@ export function ProjectsPage({
               <button className="primary" onClick={() => setQuery('')}>清空搜索</button>
             </div>
           ) : (
-            <div className={list ? 'collection as-list' : 'collection'}>
+            <div className={list ? 'collection as-list' : projects.length === 1 ? 'collection featured' : 'collection'}>
               {filtered.map(p => {
                 const active = preview.id === p.id;
                 const playing = active && preview.status === 'playing';
@@ -187,12 +160,14 @@ export function ProjectsPage({
                 const menu = p.id === openMenuId;
                 const bpm = p.bpmRange?.join('–') ?? Math.round(p.bpm);
                 const meter = p.timeSignature.numerator + '/' + p.timeSignature.denominator;
-                const metadata = [p.genre, bpm + ' BPM', meter, p.keySignature].filter(Boolean).join('   ·   ');
+                const metadata = [p.genre, bpm + ' BPM', p.keySignature, meter].filter(Boolean).join('   ·   ');
                 return (
-                  <article key={p.id} className={'piece' + (active ? ' current' : '')}>
+                  <article key={p.id} className={'piece' + (active ? ' current' : '')}
+                    onClick={() => onOpenProject(p.id)}>
+                    {playing && <div className="art-glow"><Cover id={p.id} version={p.coverVersion} /></div>}
                     <div className="art">
                       <Cover id={p.id} version={p.coverVersion} />
-                      {p.noteCount > 0 && <div className="audition">
+                      {p.noteCount > 0 && <div className="audition" onClick={e => e.stopPropagation()}>
                         <button className="audition-btn" title={(busy ? '取消加载' : playing ? '暂停' : '试听') + ' · ' + p.title}
                           onClick={() => void preview.toggle(p)}>
                           {busy ? <Loader2 className="animate-spin" size={18} /> : playing ?
@@ -211,9 +186,8 @@ export function ProjectsPage({
                     </div>
                     <div className="details">
                       <div className="title-line">
-                        <h2><button title={[p.title, p.subtitle, p.id].filter(Boolean).join(' · ')}
-                          onClick={() => onOpenProject(p.id)}>{p.title}</button></h2>
-                        <div className="project-actions">
+                        <h2><button title={[p.title, p.subtitle, p.id].filter(Boolean).join(' · ')}>{p.title}</button></h2>
+                        <div className="project-actions" onClick={e => e.stopPropagation()}>
                           <button className="dots" title={'项目操作 · ' + p.title} aria-expanded={menu}
                             onClick={() => setOpenMenuId(menu ? null : p.id)}><Ellipsis size={20} /></button>
                           {menu && <div className="popup">
@@ -224,12 +198,13 @@ export function ProjectsPage({
                         </div>
                       </div>
                       <p title={metadata + ' · ' + p.totalBars + ' 小节'}>{metadata}</p>
+                      {!list && projects.length === 1 && p.description && <div className="synopsis">{p.description}</div>}
                       <footer>
                         <div className="instruments">
                           {p.instruments.slice(0, 6).map(id => {
                             const name = INSTRUMENT_BY_ID.get(id)?.zhName ?? id;
                             return <span className="project-instrument" key={id} title={name}>
-                              <InstrumentIcon instrument={id} size={28} alt={name} />
+                              <InstrumentIcon instrument={id} size={32} alt={name} />
                             </span>;
                           })}
                           {p.instruments.length > 6 && <span
@@ -249,15 +224,8 @@ export function ProjectsPage({
       </main>
       {(message || preview.error) && <button className="notification" role="status"
         onClick={() => { setMessage(''); preview.clearError(); }}>{preview.error || message}<X size={15} /></button>}
-      {hasProjects && guideOpen && <AgentGuide onClose={() => setGuideOpen(false)} />}
-      {catalogOpen && <InstrumentCatalog onClose={() => setCatalogOpen(false)} />}
       <RenameProjectModal project={renaming} onClose={() => setRenaming(null)} onSave={onRenameProject} />
       <DeleteProjectModal project={deleting} onClose={() => setDeleting(null)} onConfirm={onDeleteProject} />
     </div>
   );
-}
-
-export function SyncBadge({ status }: { status: SyncConnectionState }) {
-  const label = status === 'connected' ? '已同步' : status === 'connecting' ? '连接中' : '重连中';
-  return <span className={'sync ' + status} title={'实时同步 · ' + label} role="status"><i />{label}</span>;
 }

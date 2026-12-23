@@ -7,6 +7,7 @@ import {
 } from './api/client';
 import { type ProjectSyncMessage, useProjectSync } from './hooks/useProjectSync';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { InstrumentCatalog } from './components/projects/InstrumentCatalog';
 import { ProjectsPage } from './pages/ProjectsPage';
 import type { ProjectSummary } from './shared/schema';
 
@@ -16,9 +17,9 @@ function parseProjectIdFromPath(pathname: string): string | null {
 }
 
 export function App() {
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(() =>
-    parseProjectIdFromPath(window.location.pathname)
-  );
+  const [path, setPath] = useState(() => window.location.pathname);
+  const activeProjectId = parseProjectIdFromPath(path);
+  const catalog = /^\/instruments\/?$/.test(path);
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -41,13 +42,13 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    void refreshProjects(false);
-  }, [refreshProjects]);
+    if (!catalog) void refreshProjects(false);
+  }, [refreshProjects, catalog]);
 
   // Browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      setActiveProjectId(parseProjectIdFromPath(window.location.pathname));
+      setPath(window.location.pathname);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -58,17 +59,18 @@ export function App() {
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
-    setActiveProjectId(id);
+    setPath(nextPath);
   }, []);
 
   // Live SSE synchronization from Agent CLI / filesystem changes
   const syncStatus = useProjectSync(
     useCallback(
       (event) => {
+        if (catalog) return;
         if (event.type !== 'cover:updated' && event.projectId === activeProjectId) setLastSyncEvent(event);
         void refreshProjects(true);
       },
-      [refreshProjects, activeProjectId]
+      [refreshProjects, activeProjectId, catalog]
     )
   );
 
@@ -77,12 +79,12 @@ export function App() {
     if (syncStatus === 'disconnected') wasOffline.current = true;
     if (syncStatus === 'connected' && wasOffline.current) {
       wasOffline.current = false;
-      void refreshProjects(true);
+      if (!catalog) void refreshProjects(true);
       if (activeProjectId) setLastSyncEvent({
         type: 'project:updated', projectId: activeProjectId, timestamp: new Date().toISOString(),
       });
     }
-  }, [syncStatus, activeProjectId, refreshProjects]);
+  }, [syncStatus, activeProjectId, refreshProjects, catalog]);
 
   const backToLibrary = useCallback(() => {
     navigateToProject(null);
@@ -109,6 +111,8 @@ export function App() {
       navigateToProject(null);
     }
   };
+
+  if (catalog) return <InstrumentCatalog syncStatus={syncStatus} />;
 
   if (activeProjectId) {
     return (

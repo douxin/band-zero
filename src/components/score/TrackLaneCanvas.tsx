@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { DRUM_BY_ID, INSTRUMENT_BY_ID, type DrumId } from '../../shared/instruments';
 import { midiToNoteName } from '../../shared/musicTheory';
+import type { Section } from '../../shared/schema';
 import type { CompiledNoteEvent, CompiledTrack } from '../../shared/timeline';
 
 export interface HoveredNoteInfo {
@@ -13,6 +14,7 @@ export interface HoveredNoteInfo {
 }
 
 interface TrackLaneCanvasProps {
+  sections?: Section[];
   compiledTrack: CompiledTrack;
   beatsPerBar: number;
   totalBeats: number;
@@ -38,6 +40,7 @@ function hexToRgba(hex: string, alpha: number): string {
 
 export function TrackLaneCanvas({
   compiledTrack,
+  sections,
   beatsPerBar,
   totalBeats,
   pxPerBeat,
@@ -105,10 +108,16 @@ export function TrackLaneCanvas({
   }, [compiledTrack.sustain, totalBeats]);
 
   const canvasWidth = Math.ceil(viewportWidth);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(canvasRef.current!);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !visible) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -124,11 +133,21 @@ export function TrackLaneCanvas({
     ctx.scale(dpr, dpr);
 
     // Clear lane background
-    ctx.fillStyle = '#101216';
+    ctx.fillStyle = '#15171b';
     ctx.fillRect(0, 0, canvasWidth, laneHeight);
 
     const startBeatVis = Math.max(0, scrollLeft / pxPerBeat - 2);
     const endBeatVis = Math.min(totalBeats, (scrollLeft + canvasWidth) / pxPerBeat + 2);
+
+    ctx.save();
+    ctx.globalAlpha = .055;
+    for (const section of sections ?? []) {
+      if (section.endBeat < startBeatVis || section.startBeat > endBeatVis) continue;
+      ctx.fillStyle = section.color ?? '#6366f1';
+      ctx.fillRect(section.startBeat * pxPerBeat - scrollLeft, 0,
+        (section.endBeat - section.startBeat) * pxPerBeat, laneHeight);
+    }
+    ctx.restore();
 
     // 1. Horizontal grid guides
     if (spec.isPercussion) {
@@ -176,12 +195,14 @@ export function TrackLaneCanvas({
     const lastBar = Math.ceil(endBeatVis / beatsPerBar);
     const showBeatLines = pxPerBeat >= 10;
 
+    const gridStep = 2 ** Math.max(0, Math.ceil(Math.log2(7 / (beatsPerBar * pxPerBeat))));
     for (let bar = firstBar; bar <= lastBar; bar++) {
+      if (bar % gridStep !== 0) continue;
       const barBeat = bar * beatsPerBar;
       const xBar = Math.round(barBeat * pxPerBeat - scrollLeft) + 0.5;
 
       if (xBar >= -1 && xBar <= canvasWidth + 1) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.065)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(xBar, 0);
@@ -190,7 +211,7 @@ export function TrackLaneCanvas({
       }
 
       if (showBeatLines) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.023)';
         ctx.lineWidth = 1;
         for (let b = 1; b < beatsPerBar; b++) {
           const xBeat = Math.round((barBeat + b) * pxPerBeat - scrollLeft) + 0.5;
@@ -305,6 +326,8 @@ export function TrackLaneCanvas({
       const usableH = laneHeight - padTop - padBottom;
       const noteH = Math.max(4, Math.min(15, (usableH / (pitchBounds.span + 1)) * 1.15));
 
+      // Reuse the vertical shading for every note on the same pitch.
+      const gradients = new Map<number, CanvasGradient>();
       ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textBaseline = 'middle';
 
@@ -331,7 +354,15 @@ export function TrackLaneCanvas({
           ctx.shadowColor = spec.color;
           ctx.shadowBlur = 10;
         }
-        ctx.fillStyle = isActive ? '#ffffff' : hexToRgba(spec.color, fillAlpha);
+        let gradient = gradients.get(note.midi);
+        if (!gradient) {
+          gradient = ctx.createLinearGradient(0, y, 0, y + noteH);
+          gradient.addColorStop(0, spec.color);
+          gradient.addColorStop(1, hexToRgba(spec.color, .72));
+          gradients.set(note.midi, gradient);
+        }
+        ctx.globalAlpha = fillAlpha;
+        ctx.fillStyle = isActive ? '#ffffff' : gradient;
         const r = Math.min(3, noteH / 2, w / 2);
         ctx.beginPath();
         ctx.roundRect(x, y, w, noteH, r);
@@ -357,6 +388,8 @@ export function TrackLaneCanvas({
     // 5. Vertical Playhead Line
     const playheadX = playheadBeat * pxPerBeat - scrollLeft;
     if (playheadX >= -2 && playheadX <= canvasWidth + 2) {
+      ctx.shadowBlur = 7;
+      ctx.shadowColor = '#54efb0';
       ctx.strokeStyle = '#54efb0';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -368,6 +401,8 @@ export function TrackLaneCanvas({
     ctx.restore();
   }, [
     compiledTrack,
+    sections,
+    visible,
     beatsPerBar,
     totalBeats,
     pxPerBeat,

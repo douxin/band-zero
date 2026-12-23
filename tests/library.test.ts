@@ -35,17 +35,18 @@ test('an empty library offers a prompt, while a failed load offers a retry', () 
 });
 
 test('the instrument catalog lists every registered sound exactly once, including drum kits', () => {
-  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { onClose() {} }));
-  const ids = Array.from(html.matchAll(/<code>([^<]+)<\/code>/g), match => match[1]);
+  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { syncStatus: 'connected' }));
+  const ids = Array.from(html.matchAll(/src="\/instruments\/([\w-]+)\.png"/g), match => match[1]);
   assert.deepEqual(ids.sort(), INSTRUMENT_REGISTRY.map(spec => spec.id).sort());
   for (const spec of INSTRUMENT_REGISTRY) {
     assert.ok(html.includes(spec.zhName) && html.includes(spec.name) && html.includes(spec.rangeLabel), spec.id);
   }
-  assert.match(html, /闭合踩镲/);
+  assert.equal(html.match(/class="sample-button"/g)?.length, INSTRUMENT_REGISTRY.length);
+  assert.match(html, /href="\/instruments" aria-current="page"/);
 });
 
 test('each catalog entry has a 128px RGBA PNG matching its instrument ID', async () => {
-  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { onClose() {} }));
+  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { syncStatus: 'connected' }));
   for (const { id } of INSTRUMENT_REGISTRY) {
     const path = `/instruments/${id}.png`;
     assert.ok(html.includes(`src="${path}"`), id);
@@ -68,10 +69,16 @@ test('project previews use up to six catalog icons and score lanes show one per 
   assert.deepEqual(icons(library), instruments.slice(0, 6));
   assert.match(library, /另有 1 种乐器/);
   const lanes = renderToStaticMarkup(createElement(ScoreViewer, {
+    monitor: new Map(), silent: new Set<string>(), onMonitor() {}, onResetMonitor() {},
     score, timeline: compileTimeline(score), currentTimeSec: 0, isPlaying: false,
     pxPerBeat: 32, autoFollow: true, onManualScroll() {}, onSeekSec() {},
   }));
   assert.deepEqual(icons(lanes), instruments);
+  assert.equal(lanes.match(/aria-label="静音 · Part /g)?.length, instruments.length);
+  assert.equal(lanes.match(/aria-label="独奏 · Part /g)?.length, instruments.length);
+  assert.match(library, /class="collection featured"/);
+  assert.match(renderLibrary([buildProjectSummary(score), buildProjectSummary({ ...score, id: 'more' })]),
+    /class="collection"/);
 });
 
 test('saving the first score via CLI notifies the library and reveals its browsing controls', async t => {
