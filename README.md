@@ -4,7 +4,7 @@
 
 Compose music with a coding agent and listen to the result in your browser. Ask for a piano solo, build it into an orchestral arrangement, or change just four bars of one part.
 
-Your agent writes a multi-track score through the `band-zero` CLI. The web app follows each save, displays a read-only piano roll, and renders the music with 62 built-in instruments and sounds. **The library starts empty. The screenshot shows what a finished arrangement looks like.**
+Your agent writes a multi-track score through the `band-zero` CLI. The web app follows each save, displays a read-only piano roll, and renders the music with 108 built-in instruments and sounds. **The library starts empty. The screenshot shows what a finished arrangement looks like.**
 
 ![Band Zero showing the 21-track piano roll for The First Reply (Orchestral), with playback controls and WAV and MIDI export](docs/images/band-zero-score.png)
 
@@ -57,9 +57,11 @@ Once you have a piece, click **创作指南** (Creation guide) in the header to 
 
 Open **乐器库** (Instrument Library) in the top navigation to browse by family or search by English name, Chinese name or instrument ID. Click the play button to audition a sound, or the instrument image to see its range, arranging tips and sound source. The catalog is available even before you create your first piece.
 
-The [instrument catalog](docs/instruments.md) lists all 62 sounds by family, with English and Chinese names, CLI IDs, playable ranges, sustain support, MIDI programs and drum keys. You can ask your agent for a specific sound by name, such as pipe organ, tenor sax or guzheng.
+The [instrument catalog](docs/instruments.md) lists all 108 sounds by family, with English and Chinese names, CLI IDs, playable ranges, sustain support, MIDI programs and drum keys. You can ask your agent for a specific sound by name, such as pipe organ, tenor sax or guzheng.
 
-All sounds work offline. The eight Chinese instruments use processed samples of related instruments. The catalog identifies each approximation and its source. Run `npm run band-zero -- instruments --json` for the current registry and default mix settings.
+[Performance and sound banks](docs/performance.md) covers 14 articulations, seven automation lanes, cinematic effects and the optional local SF2 or multi-layer WAV import. Choose a bank in the instrument library to change audition, playback and WAV export without rewriting a score.
+
+All sounds work offline. The 18 Chinese instruments use processed samples of related instruments. The catalog identifies each approximation and its source. Run `npm run band-zero -- instruments --json` for the current registry and default mix settings.
 
 ## Export
 

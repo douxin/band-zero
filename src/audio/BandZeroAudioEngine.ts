@@ -1,4 +1,8 @@
-import { INSTRUMENT_BY_ID, type InstrumentId, type SynthEngineKind } from '../shared/instruments';
+import { automateMix, pitchAutomation } from './automation';
+import { perform } from '../shared/performance';
+import { VoiceRenderer } from './VoiceRenderer';
+import { loadBank, type Bank } from './soundBanks';
+import { INSTRUMENT_BY_ID, type InstrumentId } from '../shared/instruments';
 import type { Score } from '../shared/schema';
 import { type CompiledTimeline, compileTimeline } from '../shared/timeline';
 import { PianoPhysicalEngine } from './PianoPhysicalEngine';
@@ -13,6 +17,8 @@ interface TrackPlaybackState {
   trackId: string;
   instrument: InstrumentId;
   spans: ScheduledNoteSpan[];
+  mixAt: ReturnType<typeof automateMix>;
+  pitch: ReturnType<typeof pitchAutomation>;
   nextIdx: number;
   volume: number;
   inputNode: GainNode;
@@ -46,6 +52,8 @@ export class BandZeroAudioEngine {
   private soundfontEngine: SoundfontEngine | null = null;
   private synthEngine: SynthEngine | null = null;
 
+  private renderer?: VoiceRenderer;
+  private bank?: Bank;
   private score: Score | null = null;
   private timeline: CompiledTimeline | null = null;
   private trackStates: TrackPlaybackState[] = [];
@@ -157,12 +165,17 @@ export class BandZeroAudioEngine {
         if (request !== this.playRequest) return;
       }
 
+      const bank = await loadBank();
+      if (request !== this.playRequest) return;
+      if (bank !== this.bank) this.soundfontEngine = null;
+      this.bank = bank;
       if (needsSoundfont && !this.soundfontEngine) {
         const sf = await loadLocalSoundFont();
         if (request !== this.playRequest) return;
-        this.soundfontEngine = new SoundfontEngine(ctx, sf);
+        this.soundfontEngine = new SoundfontEngine(ctx, sf, bank.font);
       }
 
+      this.renderer = new VoiceRenderer(ctx, this.pianoEngine!, this.synthEngine!, this.soundfontEngine, bank);
       this.rebuildTrackGraph();
 
       if (this.pauseOffsetSec >= this.timeline.totalSeconds - 0.05) {
@@ -228,6 +241,8 @@ export class BandZeroAudioEngine {
     this.pianoEngine = null;
     this.soundfontEngine = null;
     this.synthEngine = null;
+    this.renderer = undefined;
+    this.bank = undefined;
   }
 
   private ensureContext(): AudioContext {
@@ -298,8 +313,9 @@ export class BandZeroAudioEngine {
       const spec = INSTRUMENT_BY_ID.get(ct.track.instrument)!;
       const mix = ct.track.mix ?? spec.defaultMix;
 
+      const volume = ct.track.controls?.volume?.length ? 1 : mix.volume;
       const inputNode = ctx.createGain();
-      inputNode.gain.value = this.silentTracks.has(ct.track.id) ? 0 : mix.volume;
+      inputNode.gain.value = this.silentTracks.has(ct.track.id) ? 0 : volume;
 
       const panNode = ctx.createStereoPanner();
       panNode.pan.value = mix.pan;
@@ -307,18 +323,19 @@ export class BandZeroAudioEngine {
       const reverbSendNode = ctx.createGain();
       reverbSendNode.gain.value = mix.reverbSend;
 
-      inputNode.connect(panNode);
+      const mixAt = automateMix(ctx, ct.track, this.timeline!, inputNode, panNode, reverbSendNode, mix.volume);
+      const pitch = pitchAutomation(ctx, ct.track, this.timeline!);
       panNode.connect(this.dryBus!);
       panNode.connect(reverbSendNode);
       reverbSendNode.connect(this.reverbBus!);
 
-      const spans = resolveSustainedNoteSpans(ct.notes, ct.sustain, spec.supportsSustain);
+      const spans = resolveSustainedNoteSpans(perform(ct.notes), ct.sustain, spec.supportsSustain);
 
       return {
         trackId: ct.track.id,
         instrument: ct.track.instrument,
         spans,
-        volume: mix.volume,
+        volume, mixAt, pitch,
         nextIdx: 0,
         inputNode,
         panNode,
@@ -329,6 +346,7 @@ export class BandZeroAudioEngine {
 
   private resetTrackCursors(fromSec: number): void {
     for (const ts of this.trackStates) {
+      ts.mixAt(fromSec, this.ctx!.currentTime + START_LEAD_SEC);
       // Find the first future onset in performance time.
       let lo = 0;
       let hi = ts.spans.length;
@@ -348,8 +366,8 @@ export class BandZeroAudioEngine {
       for (let i = 0; i < lo; i++) {
         const { note, releaseSec } = ts.spans[i];
         if (releaseSec <= fromSec + 0.01) continue;
-        this.dispatchNote(spec.engine, ts.instrument, ts.inputNode, note.midi,
-          start, start + (releaseSec - fromSec), note.velocity);
+        const handle = this.renderer!.play(ts.inputNode, note, start, start + releaseSec - fromSec, fromSec - note.startSec);
+        ts.pitch(handle, note, start, fromSec);
       }
     }
   }
@@ -399,7 +417,8 @@ export class BandZeroAudioEngine {
           this.playbackStartCtxTime + span.releaseSec
         );
 
-        this.dispatchNote(spec.engine, ts.instrument, ts.inputNode, span.note.midi, audioStart, audioRelease, span.note.velocity);
+        const handle = this.renderer!.play(ts.inputNode, span.note, audioStart, audioRelease);
+        ts.pitch(handle, span.note, audioStart);
       }
     }
 
@@ -418,32 +437,8 @@ export class BandZeroAudioEngine {
     }
   }
 
-  private dispatchNote(
-    engineKind: SynthEngineKind,
-    instrumentId: InstrumentId,
-    output: AudioNode,
-    midi: number,
-    startTime: number,
-    releaseTime: number,
-    velocity: number
-  ): void {
-    if (engineKind === 'piano-physical' && this.pianoEngine) {
-      this.pianoEngine.scheduleNote(output, midi, startTime, releaseTime, velocity);
-    } else if (engineKind === 'soundfont' && this.soundfontEngine) {
-      this.soundfontEngine.scheduleNote(output, instrumentId, midi, startTime, releaseTime, velocity);
-    } else if (engineKind === 'pipe-organ' && this.synthEngine) {
-      this.synthEngine.scheduleOrgan(output, midi, startTime, releaseTime, velocity);
-    } else if (engineKind === 'synth-pad' && this.synthEngine) {
-      this.synthEngine.schedulePad(output, midi, startTime, releaseTime, velocity);
-    } else if (engineKind === 'synth-lead' && this.synthEngine) {
-      this.synthEngine.scheduleLead(output, midi, startTime, releaseTime, velocity);
-    }
-  }
-
   private stopAllVoices(): void {
-    this.pianoEngine?.stopAll();
-    this.soundfontEngine?.stopAll();
-    this.synthEngine?.stopAll();
+    this.renderer?.stop();
   }
 
   private setStatus(status: PlaybackStatus): void {

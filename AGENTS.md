@@ -1,6 +1,7 @@
 **Band Zero（零号乐团）** 是一个 Agent-First 的数字乐队平台。当前版本为 v2，由外部 AI Agent（如 `pi`、`codex`、`antigravity`）在本仓库目录下谱曲、编配和修改作品，前端提供项目管理、只读多轨谱面展示以及离线高品质合成播放与导出（WAV / MIDI）。
 
 - `@docs/init-idea.md`：v1 钢琴可行性验证初衷文档（已完成验证）。
+- `@docs/performance.md`：演奏技法、自动化曲线与音源设置的使用说明。
 - `@docs/instruments.md`：乐器与音色目录。仅 `isPercussion: true` 的轨道使用 `drum`，从各自的 `drumIds` 中选取。其他轨道（含太鼓、定音鼓）使用 `pitch`。
 - `@docs/product-spec.md`：v2 数字乐队完整产品设计与技术规格文档。
 - `@.agents/skills/band-zero/SKILL.md`：**作曲 / 编曲 / 改曲的现行项目指南，创作或修改作品前请先阅读**。 `band-zero` 的工作流及参考资料统一维护在 `.agents/skills/band-zero/`，供 Agent 自动发现。

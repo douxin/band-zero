@@ -78,7 +78,7 @@ export function TrackLaneCanvas({
   const drumLanes: DrumId[] = useMemo(() => {
     if (!spec.isPercussion) return [];
     if (compiledTrack.usedDrums.length > 0) return compiledTrack.usedDrums;
-    return spec.drumIds?.length === 1 ? [...spec.drumIds] : ['crash', 'hihat_closed', 'snare', 'kick'];
+    return spec.drumIds && spec.drumIds.length <= 4 ? [...spec.drumIds] : ['crash', 'hihat_closed', 'snare', 'kick'];
   }, [compiledTrack.usedDrums, spec.isPercussion, spec.drumIds]);
 
   const drumLaneIndexMap = useMemo(() => {
@@ -383,6 +383,20 @@ export function TrackLaneCanvas({
         }
         ctx.restore();
       }
+    }
+
+    const expression = compiledTrack.track.controls?.expression;
+    if (expression?.length) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = '#76e6ca';
+      ctx.globalAlpha = .85;
+      ctx.lineWidth = 1.3;
+      ctx.moveTo(-scrollLeft, laneHeight - 16);
+      for (const p of expression) ctx.lineTo(p.beat * pxPerBeat - scrollLeft, laneHeight - 3 - p.value * 13);
+      ctx.lineTo(totalBeats * pxPerBeat - scrollLeft, laneHeight - 3 - expression.at(-1)!.value * 13);
+      ctx.stroke();
+      ctx.restore();
     }
 
     // 5. Vertical Playhead Line

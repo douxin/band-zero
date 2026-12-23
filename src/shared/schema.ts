@@ -14,7 +14,9 @@ export const ProjectIdSchema = z
 
 export const InstrumentIdSchema = z.enum(INSTRUMENT_IDS);
 export const DrumIdSchema = z.enum(DRUM_IDS);
-export const ArticulationSchema = z.enum(['normal', 'legato', 'staccato', 'accent']);
+export const ArticulationSchema = z.enum(['normal', 'legato', 'staccato', 'accent',
+  'tremolo', 'spiccato', 'pizzicato', 'marcato', 'glissando', 'portamento',
+  'vibrato', 'tremolo-picking', 'roll', 'harmonics']);
 
 export const MixSchema = z.object({
   volume: z.number().min(0).max(1).default(0.85),
@@ -29,6 +31,7 @@ export const NoteEventSchema = z.object({
   drum: DrumIdSchema.optional(),
   velocity: z.number().min(0.05).max(1).default(0.8),
   articulation: ArticulationSchema.optional(),
+  targetPitch: z.union([z.string(), z.number()]).refine(isValidPitch).optional(),
   microOffsetSec: z.number().min(-0.15).max(0.15).optional(),
 });
 
@@ -37,7 +40,20 @@ export const SustainEventSchema = z.object({
   down: z.boolean(),
 });
 
+export const CURVES = ['expression', 'volume', 'pan', 'reverbSend', 'pitchBend', 'vibratoDepth', 'vibratoRate'] as const;
+export type CurveKey = typeof CURVES[number];
+export type CurvePoint = { beat: number; value: number };
+
+function curve(min = 0, max = 1) {
+  return z.array(z.object({ beat: z.number().min(0), value: z.number().min(min).max(max) }))
+    .transform(points => points.sort((a, b) => a.beat - b.beat))
+    .refine(points => points.every((p, i) => !i || p.beat > points[i - 1].beat), 'Duplicate automation beat')
+    .optional();
+}
+
 export const TrackControlsSchema = z.object({
+  expression: curve(), volume: curve(), pan: curve(-1), reverbSend: curve(),
+  pitchBend: curve(-12, 12), vibratoDepth: curve(0, 100), vibratoRate: curve(1, 12),
   sustain: z.array(SustainEventSchema).optional(),
 });
 
@@ -131,6 +147,14 @@ export const ScoreSchema = z
       if (!instSpec) return;
 
       track.notes.forEach((note, nIdx) => {
+        const slide = note.articulation === 'glissando' || note.articulation === 'portamento';
+        if (slide !== (note.targetPitch !== undefined) || (slide && instSpec.isPercussion)) {
+          ctx.addIssue({ code: 'custom', path: ['tracks', tIdx, 'notes', nIdx, 'targetPitch'],
+            message: 'Only pitched glissando and portamento require targetPitch.' });
+        }
+        if (instSpec.isPercussion && ['harmonics','vibrato','pizzicato','spiccato'].includes(note.articulation ?? '')) {
+          ctx.addIssue({ code: 'custom', path: ['tracks', tIdx, 'notes', nIdx], message: 'Technique requires a pitched instrument.' });
+        }
         if (instSpec.isPercussion) {
           if (!note.drum || !instSpec.drumIds?.includes(note.drum)) {
             ctx.addIssue({
@@ -256,6 +280,7 @@ export function normalizeScore(input: Score): Score {
         }
         const midi = parsePitchToMidi(note.pitch!);
         return {
+          ...(note.targetPitch !== undefined && { targetPitch: midiToNoteName(parsePitchToMidi(note.targetPitch)) }),
           startBeat: roundBeat(note.startBeat),
           durationBeats: roundBeat(note.durationBeats),
           pitch: midiToNoteName(midi),
@@ -278,7 +303,7 @@ export function normalizeScore(input: Score): Score {
       name: track.name,
       mix,
       notes: sortedNotes,
-      ...(sortedSustain && sortedSustain.length > 0 ? { controls: { sustain: sortedSustain } } : {}),
+      ...(track.controls && { controls: { ...track.controls, ...(sortedSustain && { sustain: sortedSustain }) } }),
     };
   });
 
@@ -357,7 +382,8 @@ export function validateScoreDetailed(raw: unknown): ValidationResult {
       maxEnd = Math.max(maxEnd, note.startBeat + note.durationBeats);
       if (!inst.isPercussion && note.pitch !== undefined) {
         const midi = parsePitchToMidi(note.pitch);
-        if (midi < inst.minMidi || midi > inst.maxMidi) {
+        const target = note.targetPitch === undefined ? midi : parsePitchToMidi(note.targetPitch);
+        if (Math.min(midi, target) < inst.minMidi || Math.max(midi, target) > inst.maxMidi) {
           outOfRangeCount++;
         }
         const key = `${note.startBeat.toFixed(4)}:${midi}`;

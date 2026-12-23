@@ -2,6 +2,7 @@ import { midiToFrequency } from '../shared/musicTheory';
 
 export interface ActiveVoiceHandle {
   readonly stopTime: number;
+  detunes?: AudioParam[];
   disconnect: () => void;
   stopImmediately: (fadeAt: number) => void;
 }
@@ -213,7 +214,7 @@ export class PianoPhysicalEngine {
     };
 
     const handle: ActiveVoiceHandle = {
-      stopTime,
+      stopTime, detunes: oscNodes.map(o => o.detune),
       disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;

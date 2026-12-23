@@ -182,7 +182,7 @@ export class SynthEngine {
     osc2.stop(stopTime);
     lfo.stop(stopTime);
 
-    return this.registerHandle([osc1, osc2, lfo], [filter, amp, g1, g2, lfoGain], amp, stopTime);
+    return this.registerHandle([osc1, osc2, lfo], [filter, amp, g1, g2, lfoGain], amp, stopTime, 2);
   }
 
   public stopAll(): void {
@@ -197,7 +197,7 @@ export class SynthEngine {
     oscs: OscillatorNode[],
     extraNodes: AudioNode[],
     amp: GainNode,
-    stopTime: number
+    stopTime: number, pitchedCount = oscs.length
   ): ActiveVoiceHandle {
     let cleaned = false;
     const cleanup = () => {
@@ -221,7 +221,7 @@ export class SynthEngine {
     };
 
     const handle: ActiveVoiceHandle = {
-      stopTime,
+      stopTime, detunes: oscs.slice(0, pitchedCount).map(o => o.detune),
       disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;

@@ -3,7 +3,7 @@ import { DRUM_REGISTRY, INSTRUMENT_REGISTRY, type InstrumentCategory, type Instr
 const families: Record<InstrumentCategory, string> = {
   keyboard: 'Keyboards', strings: 'Strings', plucked: 'Plucked strings', bass: 'Bass',
   woodwind: 'Woodwinds', brass: 'Brass', chinese: 'Chinese instruments',
-  percussion: 'Percussion', synth: 'Synthesizers', vocal: 'Voices',
+  percussion: 'Percussion', synth: 'Synthesizers', vocal: 'Voices', cinematic: 'Cinematic FX',
 };
 
 function source(spec: InstrumentSpec): string {
@@ -11,6 +11,7 @@ function source(spec: InstrumentSpec): string {
   switch (spec.engine) {
     case 'piano-physical': return '物理建模 · Physical';
     case 'pipe-organ': return '加法合成 · Additive';
+    case 'cinematic': return '程序合成 · Procedural';
     case 'synth-pad':
     case 'synth-lead': return '合成 · Synth';
     case 'soundfont': return 'SF2';
@@ -28,10 +29,12 @@ export function instrumentCatalog(): string {
     '按乐器名查找，复制 ID 到轨道的 `instrument` 字段。同一音色可用于多个声部，每轨使用独立的 `id`。',
     'Use the instrument ID in `track.instrument`. Each part needs a unique track ID, even when parts share a sound.',
     '',
+    '[演奏技法、动态曲线与音源 / Performance and sound banks](performance.md)' ,
+    '',
     '## 记谱 / Writing notes',
     '',
     '- **`pitch`**　表中列出推荐实音音域和 MIDI 音高编号，中央 C 为 C4（60）。移调乐器也写实音。太鼓、定音鼓和键盘打击乐都用 `pitch`。',
-    '- **`drum`**　仅用于下表标出 `drum` 的轨道。两种套鼓共用 11 个鼓件 ID，交响大鼓、交响钹和锣各有一个专用 ID。每个音符只能填 `pitch` 或 `drum` 之一。',
+    '- **`drum`**　仅用于下表标出 `drum` 的轨道。两种套鼓共用 11 个鼓件 ID，其他鼓件按下表选择。每个音符只能填 `pitch` 或 `drum` 之一。',
     '- **踏板 / Pedal**　✓ 表示支持 `controls.sustain`。其他乐器用 `durationBeats` 控制持音。琶音合成器需要逐音写入节奏，不会自动拆分和弦。',
     '',
     'Write concert pitch, including transposing instruments. Ranges show note names and MIDI keys. Use only the listed `drum` IDs for unpitched parts. A check mark indicates sustain pedal support. Write arpeggios note by note.',
@@ -54,7 +57,7 @@ export function instrumentCatalog(): string {
     '',
     'MIDI 列为从 0 开始的 Program Change 编号。`Kit` 表示该轨使用通道 10，具体键号见文末。外部播放器可能忽略鼓组切换和多端口信息。要保留模拟音色、合成细节与混音，请导出 WAV。',
     '',
-    'SF2 uses the bundled TimGM6mb bank. “模拟” identifies approximations and their source sounds, including all eight Chinese instruments. MIDI programs are zero-based. Kit tracks use channel 10. External players may ignore kit changes or MIDI ports. WAV preserves the local sound and mix.',
+    'SF2 uses the bundled TimGM6mb bank. “模拟” identifies approximations and their source sounds, including all 18 Chinese instruments. MIDI programs are zero-based. Kit tracks use channel 10. External players may ignore kit changes or MIDI ports. WAV preserves the local sound and mix.',
     '',
   ];
 

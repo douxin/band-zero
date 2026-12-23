@@ -20,7 +20,19 @@ export function auditionScore(spec: InstrumentSpec): Score {
     });
   };
 
-  if (spec.drumIds?.length === 1) {
+  if (spec.engine === 'cinematic') {
+    if (id === 'heartbeat') [0, 2, 4].forEach(b => note(40, b, 2));
+    else note(root, 0, 6, .8);
+  } else if (id === 'orchestral-snare') {
+    hit('concert_snare', 0, .58, 4);
+    notes[0].articulation = 'roll';
+    hit('concert_snare', 4, .9, 2);
+  } else if (spec.drumIds && spec.drumIds.length > 1 && spec.drumIds.length < 10) {
+    const keys = spec.drumIds;
+    for (let i = 0; i < 8; i++) hit(keys[i % keys.length], i * .83, i % 2 ? .57 : .8);
+  } else if (id === 'maracas' || id === 'tambourine') {
+    for (let i = 0; i < 12; i++) hit(spec.drumIds![0], i / 2, i % 2 ? .52 : .84, .5);
+  } else if (spec.drumIds?.length === 1) {
     hit(spec.drumIds[0], 0, .48, 1.5);
     hit(spec.drumIds[0], 3, .88, 3);
   } else if (spec.isPercussion) {
@@ -30,7 +42,7 @@ export function auditionScore(spec: InstrumentSpec): Score {
     hit('tom_high', 5.5, .65);
     hit('tom_low', 5.75, .74);
     hit('crash', 6, .66);
-  } else if (['pipe-organ', 'choir', 'strings-ensemble', 'synth-pad'].includes(id)) {
+  } else if (['pipe-organ', 'choir', 'voice-oohs', 'slow-strings', 'tremolo-strings', 'strings-ensemble', 'synth-pad'].includes(id)) {
     const organ = id === 'pipe-organ';
     for (const pitch of [48, 55, 60, 65, 69]) note(pitch, 0, 2.85, .54);
     for (const pitch of [48, 55, 60, 64, 67]) note(pitch, 3, 3.3, .63);

@@ -411,3 +411,18 @@ main > .agent-guide { padding-block: clamp(40px, 11vh, 128px) 52px; text-align: 
   *, *::before, *::after { transition: none!important; animation: none!important }
   .voice:hover .instrument-icon, .piece:hover, .voices li:hover { transform: none }
 }
+
+.bank-trigger { margin-left: auto; margin-right: 8px; gap: 8px; font-size: 13px; white-space: nowrap }
+.bank-dialog { --tone: #54efb0; text-align: left; background: var(--raised) }
+.bank-dialog p { margin: 12px 0; line-height: 1.65; overflow-wrap: anywhere }
+.bank-dialog section { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--stroke); min-height: 58px }
+.bank-dialog section button { flex: 1; justify-content: flex-start; text-align: left; padding: 12px 0; font-size: 14px }
+.bank-dialog [aria-pressed=true] { color: var(--mint) }
+.bank-dialog label { position: relative; padding: 6px 10px; border-radius: 10px; font-size: 13px; background: var(--hover); overflow: hidden; cursor: pointer }
+.bank-dialog label:focus-within { outline: 2px solid var(--mint) }
+.bank-dialog input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100% }
+.bank-dialog [role=alert] { color: #ff948b }
+@media(max-width: 680px) {
+  .bank-trigger span { display: none }
+  .bank-trigger { width: 32px; height: 32px; margin-right: 0; padding: 0 }
+}

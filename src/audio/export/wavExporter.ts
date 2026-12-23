@@ -1,3 +1,7 @@
+import { automateMix, pitchAutomation } from '../automation';
+import { perform } from '../../shared/performance';
+import { VoiceRenderer } from '../VoiceRenderer';
+import { loadBank } from '../soundBanks';
 import { INSTRUMENT_BY_ID } from '../../shared/instruments';
 import type { Score } from '../../shared/schema';
 import { compileTimeline } from '../../shared/timeline';
@@ -24,6 +28,7 @@ export async function exportScoreToWav(
 
   onProgress?.('加载离线音色库...');
   const needsSoundfont = score.tracks.some((t) => INSTRUMENT_BY_ID.get(t.instrument)?.engine === 'soundfont');
+  const bank = await loadBank();
   const sf = needsSoundfont ? await loadLocalSoundFont() : null;
 
   onProgress?.('编排多轨音频渲染图...');
@@ -55,8 +60,10 @@ export async function exportScoreToWav(
   masterGain.connect(offlineCtx.destination);
 
   const pianoEngine = new PianoPhysicalEngine(offlineCtx);
-  const soundfontEngine = sf ? new SoundfontEngine(offlineCtx, sf) : null;
+  const soundfontEngine = sf ? new SoundfontEngine(offlineCtx, sf, bank.font) : null;
   const synthEngine = new SynthEngine(offlineCtx);
+
+  const renderer = new VoiceRenderer(offlineCtx, pianoEngine, synthEngine, soundfontEngine, bank);
 
   // Avoid creating thousands of future voices at once. Keep one continuous
   // render graph so held notes, compressor state and reverb cross each boundary.
@@ -76,7 +83,7 @@ export async function exportScoreToWav(
 
     const mix = ct.track.mix ?? spec.defaultMix;
     const trackGain = offlineCtx.createGain();
-    trackGain.gain.value = mix.volume;
+    trackGain.gain.value = ct.track.controls?.volume?.length ? 1 : mix.volume;
 
     const panner = offlineCtx.createStereoPanner();
     panner.pan.value = mix.pan;
@@ -84,37 +91,21 @@ export async function exportScoreToWav(
     const reverbSend = offlineCtx.createGain();
     reverbSend.gain.value = mix.reverbSend;
 
-    trackGain.connect(panner);
+    automateMix(offlineCtx, ct.track, timeline, trackGain, panner, reverbSend, mix.volume)(0, LEAD_IN_SECONDS);
+    const pitch = pitchAutomation(offlineCtx, ct.track, timeline);
     panner.connect(dryBus);
     panner.connect(reverbSend);
     reverbSend.connect(reverbBus);
 
-    const spans = resolveSustainedNoteSpans(ct.notes, ct.sustain, spec.supportsSustain);
+    const spans = resolveSustainedNoteSpans(perform(ct.notes), ct.sustain, spec.supportsSustain);
     for (const span of spans) {
       const startTime = LEAD_IN_SECONDS + span.note.startSec;
       const releaseTime = Math.max(startTime + 0.03, LEAD_IN_SECONDS + span.releaseSec);
 
       const batch = Math.floor(span.note.startSec / batchSeconds);
       batches[batch].attacks.push(() => {
-        if (spec.engine === 'piano-physical') {
-          return pianoEngine.scheduleNote(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-        } else if (spec.engine === 'soundfont' && soundfontEngine) {
-          return soundfontEngine.scheduleNote(
-            trackGain,
-            ct.track.instrument,
-            span.note.midi,
-            startTime,
-            releaseTime,
-            span.note.velocity
-          );
-        } else if (spec.engine === 'pipe-organ') {
-          return synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-        } else if (spec.engine === 'synth-pad') {
-          return synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-        } else if (spec.engine === 'synth-lead') {
-          return synthEngine.scheduleLead(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
-        }
-        return null;
+        const handle = renderer.play(trackGain, span.note, startTime, releaseTime);
+        return pitch(handle, span.note, startTime);
       });
     }
   }

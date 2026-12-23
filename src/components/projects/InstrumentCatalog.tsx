@@ -3,6 +3,7 @@ import {
   AudioLines, Drum, Guitar, LayoutGrid, Loader2, Megaphone, MicVocal, Music2,
   Piano, Play, Square, Waves, Wind, X,
 } from 'lucide-react';
+import { SoundBankPicker } from './SoundBankPicker';
 import { useAudition } from '../../hooks/useAudition';
 import type { SyncConnectionState } from '../../hooks/useProjectSync';
 import {
@@ -17,13 +18,14 @@ type Filter = keyof typeof categories;
 const filters = Object.keys(categories) as Filter[];
 const symbols = {
   all: LayoutGrid, keyboard: Piano, plucked: Guitar, bass: Waves, percussion: Drum,
-  strings: Music2, woodwind: Wind, brass: Megaphone, vocal: MicVocal, synth: AudioLines, chinese: Music2,
+  strings: Music2, woodwind: Wind, brass: Megaphone, vocal: MicVocal, synth: AudioLines, chinese: Music2, cinematic: AudioLines,
 };
 const instruments = Object.keys(INSTRUMENT_CATEGORIES).flatMap(key =>
   INSTRUMENT_REGISTRY.filter(spec => spec.category === key)
 );
 
 const tips: Record<InstrumentCategory, string> = {
+  cinematic: '按音符长度控制过渡。将上升音效的结尾和下一个重拍对齐。',
   keyboard: '左手低音拉开间距，右手用和弦转位衔接旋律，给主唱或独奏留出中音区。',
   plucked: '把和弦拆成错落的拨弦，句尾留半拍，让余音自然衰减。',
   bass: '让根音和底鼓落在同一拍，换和弦前用短经过音引向下一小节。',
@@ -40,6 +42,7 @@ const sources = {
   'pipe-organ': 'Band Zero 管风琴合成',
   'synth-pad': 'Band Zero 合成器 · Pad',
   'synth-lead': 'Band Zero 合成器 · Lead',
+  cinematic: 'Band Zero 影视音效合成',
   soundfont: '本地 SoundFont · TimGM6mb',
 };
 
@@ -64,7 +67,7 @@ function InstrumentDetails({ spec, onClose, player }: {
       <dt>演奏特点</dt><dd>{spec.description}</dd>
       {spec.drumIds && <><dt>鼓件</dt><dd>{spec.drumIds.map(id => DRUM_BY_ID.get(id)?.zhName).join('、')}</dd></>}
       <dt>编配建议</dt><dd>{tips[spec.category]}{spec.supportsSustain && '支持延音踏板，可随和声变化换踏板。'}</dd>
-      <dt>音源</dt><dd>{sources[spec.engine]}{spec.modeledFrom && ' · 模拟自 ' + spec.modeledFrom}</dd>
+      <dt>内置音源</dt><dd>{sources[spec.engine]}{spec.modeledFrom && ' · 模拟自 ' + spec.modeledFrom}</dd>
       <dt>乐器 ID</dt><dd><code>{spec.id}</code></dd>
     </dl>
   </dialog>;
@@ -92,7 +95,8 @@ export function InstrumentCatalog({ syncStatus }: { syncStatus: SyncConnectionSt
   const player = useAudition();
   const search = query.trim().toLowerCase();
   const results = instruments.filter(spec =>
-    [spec.zhName, spec.name, spec.id, spec.categoryLabel].some(value => value.toLowerCase().includes(search))
+    [spec.zhName, spec.name, spec.id, spec.categoryLabel,
+      ...(spec.drumIds?.map(id => DRUM_BY_ID.get(id)!.zhName) ?? []), ...(spec.drumIds ?? [])].some(value => value.toLowerCase().includes(search))
   );
   const matches = category === 'all' ? results : results.filter(spec => spec.category === category);
 
@@ -108,6 +112,7 @@ export function InstrumentCatalog({ syncStatus }: { syncStatus: SyncConnectionSt
     <main className="wrap">
       <div className="library-tools">
         <h1>乐器库</h1><span className="count" role="status">共 {matches.length} 种乐器</span>
+        <SoundBankPicker stop={player.stop} />
         <ViewSwitch list={list} onChange={value => {
           setList(value);
           localStorage.setItem('band-zero.catalog', value ? 'list' : 'grid');

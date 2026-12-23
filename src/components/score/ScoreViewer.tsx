@@ -315,7 +315,8 @@ function NoteTooltip({
   const drumSpec = note.drum ? DRUM_BY_ID.get(note.drum) : undefined;
   const titleLabel = info.isPercussion && drumSpec
     ? `${drumSpec.zhName} (${drumSpec.name})`
-    : `${note.pitchName} · MIDI ${note.midi}`;
+    : note.targetMidi === undefined ? `${note.pitchName} · MIDI ${note.midi}`
+    : `${note.pitchName} → ${midiToNoteName(note.targetMidi)}`;
 
   const left = Math.max(4, Math.min(window.innerWidth - 230, info.clientX + 14));
   const top = Math.max(12, info.clientY - 76);
@@ -340,6 +341,9 @@ function NoteTooltip({
             </span>
           </>
         )}
+        {note.articulation !== 'normal' && <>
+          <span>奏法</span><span className="text-right">{note.articulation}</span>
+        </>}
         <span>力度</span>
         <span className="text-right">{Math.round(note.velocity * 100)}%</span>
       </div>

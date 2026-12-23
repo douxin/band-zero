@@ -30,6 +30,15 @@ export function loadLocalSoundFont(url = DEFAULT_SOUNDFONT_URL): Promise<SoundFo
 
 // Relative gains for the bundled TimGM6mb samples, after SF2 attenuation.
 const INSTRUMENT_GAIN_CALIBRATION: Partial<Record<InstrumentId, number>> = {
+  'slow-strings': 2.1,
+  'tremolo-strings': .51,
+  'synth-strings': 1.18,
+  'muted-trumpet': 1.04,
+  'orchestral-snare': .54,
+  'orchestra-hit': 1.05,
+  harmonica: 1.05,
+  triangle: 1.35,
+  xun: .33,
   'electric-piano': 0.72,
   'acoustic-guitar': 0.74,
   'electric-guitar': 0.64,
@@ -102,6 +111,27 @@ interface VoiceShape {
 }
 
 const SHAPES: Partial<Record<InstrumentId, VoiceShape>> = {
+  // The GM low-pass cutoff masks the short high-frequency transients.
+  maracas: { cutoffHz: 16000 },
+  tambourine: { cutoffHz: 15000 },
+  triangle: { cutoffHz: 16000 },
+  'synth-strings': { cutoffHz: 3300, attack: .062, release: .32 },
+  piccolo: { cutoffHz: 7200 },
+  glockenspiel: { cutoffHz: 10800 },
+  'slow-strings': { attack: .46, release: .65 },
+  'tremolo-strings': { attack: .023, release: .18 },
+  'muted-guitar': { attack: .002, decay: .17, sustain: .03, release: .06 },
+  'orchestral-snare': { cutoffHz: 9400, resonance: 1.2 },
+  sheng: { attack: .064, cutoffHz: 3700, release: .14, vibratoCents: 4 },
+  xun: { attack: .095, cutoffHz: 1450, scoopCents: 27, vibratoCents: 11, release: .33 },
+  ruan: { attack: .003, cutoffHz: 3750, decay: 1.3, sustain: .04, release: .55 },
+  sanxian: { attack: .001, cutoffHz: 6400, decay: .49, sustain: .01, release: .16, scoopCents: 14 },
+  'morin-khuur': { attack: .043, cutoffHz: 2450, resonance: 2, scoopCents: 44, vibratoCents: 18 },
+  hulusi: { attack: .051, cutoffHz: 2200, scoopCents: 18, vibratoCents: 13 },
+  bangu: { cutoffHz: 6500, resonance: 2.2 },
+  'chinese-drum': { cutoffHz: 2200, resonance: 1.5 },
+  bianzhong: { attack: .003, decay: 2.3, sustain: .023, release: 1.4, cutoffHz: 4500 },
+  bangzi: { cutoffHz: 7200, resonance: 2.5 },
   guzheng: { attack: 0.002, decay: 2.6, sustain: 0.035, release: 1.05, scoopCents: 8 },
   guqin: { cutoffHz: 2350, attack: 0.006, decay: 3.8, sustain: 0.04, release: 0.98, scoopCents: 16 },
   erhu: { cutoffHz: 3300, resonance: 1.5, attack: 0.058, release: 0.21, scoopCents: 35, vibratoCents: 22 },
@@ -165,7 +195,7 @@ export class SoundfontEngine {
   private activeHandles = new Set<ActiveVoiceHandle>();
   private isOffline: boolean;
 
-  constructor(ctx: BaseAudioContext, sf: SoundFont2) {
+  constructor(ctx: BaseAudioContext, sf: SoundFont2, private hq?: SoundFont2) {
     this.ctx = ctx;
     this.sf = sf;
     this.isOffline = typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext;
@@ -177,16 +207,28 @@ export class SoundfontEngine {
     midi: number,
     startTime: number,
     releaseTime: number,
-    velocity: number
+    velocity: number, technique = 'normal', customVibrato = false
   ): ActiveVoiceHandle | null {
     const spec = INSTRUMENT_BY_ID.get(instrumentId);
     if (!spec) return null;
 
-    const shape = SHAPES[instrumentId];
+    const shape = { ...SHAPES[instrumentId] };
+    if (technique === 'spiccato' || technique === 'tremolo') {
+      shape.attack = .004;
+      shape.release = technique === 'spiccato' ? .047 : .08;
+    } else if (technique === 'marcato') {
+      shape.attack = .008;
+      shape.decay = .13;
+      shape.sustain = .64;
+    } else if (technique === 'harmonics') {
+      shape.cutoffHz = 2600;
+      shape.attack = .015;
+    }
     const clampedMidi = Math.max(0, Math.min(127, Math.round(midi)));
     const clampedVel = Math.max(0.08, Math.min(1.0, velocity));
 
-    const keyData = getInstrumentSample(this.sf, spec, clampedMidi);
+    const external = this.hq?.getKeyData(clampedMidi, spec.isPercussion ? 128 : 0, spec.gmProgram);
+    const keyData = external?.sample?.data.length ? external : getInstrumentSample(this.sf, spec, clampedMidi);
     if (!keyData || !keyData.sample || !keyData.sample.data || keyData.sample.data.length === 0) {
       return null;
     }
@@ -194,7 +236,7 @@ export class SoundfontEngine {
     const { sample, generators } = keyData;
     const header = sample.header;
     const sampleRate = header.sampleRate || 44100;
-    let audioBuffer = this.getOrCreateBuffer(header.name + ':' + header.start, sample.data, sampleRate);
+    let audioBuffer = this.getOrCreateBuffer((external ? 'hq:' : '') + header.name + ':' + header.start, sample.data, sampleRate);
 
     const getGen = (id: number): number | undefined => {
       const g = (generators as Record<number, { value?: number } | undefined>)[id];
@@ -217,6 +259,42 @@ export class SoundfontEngine {
     const scale = instrumentId === 'taiko' ? (getGen(56) ?? 100) / 100 : 1;
     const semitoneDiff = (clampedMidi - rootKey) * scale + coarseTune + fineTune / 100;
     let playbackRate = Math.max(1 / 16, Math.min(9, Math.pow(2, semitoneDiff / 12)));
+    if (instrumentId === 'triangle' && clampedMidi === 81 && !external) {
+      // The GM open triangle is a very short loop. Give it a decaying metal body.
+      if (!this.bufferCache.has('open-triangle')) {
+        const body = this.ctx.createBuffer(1, Math.ceil(this.ctx.sampleRate * 2.3), this.ctx.sampleRate);
+        const pcm = body.getChannelData(0), hit = audioBuffer.getChannelData(0);
+        for (let i = 0; i < pcm.length; i++) {
+          const t = i / this.ctx.sampleRate;
+          pcm[i] = .36 * (hit[Math.floor(t * sampleRate * playbackRate)] ?? 0)
+            + .21 * Math.sin(2*Math.PI*3140*t) * Math.exp(-2.5*t)
+            + .19 * Math.sin(2*Math.PI*4724*t) * Math.exp(-3.2*t)
+            + .1 * Math.sin(2*Math.PI*8190*t) * Math.exp(-6*t);
+        }
+        this.bufferCache.set('open-triangle', body);
+      }
+      audioBuffer = this.bufferCache.get('open-triangle')!;
+      playbackRate = 1;
+    }
+    if (instrumentId === 'bangu') playbackRate *= 1.48;
+    if (instrumentId === 'bangzi') playbackRate *= .82;
+    if (instrumentId === 'chinese-drum') {
+      const ctx = this.ctx;
+      const key = 'chinese-drum';
+      if (!this.bufferCache.has(key)) {
+        const body = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const pcm = body.getChannelData(0), hit = audioBuffer.getChannelData(0);
+        for (let i = 0; i < pcm.length; i++) {
+          const t = i / ctx.sampleRate;
+          pcm[i] = .62 * (hit[Math.floor(t * sampleRate * playbackRate)] ?? 0) +
+            .45 * Math.sin(2*Math.PI*72*t + 5*(1-Math.exp(-40*t))) * Math.exp(-4*t) +
+            .17 * Math.sin(2*Math.PI*117*t) * Math.exp(-7*t);
+        }
+        this.bufferCache.set(key, body);
+      }
+      audioBuffer = this.bufferCache.get(key)!;
+      playbackRate = 1;
+    }
     if (instrumentId === 'gong') {
       audioBuffer = this.bufferCache.get('gong') ?? gongBuffer(this.ctx, audioBuffer, playbackRate);
       this.bufferCache.set('gong', audioBuffer);
@@ -238,7 +316,7 @@ export class SoundfontEngine {
     // A single LFO keeps the scheduling cost independent of note duration.
     let vibrato: OscillatorNode | undefined;
     let depth: GainNode | undefined;
-    if (shape?.vibratoCents && releaseTime - startTime > 0.18) {
+    if (!customVibrato && technique !== 'vibrato' && shape?.vibratoCents && releaseTime - startTime > 0.18) {
       vibrato = this.ctx.createOscillator();
       vibrato.frequency.setValueAtTime(5.5, startTime);
       depth = this.ctx.createGain();
@@ -273,9 +351,10 @@ export class SoundfontEngine {
 
     // Volume ADSR envelope from SF2 generators
     const gainNode = this.ctx.createGain();
-    const rawAttenuationCb = Math.max(0, getGen(48) ?? 0);
+    const rawAttenuationCb = !external && instrumentId === 'triangle'
+      ? 52 : Math.max(0, getGen(48) ?? 0);
     const sfAttenLinear = Math.pow(10, -Math.min(480, rawAttenuationCb) / 200);
-    const calibration = INSTRUMENT_GAIN_CALIBRATION[instrumentId] ?? 0.72;
+    const calibration = external ? .72 : (INSTRUMENT_GAIN_CALIBRATION[instrumentId] ?? .72);
     const peakGain = Math.max(0.01, Math.min(1.15, Math.pow(clampedVel, 1.25) * sfAttenLinear * calibration));
 
     const attackSec = shape?.attack ?? (spec.isPercussion
@@ -335,7 +414,24 @@ export class SoundfontEngine {
 
     source.connect(filter);
     filter.connect(gainNode);
-    gainNode.connect(output);
+    // Preserve a continuous bow tone while varying bow pressure.
+    let bow: OscillatorNode | undefined;
+    let pressure: GainNode | undefined;
+    let bowDepth: GainNode | undefined;
+    if (instrumentId === 'tremolo-strings' && technique !== 'tremolo') {
+      bow = this.ctx.createOscillator();
+      bow.frequency.setValueAtTime(8.2 + .13 * (midi % 5), startTime);
+      pressure = this.ctx.createGain();
+      pressure.gain.value = .82;
+      bowDepth = this.ctx.createGain();
+      bowDepth.gain.value = .24;
+      bow.connect(bowDepth);
+      bowDepth.connect(pressure.gain);
+      gainNode.connect(pressure);
+      pressure.connect(output);
+      bow.start(startTime);
+      bow.stop(stopTime);
+    } else gainNode.connect(output);
 
     vibrato?.start(startTime + 0.18);
     vibrato?.stop(stopTime);
@@ -348,6 +444,9 @@ export class SoundfontEngine {
       cleaned = true;
       this.activeHandles.delete(handle);
       try {
+        bow?.disconnect();
+        bowDepth?.disconnect();
+        pressure?.disconnect();
         vibrato?.disconnect();
         depth?.disconnect();
         source.disconnect();
@@ -359,7 +458,7 @@ export class SoundfontEngine {
     };
 
     const handle: ActiveVoiceHandle = {
-      stopTime,
+      stopTime, detunes: [source.detune],
       disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;
@@ -368,6 +467,7 @@ export class SoundfontEngine {
           gainNode.gain.setValueAtTime(Math.max(0.0001, gainNode.gain.value), fadeAt);
           gainNode.gain.exponentialRampToValueAtTime(0.00005, fadeAt + 0.025);
           source.stop(fadeAt + 0.03);
+          bow?.stop(fadeAt + 0.03);
           vibrato?.stop(fadeAt + 0.03);
         } catch {
           cleanup();

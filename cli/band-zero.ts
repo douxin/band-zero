@@ -19,16 +19,15 @@ import {
 } from '../src/shared/instruments';
 import { beatToBarInfo, formatClock, midiToNoteName } from '../src/shared/musicTheory';
 import {
+  CURVES, ArticulationSchema, TrackControlsSchema,
   InstrumentIdSchema,
   NoteEventSchema,
   ProjectIdSchema,
   SectionSchema,
-  SustainEventSchema,
   TempoSegmentSchema,
   TimeSignatureSchema,
   type NoteEvent,
   type Score,
-  type SustainEvent,
   type TimeSignature,
   type Track,
   validateScoreDetailed,
@@ -143,7 +142,7 @@ async function readJsonInput(filePath?: string): Promise<unknown> {
 
 function extractNotesAndControls(input: unknown): {
   notes: NoteEvent[];
-  sustain?: SustainEvent[];
+  controls?: Track['controls'];
   mix?: Track['mix'];
 } {
   if (Array.isArray(input)) {
@@ -157,15 +156,9 @@ function extractNotesAndControls(input: unknown): {
     }
     const rawNotes = obj.notes;
     const notes = rawNotes.map((item) => NoteEventSchema.parse(item));
-    const rawSustain =
-      obj.controls && typeof obj.controls === 'object' && Array.isArray((obj.controls as Record<string, unknown>).sustain)
-        ? ((obj.controls as Record<string, unknown>).sustain as unknown[])
-        : Array.isArray(obj.sustain)
-          ? obj.sustain
-          : undefined;
-    const sustain = rawSustain ? rawSustain.map((s) => SustainEventSchema.parse(s)) : undefined;
+    const controls = TrackControlsSchema.optional().parse(obj.controls ?? (obj.sustain ? { sustain: obj.sustain } : undefined));
     const mix = obj.mix && typeof obj.mix === 'object' ? (obj.mix as Track['mix']) : undefined;
-    return { notes, sustain, mix };
+    return { notes, controls, mix };
   }
   throw new Error('Expected JSON array of notes or object { notes, controls?, mix? }');
 }
@@ -212,7 +205,7 @@ Commands:
       Print a compact token-efficient overview (sections, tracks, bar spans, ranges).
 
   score inspect <id> --track <trackId> [--bars 17-32] [--json]
-      Inspect notes and sustain controls for a track (optionally filtered to 1-based bars).
+      Inspect notes, pedal and automation controls for a track (optionally filtered to 1-based bars).
 
   score apply <id> [--file <score.json>] [--json]
       Validate and atomically write a complete Score JSON (from --file or stdin).
@@ -253,7 +246,8 @@ async function run(): Promise<void> {
   if (cmd === 'instruments') {
     const arrangement = {
       guide: '.agents/skills/band-zero/SKILL.md',
-      catalog: 'docs/instruments.md',
+      catalog: 'docs/instruments.md', performance: 'docs/performance.md',
+      articulations: ArticulationSchema.options, automation: CURVES,
       trackPolicy: 'No fixed ensemble size. Use independent parts as needed. Instruments may repeat with unique track IDs.',
       pitchPolicy: 'For isPercussion=true use drum from that instrument’s drumIds. Otherwise use concert pitch, including taiko, timpani and bells.',
     };
@@ -261,6 +255,8 @@ async function run(): Promise<void> {
     const lines = [
       arrangement.trackPolicy,
       arrangement.pitchPolicy,
+      'Articulations: ' + arrangement.articulations.join(', '),
+      'Automation: ' + arrangement.automation.join(', ') + ' (see ' + arrangement.performance + ')',
       `Built-in Instruments (${INSTRUMENT_REGISTRY.length}):`,
       ...INSTRUMENT_REGISTRY.map(i => [
         `  - ${i.id.padEnd(22)} ${i.name.padEnd(21)} (${i.zhName})`,
@@ -449,6 +445,8 @@ async function run(): Promise<void> {
         bars: barFilter ? `${barFilter.startBar}-${barFilter.endBar}` : 'all',
         noteCount: notes.length,
         notes,
+        controls: Object.fromEntries(Object.entries(track.controls ?? {}).map(([name, points]) =>
+          [name, points.filter(p => !barFilter || (p.beat >= barFilter.startBeat && p.beat < barFilter.endBeat))])),
         sustain,
       };
       printOutput(
@@ -601,14 +599,14 @@ async function run(): Promise<void> {
       }
 
       let notes: NoteEvent[] = [];
-      let sustain: SustainEvent[] | undefined;
+      let controls: Track['controls'];
       let fileMix: Track['mix'];
 
       const fileFlag = getStr(flags, 'file', 'f');
       if (fileFlag || !process.stdin.isTTY) {
         const parsedInput = extractNotesAndControls(await readJsonInput(fileFlag));
         notes = parsedInput.notes;
-        sustain = parsedInput.sustain;
+        controls = parsedInput.controls;
         fileMix = parsedInput.mix;
       }
 
@@ -622,7 +620,7 @@ async function run(): Promise<void> {
           reverbSend: getNum(flags, 'reverb', 'reverb-send') ?? fileMix?.reverbSend ?? spec.defaultMix.reverbSend,
         },
         notes,
-        ...(sustain && sustain.length > 0 ? { controls: { sustain } } : {}),
+        controls,
       };
 
       const nextScore: Score = {
@@ -685,53 +683,42 @@ async function run(): Promise<void> {
       const barsFlag = getStr(flags, 'bars');
 
       let incomingNotes: NoteEvent[] = [];
-      let incomingSustain: SustainEvent[] | undefined;
+      let incoming: Track['controls'];
       let incomingMix: Track['mix'];
 
       if (mode !== 'remove-bars') {
         const fileFlag = getStr(flags, 'file', 'f');
         const extracted = extractNotesAndControls(await readJsonInput(fileFlag));
         incomingNotes = extracted.notes;
-        incomingSustain = extracted.sustain;
+        incoming = extracted.controls;
         incomingMix = extracted.mix;
       }
 
-      if (mode === 'replace') {
-        currentTrack.notes = incomingNotes;
-        if (incomingSustain !== undefined) {
-          currentTrack.controls = incomingSustain.length > 0 ? { sustain: incomingSustain } : undefined;
-        }
-      } else if (mode === 'append') {
-        currentTrack.notes = [...currentTrack.notes, ...incomingNotes];
-        if (incomingSustain && incomingSustain.length > 0) {
-          currentTrack.controls = {
-            sustain: [...(currentTrack.controls?.sustain ?? []), ...incomingSustain],
-          };
-        }
-      } else if (mode === 'replace-bars' || mode === 'remove-bars') {
-        if (!barsFlag) throw new Error(`--bars <start-end> is required for --mode ${mode}`);
-        const range = parseBarsRange(barsFlag, tl.beatsPerBar);
-        const outside = (beat: number) => beat < range.startBeat - 1e-4 || beat >= range.endBeat - 1e-4;
-        if (incomingNotes.some(n => outside(n.startBeat)) ||
-            incomingSustain?.some(s => outside(s.beat) && !(s.beat === range.endBeat && !s.down))) {
-          throw new Error('Patch starts outside --bars. Use absolute beat positions within the selected bars.');
-        }
-        const keptNotes = currentTrack.notes.filter(
-          (n) => n.startBeat < range.startBeat - 1e-4 || n.startBeat >= range.endBeat - 1e-4
-        );
-        currentTrack.notes = mode === 'replace-bars' ? [...keptNotes, ...incomingNotes] : keptNotes;
-
-        if (currentTrack.controls?.sustain || incomingSustain) {
-          const keptSustain = (currentTrack.controls?.sustain ?? []).filter(
-            (s) => s.beat < range.startBeat - 1e-4 || s.beat >= range.endBeat - 1e-4
-          );
-          const mergedSustain =
-            mode === 'replace-bars' && incomingSustain
-              ? [...keptSustain, ...incomingSustain]
-              : keptSustain;
-          currentTrack.controls = mergedSustain.length > 0 ? { sustain: mergedSustain } : undefined;
+      const byBar = mode === 'replace-bars' || mode === 'remove-bars';
+      if (byBar && !barsFlag) throw new Error('--bars <start-end> is required for ' + mode);
+      const range = byBar ? parseBarsRange(barsFlag!, tl.beatsPerBar) : undefined;
+      const outside = (beat: number) => !!range && (beat < range.startBeat - 1e-4 || beat >= range.endBeat - 1e-4);
+      if (incomingNotes.some(n => outside(n.startBeat)) ||
+          incoming?.sustain?.some(s => outside(s.beat) && !(s.beat === range?.endBeat && !s.down)) ||
+          CURVES.some(key => incoming?.[key]?.some(p => outside(p.beat)))) {
+        throw new Error('Patch starts outside --bars. Use absolute beat positions within the selected bars.');
+      }
+      function merge<T>(old: T[], added: T[], beat: (item: T) => number) {
+        const kept = range ? old.filter(p => outside(beat(p))) : mode === 'append' ? old : [];
+        return [...kept, ...added];
+      }
+      currentTrack.notes = merge(currentTrack.notes, incomingNotes, n => n.startBeat);
+      const controls = currentTrack.controls ?? {};
+      if (incoming?.sustain || (byBar && controls.sustain)) {
+        controls.sustain = merge(controls.sustain ?? [], incoming?.sustain ?? [], p => p.beat);
+      }
+      for (const key of CURVES) {
+        // Replacing notes alone preserves authored automation. An explicit [] clears a lane.
+        if (incoming?.[key] || (mode === 'remove-bars' && controls[key])) {
+          controls[key] = merge(controls[key] ?? [], incoming?.[key] ?? [], p => p.beat);
         }
       }
+      if (Object.keys(controls).length) currentTrack.controls = controls;
 
       // Optional track metadata / mix overrides
       const newName = getStr(flags, 'name');

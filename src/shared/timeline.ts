@@ -1,6 +1,6 @@
 import { DRUM_BY_ID, INSTRUMENT_BY_ID, type DrumId, type InstrumentId } from './instruments';
 import { parsePitchToMidi } from './musicTheory';
-import type { ProjectSummary, Score, Section, TempoSegment, Track } from './schema';
+import type { NoteEvent, ProjectSummary, Score, Section, TempoSegment, Track } from './schema';
 
 interface ResolvedTempoSpan {
   startBeat: number;
@@ -25,7 +25,9 @@ export interface CompiledNoteEvent {
   pitchName: string;
   drum?: DrumId;
   velocity: number;
-  articulation: 'normal' | 'legato' | 'staccato' | 'accent';
+  articulation: NonNullable<NoteEvent['articulation']>;
+  targetMidi?: number;
+  customVibrato?: boolean;
 }
 
 export interface CompiledSustainEvent {
@@ -231,13 +233,19 @@ export function compileTimeline(score: Score): CompiledTimeline {
       const rawEndSec = beatToSec(note.startBeat + note.durationBeats);
       let durSec = Math.max(0.03, rawEndSec - rawStartSec);
 
-      if (articulation === 'staccato') {
+      if (articulation === 'spiccato') {
+        durSec = Math.max(.035, Math.min(.18, durSec * .4));
+      } else if (articulation === 'pizzicato') {
+        durSec = Math.min(.36, durSec);
+      } else if (articulation === 'marcato') {
+        durSec *= .8;
+      } else if (articulation === 'staccato') {
         durSec = Math.max(0.03, durSec * 0.55);
       } else if (articulation === 'legato') {
         durSec = durSec * 1.06;
       }
 
-      const velBoost = articulation === 'accent' ? Math.min(1, note.velocity * 1.18) : note.velocity;
+      const velBoost = articulation === 'marcato' ? Math.min(1, note.velocity * 1.28) : articulation === 'accent' ? Math.min(1, note.velocity * 1.18) : note.velocity;
 
       let midi = 60;
       let pitchName = 'C4';
@@ -273,6 +281,8 @@ export function compileTimeline(score: Score): CompiledTimeline {
         drum,
         velocity: velBoost,
         articulation,
+        ...(track.controls?.vibratoDepth?.length && { customVibrato: true }),
+        ...(note.targetPitch !== undefined && { targetMidi: parsePitchToMidi(note.targetPitch) }),
       };
     });
 
