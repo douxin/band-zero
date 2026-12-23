@@ -263,3 +263,37 @@ test('WAV batches keep one graph and schedule each attack once across render che
   assert.deepEqual(counts, [2, 3, 4]);
   assert.equal(stages.filter(stage => stage.endsWith('%')).length, 2);
 });
+
+test('dense WAV batches disconnect finished voices only after their release tails', async t => {
+  const checkpoints: number[] = [];
+  const stopped: number[] = [];
+  const disconnected: number[][] = [];
+  class DenseGraph extends AudioGraph {
+    createOscillator() {
+      const osc = super.createOscillator();
+      let stopTime = 0;
+      return {
+        ...osc,
+        stop(time = 0) { stopTime = time; },
+        disconnect() { stopped.push(stopTime); },
+      };
+    }
+    suspend(time: number) {
+      checkpoints.push(time);
+      return Promise.resolve();
+    }
+    async resume() { disconnected.push(stopped.splice(0)); }
+  }
+  Object.defineProperty(globalThis, 'OfflineAudioContext', { configurable: true, value: DenseGraph });
+  t.after(() => { Reflect.deleteProperty(globalThis, 'OfflineAudioContext'); });
+  const score = ensemble([INSTRUMENT_BY_ID.get('pipe-organ')!]);
+  score.timing.bpm = 60;
+  score.tracks[0].notes = Array.from({ length: 32 }, (_, i) => ({
+    pitch: 40 + i, startBeat: 0, durationBeats: i === 0 ? 2 : 0.15, velocity: .7,
+  }));
+  await exportScoreToWav(score);
+  assert.deepEqual(checkpoints, [0.5, 1, 1.5, 2]);
+  // Both pipes stop at 0.48s. Retain them past the first boundary for filter decay.
+  assert.deepEqual(disconnected.map(group => group.length), [0, 62, 0, 0]);
+  assert.ok(disconnected[1].every(time => Math.abs(time - 0.48) < 1e-6));
+});

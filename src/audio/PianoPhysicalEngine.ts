@@ -1,6 +1,8 @@
 import { midiToFrequency } from '../shared/musicTheory';
 
 export interface ActiveVoiceHandle {
+  readonly stopTime: number;
+  disconnect: () => void;
   stopImmediately: (fadeAt: number) => void;
 }
 
@@ -211,6 +213,8 @@ export class PianoPhysicalEngine {
     };
 
     const handle: ActiveVoiceHandle = {
+      stopTime,
+      disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;
         try {

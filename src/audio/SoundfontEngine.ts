@@ -359,6 +359,8 @@ export class SoundfontEngine {
     };
 
     const handle: ActiveVoiceHandle = {
+      stopTime,
+      disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;
         try {

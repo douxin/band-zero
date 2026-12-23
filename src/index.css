@@ -166,14 +166,14 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 .readout time { font-size: 21px; color: var(--mint) }
 .readout time span, .readout small { font-size: 13px; color: #acaeb7 }
 .output { justify-self: end; gap: 14px }
-.master { display: flex; flex-direction: column; align-items: stretch; width: clamp(80px,9vw,160px); padding-bottom: 4px }
+.signal-level { display: grid; gap: 5px; width: clamp(80px,9vw,160px); font-size: 11px; color: var(--muted); white-space: nowrap }
 .transport input { appearance: none; border-radius: 8px; cursor: pointer; height: 4px; min-width: 0; width: 100%; border-block: 10px solid transparent; background-clip: content-box!important; box-sizing: content-box }
 .transport input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; background: white; border-radius: 50%; box-shadow: 0 1px 4px #0007 }
 .transport .seek { grid-column: 1/-1; height: 3px; margin-top: 3px }
-.master meter { appearance: none; width: 100%; height: 5px; border: none; background: #101114; mask: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 6px) }
-.master meter::-webkit-meter-bar { background: #101114; border: none; height: 5px }
-.master meter::-webkit-meter-optimum-value { background: var(--mint) }
-.master meter::-moz-meter-bar { background: var(--mint) }
+.signal-level meter { appearance: none; width: 100%; height: 5px; border: none; background: #101114; mask: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 6px) }
+.signal-level meter::-webkit-meter-bar { background: #101114; border: none; height: 5px }
+.signal-level meter::-webkit-meter-optimum-value { background: var(--mint) }
+.signal-level meter::-moz-meter-bar { background: var(--mint) }
 .exports { position: relative; z-index: 50 }
 .exports summary { gap: 7px; cursor: pointer; background: #ffffff06; box-shadow: var(--shine); list-style: none }
 .exports summary::-webkit-details-marker { display: none }
@@ -183,11 +183,7 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 .view-options b { font-size: 15px; color: white; white-space: nowrap }
 .view-options code { font-size: 12px; max-width: 170px; color: #999fa9; margin-inline: 6px 16px }
 .view-options .section-name { color: var(--mint); margin-left: 8px }
-.view-options .follow { margin-left: auto; margin-right: 14px; gap: 10px; white-space: nowrap }
-.follow i { border-radius: 20px; background: #44484f; padding: 3px; width: 34px; display: flex }
-.follow i:before { content: ''; width: 14px; height: 14px; background: white; border-radius: 50%; transition: transform .18s }
-.follow[aria-checked="true"] i { background: #2dd899 }
-.follow[aria-checked="true"] i:before { transform: translateX(14px) }
+.view-options .icon-btn:first-of-type { margin-left: auto }
 .view-options .icon-btn, .view-options .outline-btn { height: 30px; min-width: 32px; border-radius: 7px }
 .lane-title { display: grid; grid-template-columns: 48px minmax(0,1fr); align-content: center; gap: 2px 13px; padding-inline: 14px 9px; background: var(--panel); border-right: 1px solid var(--stroke); border-left: 3px solid var(--tone); transition: background .16s; box-shadow: var(--shine) }
 .lane-title:hover { background: var(--hover) }
@@ -215,7 +211,7 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
   .readout { grid-column: 1/-1; grid-row: 1; height: 38px; justify-content: space-evenly }
   .readout time { font-size: 17px }
   .transport .seek { margin-top: -4px }
-  .master { width: clamp(72px,20vw,155px) }
+  .signal-level { width: clamp(72px,20vw,155px) }
   .view-options code { display: none }
   .studio-head { gap: 10px; padding-block: 10px }
   .thumbnail { width: 51px; height: 46px }
@@ -228,7 +224,6 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
   .studio-head .sync, .view-options .section-name, .exports summary span, .exports summary svg:last-child { display: none }
   .exports summary { padding: 0; justify-content: center; height: 32px; min-width: 32px }
   .view-options { font-size: 12px; gap: 5px; padding-block: 7px }
-  .view-options .follow { margin-right: 3px; gap: 5px }
   .transport { padding-top: 9px }
   .readout { font-size: 13px }
   .readout time { font-size: 14px }
@@ -249,7 +244,7 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
   .studio-head { gap: 7px }
   .studio-head .thumbnail { width: 40px; height: 40px }
   .playback { gap: 3px }
-  .master { width: 60px }
+  .signal-level { width: 60px }
   .readout > * { padding-inline: 3px }
   .view-options b { font-size: 13px }
 }

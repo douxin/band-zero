@@ -1,7 +1,7 @@
 import { INSTRUMENT_BY_ID } from '../../shared/instruments';
 import type { Score } from '../../shared/schema';
 import { compileTimeline } from '../../shared/timeline';
-import { PianoPhysicalEngine } from '../PianoPhysicalEngine';
+import { PianoPhysicalEngine, type ActiveVoiceHandle } from '../PianoPhysicalEngine';
 import { createStudioHallIR } from '../reverbIr';
 import { SoundfontEngine, loadLocalSoundFont } from '../SoundfontEngine';
 import { resolveSustainedNoteSpans } from '../sustainResolver';
@@ -60,9 +60,15 @@ export async function exportScoreToWav(
 
   // Avoid creating thousands of future voices at once. Keep one continuous
   // render graph so held notes, compressor state and reverb cross each boundary.
+  const noteCount = timeline.tracks.reduce((count, track) => count + track.notes.length, 0);
+  // Aim for eight upcoming attacks, with fewer suspensions for sparse scores.
   const batchSeconds = typeof offlineCtx.suspend === 'function' && typeof offlineCtx.resume === 'function'
-    ? 4 : totalSec;
-  const batches = Array.from({ length: Math.floor(timeline.totalSeconds / batchSeconds) + 1 }, () => [] as Array<() => void>);
+    ? Math.max(0.5, Math.min(4, 8 * timeline.totalSeconds / Math.max(1, noteCount)))
+    : totalSec;
+  const batches = Array.from({ length: Math.floor(timeline.totalSeconds / batchSeconds) + 1 }, () => ({
+    attacks: [] as Array<() => ActiveVoiceHandle | null>,
+    disconnects: [] as Array<() => void>,
+  }));
 
   for (const ct of timeline.tracks) {
     const spec = INSTRUMENT_BY_ID.get(ct.track.instrument);
@@ -89,11 +95,11 @@ export async function exportScoreToWav(
       const releaseTime = Math.max(startTime + 0.03, LEAD_IN_SECONDS + span.releaseSec);
 
       const batch = Math.floor(span.note.startSec / batchSeconds);
-      batches[batch].push(() => {
+      batches[batch].attacks.push(() => {
         if (spec.engine === 'piano-physical') {
-          pianoEngine.scheduleNote(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+          return pianoEngine.scheduleNote(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
         } else if (spec.engine === 'soundfont' && soundfontEngine) {
-          soundfontEngine.scheduleNote(
+          return soundfontEngine.scheduleNote(
             trackGain,
             ct.track.instrument,
             span.note.midi,
@@ -102,26 +108,45 @@ export async function exportScoreToWav(
             span.note.velocity
           );
         } else if (spec.engine === 'pipe-organ') {
-          synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+          return synthEngine.scheduleOrgan(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
         } else if (spec.engine === 'synth-pad') {
-          synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+          return synthEngine.schedulePad(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
         } else if (spec.engine === 'synth-lead') {
-          synthEngine.scheduleLead(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
+          return synthEngine.scheduleLead(trackGain, span.note.midi, startTime, releaseTime, span.note.velocity);
         }
+        return null;
       });
     }
   }
 
+  function scheduleBatch(batch: typeof batches[number]) {
+    for (const disconnect of batch.disconnects) disconnect();
+    batch.disconnects.length = 0;
+    for (const attack of batch.attacks) {
+      const voice = attack();
+      if (!voice) continue;
+      // Allow filters to ring out after the last source stops. The shared
+      // reverb and compressor stay connected for the entire render.
+      const cleanupBatch = Math.ceil((voice.stopTime + 0.1) / batchSeconds);
+      batches[cleanupBatch]?.disconnects.push(voice.disconnect);
+    }
+  }
+
   // The lead-in keeps the next attack safely beyond the suspension quantum.
+  let progress = 0;
   const checkpoints = batches.slice(1).map((batch, index) => {
     const time = (index + 1) * batchSeconds;
     return offlineCtx.suspend(time).then(async () => {
-      for (const schedule of batch) schedule();
-      onProgress?.('正在离线合成 WAV · ' + Math.floor(time / totalSec * 100) + '%');
+      scheduleBatch(batch);
+      const percent = Math.floor(time / totalSec * 100);
+      if (percent > progress) {
+        progress = percent;
+        onProgress?.('正在离线合成 WAV · ' + percent + '%');
+      }
       await offlineCtx.resume();
     });
   });
-  for (const schedule of batches[0]) schedule();
+  scheduleBatch(batches[0]);
   onProgress?.('正在离线合成 WAV 音频...');
   const [renderedBuffer] = await Promise.all([offlineCtx.startRendering(), ...checkpoints]);
 

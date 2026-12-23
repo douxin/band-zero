@@ -59,7 +59,6 @@ export function ProjectDetailPage({
   const [monitor, setMonitor] = useState<Monitor>(() => new Map());
   const silent = useMemo(() => silentTracks(score?.tracks ?? [], monitor), [score, monitor]);
   const levelRef = useRef<HTMLMeterElement>(null);
-  const [volume, setVolume] = useState(0.88);
   const [zoom, setZoom] = useState<number | null>(null);
   const [autoFollow, setAutoFollow] = useState(true);
   const [viewportWidth, setViewportWidth] = useState(960);
@@ -70,6 +69,7 @@ export function ProjectDetailPage({
   const lastSeen = useRef(lastSyncEvent);
   const request = useRef(0);
   const loaded = useRef<Score | null>(null);
+  const cachedWav = useRef<Blob | null>(null);
   const engineRef = useRef<BandZeroAudioEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -113,6 +113,7 @@ export function ProjectDetailPage({
         if (token !== request.current) return;
         if (isLiveUpdate && JSON.stringify(project) === JSON.stringify(loaded.current)) return;
         loaded.current = project;
+        cachedWav.current = null;
         const wasPlaying = engineRef.current?.getStatus() === 'playing';
         setScore(project);
         setMonitor(new Map());
@@ -209,6 +210,7 @@ export function ProjectDetailPage({
     if (engine.getStatus() === 'playing') {
       engine.pause();
     } else {
+      setAutoFollow(true);
       void engine.play();
     }
   }, []);
@@ -218,6 +220,7 @@ export function ProjectDetailPage({
   }, []);
 
   const handleSeek = useCallback((sec: number) => {
+    setAutoFollow(true);
     engineRef.current?.seek(sec);
   }, []);
 
@@ -227,11 +230,6 @@ export function ProjectDetailPage({
       engineRef.current?.setLoop(next);
       return next;
     });
-  }, []);
-
-  const handleVolumeChange = useCallback((vol: number) => {
-    setVolume(vol);
-    engineRef.current?.setMasterVolume(vol);
   }, []);
 
   // Listening hotkeys (Space = play/pause, Escape = stop)
@@ -278,7 +276,9 @@ export function ProjectDetailPage({
   const handleExportWav = async () => {
     if (!score || exportingWavStage) return;
     try {
-      const blob = await exportScoreToWav(score, (stage) => setExportingWavStage(stage));
+      const blob = cachedWav.current ?? await exportScoreToWav(score, setExportingWavStage);
+      // A live update can replace the score while the previous version renders.
+      if (loaded.current === score) cachedWav.current = blob;
       triggerDownload(blob, `${score.id}.wav`);
       showToast(`已导出 WAV 音频：${score.id}.wav`);
     } catch (err) {
@@ -368,19 +368,15 @@ export function ProjectDetailPage({
         totalBars={timeline.totalBars}
         currentSectionName={activeSection?.name}
         loopEnabled={loopEnabled}
-        volume={volume}
         pxPerBeat={pxPerBeat}
-        autoFollow={autoFollow}
         disabled={!hasNotes}
         onTogglePlay={handleTogglePlay}
         onStop={handleStop}
         onSeek={handleSeek}
         onToggleLoop={handleToggleLoop}
-        onVolumeChange={handleVolumeChange}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onZoomFit={handleZoomFit}
-        onToggleAutoFollow={() => setAutoFollow((f) => !f)}
       />
 
       {/* Main Read-Only Multi-Track Score Area */}

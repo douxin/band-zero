@@ -38,6 +38,7 @@ export function ScoreViewer({
   onSeekSec,
 }: ScoreViewerProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const lastScrollLeft = useRef(0);
   const [headerWidth, setHeaderWidth] = useState(256);
   const [height, setHeight] = useState(600);
   const [scrollLeft, setScrollLeft] = useState(0);
@@ -78,6 +79,7 @@ export function ScoreViewer({
     if (playheadPx > visibleEnd - viewportWidth * 0.2 || playheadPx < visibleStart) {
       const target = Math.max(0, playheadPx - viewportWidth * 0.25);
       el.scrollLeft = target;
+      lastScrollLeft.current = el.scrollLeft;
       setScrollLeft(el.scrollLeft);
     }
   }, [isPlaying, autoFollow, playheadBeat, pxPerBeat, viewportWidth]);
@@ -134,11 +136,13 @@ export function ScoreViewer({
     <div className="relative flex flex-1 flex-col overflow-hidden bg-[#15171b]">
       <div
         ref={scrollRef}
-        onWheel={e => {
-          if (autoFollow && (e.deltaX || e.shiftKey && e.deltaY)) onManualScroll();
+        onScroll={e => {
+          const left = e.currentTarget.scrollLeft;
+          if (left === lastScrollLeft.current) return;
+          lastScrollLeft.current = left;
+          setScrollLeft(left);
+          if (isPlaying && autoFollow && timelineWidthPx > viewportWidth) onManualScroll();
         }}
-        onTouchMove={() => { if (autoFollow && timelineWidthPx > viewportWidth) onManualScroll(); }}
-        onScroll={(e) => setScrollLeft(e.currentTarget.scrollLeft)}
         className="relative flex-1 overflow-auto overscroll-contain"
       >
         <div style={{ width: `${headerWidth + timelineWidthPx}px` }} className="min-h-full">

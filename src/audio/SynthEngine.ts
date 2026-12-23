@@ -42,11 +42,12 @@ export class SynthEngine {
     blend.gain.value = 0.13;
     octave.connect(blend);
     blend.connect(amp);
+    const stopTime = end + 0.28;
     for (const pipe of [principal, octave]) {
       pipe.start(startTime);
-      pipe.stop(end + 0.28);
+      pipe.stop(stopTime);
     }
-    return this.registerHandle([principal, octave], [amp, blend], amp);
+    return this.registerHandle([principal, octave], [amp, blend], amp, stopTime);
   }
 
   public schedulePad(
@@ -104,7 +105,7 @@ export class SynthEngine {
       subNodes.push(g);
     });
 
-    return this.registerHandle(oscs, subNodes, amp);
+    return this.registerHandle(oscs, subNodes, amp, stopTime);
   }
 
   public scheduleLead(
@@ -181,7 +182,7 @@ export class SynthEngine {
     osc2.stop(stopTime);
     lfo.stop(stopTime);
 
-    return this.registerHandle([osc1, osc2, lfo], [filter, amp, g1, g2, lfoGain], amp);
+    return this.registerHandle([osc1, osc2, lfo], [filter, amp, g1, g2, lfoGain], amp, stopTime);
   }
 
   public stopAll(): void {
@@ -195,7 +196,8 @@ export class SynthEngine {
   private registerHandle(
     oscs: OscillatorNode[],
     extraNodes: AudioNode[],
-    amp: GainNode
+    amp: GainNode,
+    stopTime: number
   ): ActiveVoiceHandle {
     let cleaned = false;
     const cleanup = () => {
@@ -219,6 +221,8 @@ export class SynthEngine {
     };
 
     const handle: ActiveVoiceHandle = {
+      stopTime,
+      disconnect: cleanup,
       stopImmediately: (fadeAt: number) => {
         if (cleaned) return;
         try {
