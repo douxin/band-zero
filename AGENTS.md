@@ -1,9 +1,38 @@
-本项目是要做一个数字版的乐队，里面有各类不同的乐器，乐曲谱子是以程一定的数据结构来存储的，用 Agent 可以谱出曲子，乐器可以播放这些曲子，从而实现 Agent 作曲、程序可以播放成品的效果。
+本项目是一个 **Agent-First 的数字乐队平台（Agent Band v2）**：由外部 AI Agent（如 `pi`、`codex`、`antigravity`）在本仓库目录下谱曲、编配和修改作品，前端提供项目管理、只读多轨谱面展示以及离线高品质合成播放与导出（WAV / MIDI）。
 
-`@docs/init-idea.md` 中是本项目做的第一版，使用钢琴来验证了可行性。
+- `@docs/init-idea.md`：v1 钢琴可行性验证初衷文档（已完成验证）。
+- `@docs/product-spec.md`：v2 数字乐队完整产品设计与技术规格文档。
+- `@.agents/skills/compose-music/SKILL.md`：**作曲 / 编曲 / 改曲标准 Agent Skill（创作或修改作品前请先阅读）**。
 
-接下来我们就是要丰富本项目，要变成一个更加完整的用来创造音乐的应用。三维的乐器的界面可以去掉，就只保留程序的核心即可，不需要为人提供交互的界面，此程序仅为 Agent 创作。
+## 目录与运行
 
-用户进入本产品，先是显示所有作品，每个作品就是一个项目，可以管理项目。在每个项目下，页面主要区域要显示当前作品的谱子，多种乐器就是竖向的依次排列，每种乐器的那一行，最左边显示乐器的图标、右侧就是在对应的时间点上它的音符是啥。乐器的增删都是由 agent 来决定的。前端界面上只要能看出来是哪些乐器、以及该乐器在整首曲子的什么地方是什么音符啥的就行，不需要对这些乐器的控制操作，这些都是由 agent 自行完成，不需要呈现在界面上。
+- 作品数据：`projects/<project-id>/score.json`（Beat 拍数制 Schema v2，单一数据源，落盘即通过 SSE 实时同步至前端）。
+- 启动开发服务：`npm run dev`（默认 `http://127.0.0.1:5173`，内置项目 REST API 与实时文件监听 SSE）。
+- 构建与独立运行：`npm run build && npm run start`。
 
-然后要有 agent skills、或者是 cli 之类的工具，我在使用的时候是使用电脑上已有的 agent（如 pi、codex、antigravity 等）打开这个项目目录，在项目目录下来执行生成乐曲的动作，agent 生成的结果可以是通过 skill/cli 等形式推送到系统里、并反馈到前端页面上，点击播放后，就可以播放合成的音乐了。对于已生成作品的修改也是一样的方式，在 agent 中发送指令来修改，修改后反应到前端界面上。
+## `band` CLI 常用命令速查
+
+所有面向 Agent 的作曲、轨道增删和局部修改均应通过 `npm run band -- <cmd>` 完成（非交互式、支持 `--json`、自动校验与原子写入）：
+
+```bash
+# 查看 12 种内置乐器与 11 种鼓件映射
+npm run band -- instruments --json
+
+# 项目管理
+npm run band -- project list --json
+npm run band -- project create <id> --title "<标题>" --bpm 110 --meter 4/4 --key "C major" --json
+npm run band -- project delete <id> --json
+
+# 查阅现有作品（低 Token 总览 & 局部小节检视）
+npm run band -- score summary <id> --json
+npm run band -- score inspect <id> --track <trackId> --bars 17-32 --json
+
+# 写入整曲 & 体检校验
+npm run band -- score apply <id> --file <score.json> --json
+npm run band -- score validate <id> --json
+
+# 轨道级编配与局部修改（不破坏其他轨道）
+npm run band -- track add <id> --instrument <instId> --name "<轨名>" --file <notes.json> --json
+npm run band -- track remove <id> --track <trackId> --json
+npm run band -- track patch <id> --track <trackId> --mode replace-bars --bars 17-24 --file <patch.json> --json
+```

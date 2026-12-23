@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "id": "clair-de-lune",
+  "meta": {
+    "title": "Clair de Lune",
+    "subtitle": "Claude Debussy",
+    "composer": "Claude Debussy",
+    "genre": "印象派古典",
+    "description": "德彪西《月光》经典降 D 大调三度下行与温暖低音和声开篇段落。",
+    "createdAt": "2026-12-22T14:05:00.000Z",
+    "updatedAt": "2026-12-22T14:05:00.000Z"
+  },
+  "timing": {
+    "bpm": 60,
+    "timeSignature": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "keySignature": "Db major"
+  },
+  "sections": [
+    {
+      "id": "opening",
+      "name": "Andante très expressif",
+      "startBeat": 0,
+      "endBeat": 12,
+      "color": "#6366f1"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track-piano",
+      "instrument": "grand-piano",
+      "name": "Concert Grand Piano",
+      "mix": {
+        "volume": 0.9,
+        "pan": 0,
+        "reverbSend": 0.24
+      },
+      "notes": [
+        {
+          "startBeat": 0,
+          "durationBeats": 2.1,
+          "pitch": "F5",
+          "velocity": 0.56
+        },
+        {
+          "startBeat": 0,
+          "durationBeats": 2.1,
+          "pitch": "A5",
+          "velocity": 0.6
+        },
+        {
+          "startBeat": 1.7,
+          "durationBeats": 1.2,
+          "pitch": "C#5",
+          "velocity": 0.54
+        },
+        {
+          "startBeat": 1.7,
+          "durationBeats": 1.2,
+          "pitch": "F5",
+          "velocity": 0.58
+        },
+        {
+          "startBeat": 2.6,
+          "durationBeats": 1.6,
+          "pitch": "C5",
+          "velocity": 0.55
+        },
+        {
+          "startBeat": 2.6,
+          "durationBeats": 1.6,
+          "pitch": "D#5",
+          "velocity": 0.58
+        },
+        {
+          "startBeat": 4,
+          "durationBeats": 0.55,
+          "pitch": "C#5",
+          "velocity": 0.56
+        },
+        {
+          "startBeat": 4,
+          "durationBeats": 0.55,
+          "pitch": "F5",
+          "velocity": 0.6
+        },
+        {
+          "startBeat": 4.55,
+          "durationBeats": 0.55,
+          "pitch": "C5",
+          "velocity": 0.54
+        },
+        {
+          "startBeat": 4.55,
+          "durationBeats": 0.55,
+          "pitch": "D#5",
+          "velocity": 0.58
+        },
+        {
+          "startBeat": 5.1,
+          "durationBeats": 1.9,
+          "pitch": "A#4",
+          "velocity": 0.55
+        },
+        {
+          "startBeat": 5.1,
+          "durationBeats": 1.9,
+          "pitch": "C#5",
+          "velocity": 0.58
+        },
+        {
+          "startBeat": 6.7,
+          "durationBeats": 3.4,
+          "pitch": "C#2",
+          "velocity": 0.56
+        },
+        {
+          "startBeat": 6.7,
+          "durationBeats": 3.4,
+          "pitch": "G#2",
+          "velocity": 0.5
+        },
+        {
+          "startBeat": 7,
+          "durationBeats": 1.5,
+          "pitch": "G#4",
+          "velocity": 0.56
+        },
+        {
+          "startBeat": 7,
+          "durationBeats": 1.5,
+          "pitch": "C5",
+          "velocity": 0.6
+        },
+        {
+          "startBeat": 8.35,
+          "durationBeats": 1.6,
+          "pitch": "F4",
+          "velocity": 0.56
+        },
+        {
+          "startBeat": 8.35,
+          "durationBeats": 1.6,
+          "pitch": "G#4",
+          "velocity": 0.6
+        },
+        {
+          "startBeat": 9.8,
+          "durationBeats": 2.6,
+          "pitch": "C#4",
+          "velocity": 0.54
+        },
+        {
+          "startBeat": 9.8,
+          "durationBeats": 2.6,
+          "pitch": "F4",
+          "velocity": 0.58
+        },
+        {
+          "startBeat": 9.8,
+          "durationBeats": 2.6,
+          "pitch": "G#4",
+          "velocity": 0.6
+        }
+      ],
+      "controls": {
+        "sustain": [
+          {
+            "beat": 0,
+            "down": true
+          },
+          {
+            "beat": 6.55,
+            "down": false
+          },
+          {
+            "beat": 6.68,
+            "down": true
+          },
+          {
+            "beat": 12.8,
+            "down": false
+          }
+        ]
+      }
+    }
+  ]
+}
