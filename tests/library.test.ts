@@ -9,6 +9,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ProjectFileWatcher, type ProjectSyncEvent } from '../server/fileWatcher';
 import { listProjects } from '../server/projectStore';
 import { ProjectsPage } from '../src/pages/ProjectsPage';
+import { InstrumentCatalog } from '../src/components/projects/InstrumentCatalog';
+import { INSTRUMENT_REGISTRY } from '../src/shared/instruments';
 import type { ProjectSummary } from '../src/shared/schema';
 
 function renderLibrary(projects: ProjectSummary[], loadError = '') {
@@ -21,13 +23,23 @@ function renderLibrary(projects: ProjectSummary[], loadError = '') {
 
 test('an empty library offers a prompt, while a failed load offers a retry', () => {
   const empty = renderLibrary([]);
-  for (const text of ['pi', 'Codex', 'AGENTS.md', '复制指令', '科幻电影', '太空', '心跳']) {
+  for (const text of ['pi', 'Codex', 'AGENTS.md', '复制指令', '科幻电影', '太空', '心跳', '乐器库']) {
     assert.ok(empty.includes(text), text);
   }
   assert.doesNotMatch(empty, /新建项目|排序方式|清空搜索|type="search"/);
   const error = renderLibrary([], '无法加载作品库');
   assert.match(error, /重新加载/);
   assert.doesNotMatch(error, /复制指令/);
+});
+
+test('the instrument catalog lists every registered sound exactly once, including drum kits', () => {
+  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { onClose() {} }));
+  const ids = Array.from(html.matchAll(/<code>([^<]+)<\/code>/g), match => match[1]);
+  assert.deepEqual(ids.sort(), INSTRUMENT_REGISTRY.map(spec => spec.id).sort());
+  for (const spec of INSTRUMENT_REGISTRY) {
+    assert.ok(html.includes(spec.zhName) && html.includes(spec.name) && html.includes(spec.rangeLabel), spec.id);
+  }
+  assert.match(html, /闭合踩镲/);
 });
 
 test('saving the first score via CLI notifies the library and reveals its browsing controls', async t => {
@@ -61,6 +73,7 @@ test('saving the first score via CLI notifies the library and reveals its browsi
   const html = renderLibrary(await listProjects(root));
   assert.match(html, /First score/);
   assert.match(html, /创作指南/);
+  assert.match(html, /乐器库/);
   assert.match(html, /排序方式/);
   assert.doesNotMatch(html, /新建项目|创作第一首作品/);
 });

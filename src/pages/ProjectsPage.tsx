@@ -1,11 +1,12 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpDown, BookOpen, ChevronDown, Copy, Ellipsis, LayoutGrid, List, Loader2, Music2,
-  Pause, Pencil, Play, Search, Trash2, X,
+  Pause, Pencil, Piano, Play, Search, Trash2, X,
 } from 'lucide-react';
 import { Cover } from '../components/projects/Cover';
 import { usePreview } from '../hooks/usePreview';
 import { AgentGuide } from '../components/projects/AgentGuide';
+import { InstrumentCatalog } from '../components/projects/InstrumentCatalog';
 import type { SyncConnectionState } from '../hooks/useProjectSync';
 import { INSTRUMENT_BY_ID } from '../shared/instruments';
 import { formatClock } from '../shared/musicTheory';
@@ -56,6 +57,7 @@ export function ProjectsPage({
     () => typeof window !== 'undefined' && window.localStorage.getItem('band-zero.view') === 'list'
   );
   const [guideOpen, setGuideOpen] = useState(false);
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const hasProjects = projects.length > 0;
   useEffect(() => {
     if (!hasProjects) {
@@ -138,6 +140,9 @@ export function ProjectsPage({
             </label>
           )}
           <SyncBadge status={syncStatus} />
+          <button className="outline-btn" aria-haspopup="dialog" onClick={() => setCatalogOpen(true)}>
+            <Piano size={16} />乐器库
+          </button>
           {hasProjects && (
             <button className="outline-btn" aria-haspopup="dialog" onClick={() => setGuideOpen(true)}>
               <BookOpen size={16} />创作指南
@@ -242,6 +247,7 @@ export function ProjectsPage({
       {(message || preview.error) && <button className="notification" role="status"
         onClick={() => { setMessage(''); preview.clearError(); }}>{preview.error || message}<X size={15} /></button>}
       {hasProjects && guideOpen && <AgentGuide onClose={() => setGuideOpen(false)} />}
+      {catalogOpen && <InstrumentCatalog onClose={() => setCatalogOpen(false)} />}
       <RenameProjectModal project={renaming} onClose={() => setRenaming(null)} onSave={onRenameProject} />
       <DeleteProjectModal project={deleting} onClose={() => setDeleting(null)} onConfirm={onDeleteProject} />
     </div>

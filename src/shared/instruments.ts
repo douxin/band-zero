@@ -8,11 +8,11 @@ const KIT_DRUMS = [
 export const DRUM_IDS = [...KIT_DRUMS, 'concert_bass', 'concert_crash', 'gong'] as const;
 export type DrumId = (typeof DRUM_IDS)[number];
 
-const categories = {
+export const INSTRUMENT_CATEGORIES = {
   keyboard: '键盘', plucked: '弹拨', bass: '低音', percussion: '打击乐', strings: '弦乐',
   woodwind: '木管', brass: '铜管', vocal: '人声', synth: '合成器', chinese: '中国民乐',
 };
-export type InstrumentCategory = keyof typeof categories;
+export type InstrumentCategory = keyof typeof INSTRUMENT_CATEGORIES;
 export type SynthEngineKind = 'piano-physical' | 'soundfont' | 'synth-pad' | 'synth-lead' | 'pipe-organ';
 
 function voice<Id extends string>(
@@ -23,7 +23,7 @@ function voice<Id extends string>(
 ) {
   const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
   return {
-    id, name, zhName, category, categoryLabel: categories[category], gmProgram, minMidi, maxMidi,
+    id, name, zhName, category, categoryLabel: INSTRUMENT_CATEGORIES[category], gmProgram, minMidi, maxMidi,
     rangeLabel: options.drumIds ? options.drumIds.length + ' 鼓件' : midiToNoteName(minMidi) + '–' + midiToNoteName(maxMidi),
     isPercussion: !!options.drumIds, ...(options.drumIds && { midiChannel: 9 }),
     color, accentBg: 'rgba(' + rgb.join(', ') + ', 0.14)', defaultMix: { volume, pan, reverbSend },

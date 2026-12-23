@@ -53,6 +53,8 @@ Once you have a piece, click **创作指南** (Creation guide) in the header to 
 
 ## Instruments
 
+Open **乐器库** (Instrument Library) in the upper right of the home page to browse by family or search by English name, Chinese name or instrument ID. Expand an entry for arranging tips. The catalog is available even before you create your first piece.
+
 The [instrument catalog](docs/instruments.md) lists all 62 sounds by family, with English and Chinese names, CLI IDs, playable ranges, sustain support, MIDI programs and drum keys. You can ask your agent for a specific sound by name, such as pipe organ, tenor sax or guzheng.
 
 All sounds work offline. The eight Chinese instruments use processed samples of related instruments. The catalog identifies each approximation and its source. Run `npm run band-zero -- instruments --json` for the current registry and default mix settings.
