@@ -75,7 +75,9 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 .title-line h2 button:after { position: absolute; inset: 0; border-radius: 14px; content: ''; z-index: 1 }
 .details p { margin-top: 5px; color: #b3b6bf; font-size: 13px; white-space: pre; line-height: 1.65 }
 .details footer { font-size: 12px; color: #ced1d7; gap: 12px; margin-top: 14px; min-height: 23px; white-space: nowrap }
-.instruments { flex-wrap: wrap; gap: clamp(5px,.67vw,11px); position: relative; z-index: 2 }
+.instruments { min-width: 0; gap: clamp(4px,.48vw,8px); position: relative; z-index: 2 }
+.project-instrument { min-width: 0; flex: 0 1 28px }
+.project-instrument .instrument-icon { width: 100%; height: auto; aspect-ratio: 1; filter: brightness(1.15) }
 .instruments:empty { display: none }
 .details footer time { color: #959aa4; margin-left: auto }
 .project-actions { position: relative; z-index: 3; margin: -2px -6px -2px auto }
@@ -98,7 +100,6 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 .notification { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 60; padding: 13px 18px; border-radius: 12px; background: var(--raised); border: 1px solid #ffffff29; box-shadow: 0 6px 40px #0007; font-size: 14px; width: max-content; max-width: 90vw; overflow-wrap: anywhere }
 @media(max-width: 1120px) {
   .wrap { width: 94% }
-  .instruments svg { width: 17px }
   .details { padding: 12px 13px }
   .details footer { gap: 8px }
   .details p { font-size: 12px; white-space: nowrap }
@@ -126,7 +127,7 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
   .as-list .audition { bottom: 50%; transform: translateY(50%); justify-content: center; inset-inline: 0 }
   .as-list .audition time { display: none }
   .as-list .details { padding: 10px }
-  .as-list .details footer { flex-wrap: wrap; gap: 5px }
+  .as-list .details footer { gap: 6px }
   .as-list .details footer time { display: none }
   .as-list h2 { font-size: 15px }
 }
@@ -134,14 +135,9 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
   .collection:not(.as-list) { grid-template-columns: minmax(0,1fr) }
   .details { padding: 13px 15px 15px }
   .details footer { margin-top: 10px }
-  .instruments { gap: 7px }
-  .instruments svg { width: 19px }
-  .as-list .instruments svg { width: 16px }
-  .as-list .instruments { gap: 4px }
 }
 @media(max-width: 374px) {
   .masthead .sync, .sort svg:first-child { display: none }
-  .instruments svg { width: 15px }
 }
 
 /* Read-only score and transport */
@@ -202,7 +198,7 @@ button { justify-content: center; gap: 7px; font-weight: 500 }
 }
 @media(max-width: 650px) {
   .lane-title { padding-inline: 10px; flex-direction: column; gap: 4px; align-items: flex-start; justify-content: center }
-  .lane-icon svg { width: 20px; height: 20px }
+  .lane-icon .instrument-icon { width: 28px; height: 28px }
   .lane-title > div:last-child { flex: none; width: 100% }
   .lane-title span { font-size: 12px }
   .lane-stats { display: none }
@@ -275,7 +271,7 @@ main > .agent-guide { padding-block: clamp(40px, 11vh, 128px) 52px; text-align: 
 .catalog details { border-radius: 11px; border: 1px solid var(--stroke); background: var(--panel) }
 .catalog summary { display: flex; align-items: center; gap: 10px; padding: 14px; cursor: pointer; border-radius: inherit }
 .catalog summary::-webkit-details-marker { display: none }
-.catalog-icon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 9px }
+.catalog .instrument-icon { flex-shrink: 0 }
 .catalog-name { font-size: 15px; font-weight: 550 }
 .catalog-name small, .catalog-range { display: block; color: var(--muted); font-size: 12px; font-weight: 450 }
 .catalog-range { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums }

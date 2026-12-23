@@ -1,18 +1,24 @@
-import type { SVGProps } from 'react';
+import { memo, useState } from 'react';
 import { INSTRUMENT_BY_ID, type InstrumentId } from '../../shared/instruments';
 
-interface InstrumentIconProps extends SVGProps<SVGSVGElement> {
+interface InstrumentIconProps {
   instrument: InstrumentId;
-  size?: number;
+  size: number;
+  alt?: string;
 }
 
-/**
- * Vector icons shared by the library and score lanes.
- */
-export function InstrumentIcon({ instrument, size = 20, className = '', style, ...rest }: InstrumentIconProps) {
-  const spec = INSTRUMENT_BY_ID.get(instrument);
-  const color = style?.color ?? spec?.color ?? '#94a3b8';
+export const InstrumentIcon = memo(function InstrumentIcon({ instrument, size, alt = '' }: InstrumentIconProps) {
+  const [failedId, setFailedId] = useState<InstrumentId>();
+  if (failedId === instrument) return <VectorIcon instrument={instrument} size={size} alt={alt} />;
 
+  return (
+    <img className="instrument-icon" src={`/instruments/${instrument}.png`} alt={alt}
+      width={size} height={size} loading="lazy" decoding="async" draggable={false}
+      onError={() => setFailedId(instrument)} />
+  );
+});
+
+function VectorIcon({ instrument, size, alt }: InstrumentIconProps) {
   const common = {
     width: size,
     height: size,
@@ -22,9 +28,11 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
     strokeWidth: 1.75,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
-    className,
-    style: { color, ...style },
-    ...rest,
+    className: 'instrument-icon',
+    style: { color: INSTRUMENT_BY_ID.get(instrument)?.color },
+    role: 'img',
+    'aria-label': alt || undefined,
+    'aria-hidden': !alt,
   };
 
   switch (instrument) {

@@ -226,9 +226,12 @@ export function ProjectsPage({
                       <p title={metadata + ' · ' + p.totalBars + ' 小节'}>{metadata}</p>
                       <footer>
                         <div className="instruments">
-                          {p.instruments.slice(0, 6).map(id => <span key={id} title={INSTRUMENT_BY_ID.get(id)?.zhName}>
-                            <InstrumentIcon instrument={id} size={21} />
-                          </span>)}
+                          {p.instruments.slice(0, 6).map(id => {
+                            const name = INSTRUMENT_BY_ID.get(id)?.zhName ?? id;
+                            return <span className="project-instrument" key={id} title={name}>
+                              <InstrumentIcon instrument={id} size={28} alt={name} />
+                            </span>;
+                          })}
                           {p.instruments.length > 6 && <span
                             title={p.instruments.slice(6).map(id => INSTRUMENT_BY_ID.get(id)?.zhName).join('、')}
                             aria-label={`另有 ${p.instruments.length - 6} 种乐器`}

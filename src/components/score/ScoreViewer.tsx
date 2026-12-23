@@ -240,7 +240,7 @@ export function ScoreViewer({
                       }}
                       className="lane-icon shrink-0"
                     >
-                      <InstrumentIcon instrument={ct.track.instrument} size={27} />
+                      <InstrumentIcon instrument={ct.track.instrument} size={36} />
                     </div>
 
                     <div className="min-w-0 flex-1">

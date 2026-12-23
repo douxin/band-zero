@@ -10,9 +10,7 @@ function InstrumentEntry({ spec }: { spec: InstrumentSpec }) {
     <li>
       <details>
         <summary>
-          <span className="catalog-icon" style={{ background: spec.accentBg }}>
-            <InstrumentIcon instrument={spec.id} size={24} aria-hidden="true" />
-          </span>
+          <InstrumentIcon instrument={spec.id} size={40} />
           <span className="catalog-name">{spec.zhName}<small>{spec.name}</small></span>
           <span className="catalog-range">{spec.rangeLabel}</span>
           <ChevronDown size={15} />

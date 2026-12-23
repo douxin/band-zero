@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -10,8 +10,10 @@ import { ProjectFileWatcher, type ProjectSyncEvent } from '../server/fileWatcher
 import { listProjects } from '../server/projectStore';
 import { ProjectsPage } from '../src/pages/ProjectsPage';
 import { InstrumentCatalog } from '../src/components/projects/InstrumentCatalog';
+import { ScoreViewer } from '../src/components/score/ScoreViewer';
 import { INSTRUMENT_REGISTRY } from '../src/shared/instruments';
-import type { ProjectSummary } from '../src/shared/schema';
+import { ScoreSchema, type ProjectSummary } from '../src/shared/schema';
+import { buildProjectSummary, compileTimeline } from '../src/shared/timeline';
 
 function renderLibrary(projects: ProjectSummary[], loadError = '') {
   return renderToStaticMarkup(createElement(ProjectsPage, {
@@ -40,6 +42,36 @@ test('the instrument catalog lists every registered sound exactly once, includin
     assert.ok(html.includes(spec.zhName) && html.includes(spec.name) && html.includes(spec.rangeLabel), spec.id);
   }
   assert.match(html, /闭合踩镲/);
+});
+
+test('each catalog entry has a 128px RGBA PNG matching its instrument ID', async () => {
+  const html = renderToStaticMarkup(createElement(InstrumentCatalog, { onClose() {} }));
+  for (const { id } of INSTRUMENT_REGISTRY) {
+    const path = `/instruments/${id}.png`;
+    assert.ok(html.includes(`src="${path}"`), id);
+    const png = await readFile(new URL('../public' + path, import.meta.url));
+    assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', id);
+    assert.equal(png.readUInt32BE(16), 128, id);
+    assert.equal(png.readUInt32BE(20), 128, id);
+    assert.equal(png[25], 6, `${id} must be truecolor with alpha`);
+  }
+});
+
+test('project previews use up to six catalog icons and score lanes show one per track', () => {
+  const instruments = ['grand-piano', 'violin', 'cello', 'gong', 'guzheng', 'flute', 'harp', 'violin'];
+  const score = ScoreSchema.parse({
+    id: 'icons', meta: { title: 'Ensemble' }, timing: { bpm: 90 },
+    tracks: instruments.map((instrument, i) => ({ id: 'part-' + i, name: 'Part ' + i, instrument, notes: [] })),
+  });
+  const icons = (html: string) => Array.from(html.matchAll(/src="\/instruments\/([\w-]+)\.png"/g), m => m[1]);
+  const library = renderLibrary([buildProjectSummary(score)]);
+  assert.deepEqual(icons(library), instruments.slice(0, 6));
+  assert.match(library, /另有 1 种乐器/);
+  const lanes = renderToStaticMarkup(createElement(ScoreViewer, {
+    score, timeline: compileTimeline(score), currentTimeSec: 0, isPlaying: false,
+    pxPerBeat: 32, autoFollow: true, onManualScroll() {}, onSeekSec() {},
+  }));
+  assert.deepEqual(icons(lanes), instruments);
 });
 
 test('saving the first score via CLI notifies the library and reveals its browsing controls', async t => {

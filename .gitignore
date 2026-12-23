@@ -20,6 +20,9 @@ dist-ssr
 *.local
 *.tsbuildinfo
 
+# Local image generation sources
+/generated_images/
+
 # Cache & coverage
 .vite
 .eslintcache
