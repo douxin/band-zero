@@ -35,30 +35,17 @@ Open the **same repository folder** in a coding agent such as Codex, pi, or Anti
 
 ### 1. Write a first draft
 
-Copy this prompt into your agent. It can create the project directly.
+Send this prompt to your agent.
 
-```text
-Read AGENTS.md and skills/band-zero/SKILL.md. Use the band-zero skill
-and run CLI commands with npm run band-zero -- <command>.
-Create a new project called "Night Train" with ID night-train.
-If that ID already exists, stop before overwriting anything.
+> Compose a score for a science fiction film. On humanity’s first journey into space, Earth slowly recedes from the spacecraft window, revealing an endless sea of stars. Open with nothing but a faint heartbeat. Let the music build in layers to capture the vastness and grandeur of the universe. At the climax, turn that first heartbeat into a powerful, steady rhythm that conveys the courage and resilience it takes to venture fearlessly into the unknown.
 
-Use piano as the piano track ID. Write 16 bars in D minor, 4/4 at 80 BPM.
-Start with a short piano motif. Let a cello answer it in bars 5–8.
-Bring the two parts together in bars 9–12, then leave the last phrase
-to the piano.
-Save the score, run score validate, and report the ID and any warnings.
-```
-
-Search for `night-train` in the library and open its title. At 80 BPM, 16 bars take about 48 seconds. Listen for the cello entering around 0:12.
+Once the agent saves the piece, click its title in the library to open the score and press play. Listen for how the opening heartbeat changes as the music reaches its climax.
 
 ### 2. Revise one part
 
-```text
-In night-train, inspect the cello in bars 5–8. Give it longer notes
-and a softer attack. Use track patch --mode replace-bars for just
-those bars. Keep the piano and all other bars unchanged. Validate again.
-```
+Continue in the same conversation.
+
+> Revise only the heartbeat part in the score you just wrote. Make the opening beats softer and farther apart, then gradually build their intensity leading into the climax, as if the astronauts have decided to press on. Keep all other parts unchanged. Save and validate the score again.
 
 When **已同步** (Connected) is visible, saved changes appear automatically. If a revision arrives during playback, press **Play** again to hear it.
 
@@ -85,12 +72,12 @@ npm run band-zero -- project list
 npm run band-zero -- instruments
 ```
 
-After composing *Night Train*, substitute your project ID for `night-train` if different. Replace `piano` with a track ID from `score summary`.
+The examples below use `into-space` as the project ID and `heartbeat` as the track ID. Run `project list` to find your project ID, then `score summary` to find the track ID. Substitute those values in the commands.
 
 ```sh
-npm run band-zero -- score summary night-train
-npm run band-zero -- score inspect night-train --track piano --bars 1-4
-npm run --silent band-zero -- score validate night-train --json
+npm run band-zero -- score summary into-space
+npm run band-zero -- score inspect into-space --track heartbeat --bars 1-4
+npm run --silent band-zero -- score validate into-space --json
 ```
 
 Use `--json` for structured output and `npm run --silent` to omit npm's banner. Bar ranges start at 1 and include both endpoints. Note positions use absolute quarter-note beats starting at 0. In 4/4, bar 5 begins at beat 16.

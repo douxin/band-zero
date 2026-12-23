@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Terminal, X } from 'lucide-react';
 
-const prompt = '请使用 band-zero Skill 创作一首新曲《夜行列车》。用钢琴模拟车轮的节奏，让大提琴在第 5 小节加入，最后只留下钢琴。全曲 16 小节，4/4 拍，80 BPM。请选用未占用的项目 ID，用 band-zero CLI 保存并校验乐谱。';
+const prompt = '请为一部科幻电影创作配乐。人类首次飞入太空，舷窗外的地球渐渐远去，浩瀚的星海在眼前展开。开场只听见微弱的心跳，随后让音乐层层铺开，展现宇宙的恢宏与辽阔。到高潮时，让最初的心跳化作坚定有力的节奏，传达人类面对未知时的勇气与坚韧，以及无畏探索的决心。';
 
 function GuideContent({ first }: { first: boolean }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');

@@ -35,29 +35,17 @@ Agent 保存乐谱后，作品会自动出现在作品库。点击卡片上的�
 
 ### 1. 创作第一首曲子
 
-把下面这段话发给 Agent。它可以直接创建项目。
+把下面这段话发给 Agent。
 
-```text
-先阅读 AGENTS.md 和 skills/band-zero/SKILL.md，使用 band-zero Skill。
-通过 npm run band-zero -- <命令> 操作。
-新建作品《夜行列车》，项目 ID 为 night-train。
-如果这个 ID 已存在，请停止操作，保留原作品。
+> 请为一部科幻电影创作配乐。人类首次飞入太空，舷窗外的地球渐渐远去，浩瀚的星海在眼前展开。开场只听见微弱的心跳，随后让音乐层层铺开，展现宇宙的恢宏与辽阔。到高潮时，让最初的心跳化作坚定有力的节奏，传达人类面对未知时的勇气与坚韧，以及无畏探索的决心。
 
-写一首 16 小节的曲子，4/4 拍，80 BPM，D 小调。钢琴轨道 ID 用 piano。
-钢琴先奏出一个短小的动机，第 5–8 小节让大提琴回应。
-第 9–12 小节让两个声部合奏，最后一句留给钢琴独奏。
-保存乐谱，运行 score validate，告诉我项目 ID 和校验警告。
-```
-
-在作品库搜索 `night-train`，点击标题查看谱面。按这个速度，16 小节约为 48 秒。听到第 12 秒左右，留意大提琴是怎样接过钢琴的旋律的。
+Agent 保存后，在作品库点击新作品的标题，打开谱面并试听。留意开场的心跳节奏在高潮中是怎样变化的。
 
 ### 2. 只修改一个声部
 
-```text
-检查 night-train 中大提琴的第 5–8 小节。让音符更绵长，起音更轻柔。
-使用 track patch --mode replace-bars 只修改这几小节。
-保留钢琴和其他小节的内容，改完后重新校验。
-```
+在同一段对话中继续提出修改要求。
+
+> 请只修改刚才这首配乐中表现心跳的声部。让开头的心跳更轻、更疏，进入高潮前逐渐增强，像是宇航员下定决心继续前行。其他声部保持不变，保存后重新校验乐谱。
 
 页面显示**已同步**时，Agent 保存后谱面会自动更新。如果更新时正在播放，请再次点击播放，试听新版本。
 
@@ -84,12 +72,12 @@ npm run band-zero -- project list
 npm run band-zero -- instruments
 ```
 
-创作《夜行列车》后，可用以下命令检查乐谱。如果项目 ID 不同，请替换 `night-train`。用 `score summary` 中列出的音轨 ID 替换 `piano`。
+以下命令以项目 ID `into-space` 和心跳声部的音轨 ID `heartbeat` 为例。先用 `project list` 查到实际项目 ID，再用 `score summary` 查到音轨 ID，替换示例中的对应值。
 
 ```sh
-npm run band-zero -- score summary night-train
-npm run band-zero -- score inspect night-train --track piano --bars 1-4
-npm run --silent band-zero -- score validate night-train --json
+npm run band-zero -- score summary into-space
+npm run band-zero -- score inspect into-space --track heartbeat --bars 1-4
+npm run --silent band-zero -- score validate into-space --json
 ```
 
 加上 `--json` 可以获得结构化输出，使用 `npm run --silent` 可以隐藏 npm 自身的提示信息。小节从 1 开始编号，范围包含首尾小节。音符位置从全曲第 0 拍开始计算，以四分音符为一拍。例如，4/4 拍的第 5 小节从第 16 拍开始。

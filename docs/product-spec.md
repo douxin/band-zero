@@ -71,7 +71,7 @@ flowchart TD
 ## 3. 核心数据结构设计（Score Schema v2）
 
 ### 3.1 存储组织
-仓库默认不附带曲目。`projects/` 下每首作品独占一个目录。例如，Agent 保存《夜行列车》后，乐谱路径为 `projects/night-train/score.json`。
+仓库默认不附带曲目。`projects/` 下每首作品独占一个目录。例如，Agent 保存《飞向太空》后，乐谱路径为 `projects/into-space/score.json`。
 
 - 项目 ID（目录名）：`kebab-case` 唯一标识（正则 `^[a-z0-9][a-z0-9-]{0,63}$`）。
 - 写入策略：所有写入必须先写入同目录临时文件 `score.json.tmp.<pid>`，落盘后再 `fs.rename` 原子替换 `score.json`，防止前端监听器读到残缺 JSON。

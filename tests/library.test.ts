@@ -21,7 +21,7 @@ function renderLibrary(projects: ProjectSummary[], loadError = '') {
 
 test('an empty library offers a prompt, while a failed load offers a retry', () => {
   const empty = renderLibrary([]);
-  for (const text of ['pi', 'Codex', 'AGENTS.md', '复制指令', 'band-zero CLI']) {
+  for (const text of ['pi', 'Codex', 'AGENTS.md', '复制指令', '科幻电影', '太空', '心跳']) {
     assert.ok(empty.includes(text), text);
   }
   assert.doesNotMatch(empty, /新建项目|排序方式|清空搜索|type="search"/);
