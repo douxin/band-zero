@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BandAudioEngine } from '../src/audio/BandAudioEngine';
+import { BandZeroAudioEngine } from '../src/audio/BandZeroAudioEngine';
 import { SynthEngine } from '../src/audio/SynthEngine';
 import { ScoreSchema } from '../src/shared/schema';
 import { exportScoreToMidiBytes } from '../src/audio/export/midiExporter';
@@ -29,7 +29,7 @@ class TestContext {
 
 function engineFixture(t: import('node:test').TestContext) {
   const errors: Error[] = [];
-  const engine = new BandAudioEngine({ onError: err => errors.push(err) });
+  const engine = new BandZeroAudioEngine({ onError: err => errors.push(err) });
   Object.defineProperty(globalThis, 'window', {
     value: { AudioContext: TestContext, setInterval: () => 1, clearInterval() {} }, configurable: true,
   });

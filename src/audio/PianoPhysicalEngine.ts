@@ -10,7 +10,7 @@ export interface ActiveVoiceHandle {
  * Upgraded from v1 PianoAudioEngine to support:
  * - Exact hardware-clock scheduling (`startTime` / `releaseTime` in AudioContext seconds)
  * - Both real-time AudioContext and headless OfflineAudioContext WAV rendering
- * - Clean output routing into the shared multi-track BandAudioEngine mixer graph
+ * - Clean output routing into the shared multi-track BandZeroAudioEngine mixer graph
  */
 export class PianoPhysicalEngine {
   private ctx: BaseAudioContext;

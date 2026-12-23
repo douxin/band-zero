@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchProjectDetail } from '../api/client';
-import { BandAudioEngine, type PlaybackStatus } from '../audio/BandAudioEngine';
+import { BandZeroAudioEngine, type PlaybackStatus } from '../audio/BandZeroAudioEngine';
 import type { ProjectSummary } from '../shared/schema';
 
 export function usePreview(projects: ProjectSummary[]) {
-  const player = useRef<BandAudioEngine | null>(null);
+  const player = useRef<BandZeroAudioEngine | null>(null);
   const request = useRef(0);
   const [selected, select] = useState<ProjectSummary>();
   const [status, setStatus] = useState<PlaybackStatus>('stopped');
@@ -12,7 +12,7 @@ export function usePreview(projects: ProjectSummary[]) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const engine = new BandAudioEngine({
+    const engine = new BandZeroAudioEngine({
       onStatusChange: setStatus,
       onTimeUpdate: setSeconds,
       onEnded: () => select(undefined),

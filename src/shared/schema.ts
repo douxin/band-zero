@@ -99,7 +99,7 @@ export const SectionSchema = z
 export const ScoreMetaSchema = z.object({
   title: z.string().min(1).max(120),
   subtitle: z.string().max(200).optional(),
-  composer: z.string().max(80).default('Agent'),
+  composer: z.string().max(80).default('Band Zero'),
   genre: z.string().max(60).optional(),
   description: z.string().max(600).optional(),
   createdAt: z.string().datetime().optional(),
@@ -296,7 +296,7 @@ export function normalizeScore(input: Score): Score {
     meta: {
       title: input.meta.title,
       ...(input.meta.subtitle ? { subtitle: input.meta.subtitle } : {}),
-      composer: input.meta.composer || 'Agent',
+      composer: input.meta.composer || 'Band Zero',
       ...(input.meta.genre ? { genre: input.meta.genre } : {}),
       ...(input.meta.description ? { description: input.meta.description } : {}),
       createdAt: input.meta.createdAt ?? nowIso,

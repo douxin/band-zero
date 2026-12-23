@@ -1,6 +1,6 @@
 # Score Schema v2 & CLI Cheat Sheet
 
-## Built-in Instrument IDs (12)
+## Built-in Instrument IDs
 
 | Instrument ID | Role | Recommended Range | Sustain? |
 | :--- | :--- | :--- | :---: |
@@ -16,6 +16,23 @@
 | `flute` | Concert Flute | `C4–D7` (60–98) | No |
 | `synth-pad` | Analog Stereo Pad | `C2–C7` (36–96) | Yes |
 | `synth-lead` | Analog Saw/Square Lead | `C3–C7` (48–96) | No |
+| `viola` | Viola · 中提琴 | `C3–E6` (48–88) | No |
+| `contrabass` | Contrabass · 低音提琴 | `E1–C4` (28–60) | No |
+| `pizzicato-strings` | Pizzicato Strings · 拨弦弦乐 | `C2–E6` (36–88) | No |
+| `harp` | Orchestral Harp · 竖琴 | `C1–G7` (24–103) | No |
+| `french-horn` | French Horn · 圆号 | `A#1–F5` (34–77) | No |
+| `trumpet` | Trumpet · 小号 | `F#3–A#5` (54–82) | No |
+| `trombone` | Trombone · 长号 | `E2–C5` (40–72) | No |
+| `tuba` | Tuba · 大号 | `E1–A#3` (28–58) | No |
+| `oboe` | Oboe · 双簧管 | `A#3–G6` (58–91) | No |
+| `clarinet` | Clarinet · 单簧管 | `D3–G6` (50–91) | No |
+| `bassoon` | Bassoon · 大管 | `A#1–D#5` (34–75) | No |
+| `timpani` | Timpani · 定音鼓 | `D2–A3` (38–57) | No |
+| `tubular-bells` | Tubular Bells · 管钟 | `C4–F5` (60–77) | No |
+| `glockenspiel` | Glockenspiel · 钟琴 | `G5–C8` (79–108) | No |
+| `choir` | Choir Aahs · 合唱团 | `E2–C6` (40–84) | No |
+
+Use `npm run band-zero -- instruments --json` for current ranges and mix defaults. Write concert pitches, including transposing instruments. The same instrument may appear on any number of tracks with unique IDs. Only the kit uses unpitched notes. Timpani, tubular bells and glockenspiel take `pitch`, for example `{"startBeat":0,"durationBeats":1,"pitch":"D2","velocity":0.68}` for timpani.
 
 ## Drum Piece IDs (`instrument: "drum-kit"`)
 `kick`, `snare`, `rimshot`, `clap`, `hihat_closed`, `hihat_open`, `tom_low`, `tom_mid`, `tom_high`, `crash`, `ride`.
@@ -29,7 +46,7 @@
   "meta": {
     "title": "Song Title",
     "subtitle": "Optional subtitle",
-    "composer": "Agent",
+    "composer": "Band Zero",
     "genre": "City Pop",
     "description": "Short summary"
   },

@@ -1,7 +1,7 @@
-# Agent Band — 产品设计与技术规格文档（v2.0）
+# Band Zero（零号乐团）— 产品设计与技术规格文档（v2.0）
 
 > 文档状态：已确认（Draft → Approved Baseline）  
-> 适用范围：`agent-piano` v2 架构重构与产品研发  
+> 适用范围：Band Zero v2 架构重构与产品研发<br>
 > 关联背景：[docs/init-idea.md](./init-idea.md)（v1 钢琴可行性验证）、[AGENTS.md](../AGENTS.md)（产品愿景与边界）
 
 ---
@@ -27,7 +27,7 @@
 | **谱面展示** | 多乐器竖向轨道排列、乐器图标、同步时间标尺、音符可视化、播放高亮、横向缩放 | 3D 乐器界面、前端音符拖拽编辑、五线谱排版编辑器 |
 | **乐器控制** | 全部交由 Agent 通过 CLI/Skill 决定（增删乐器、编配、轨级音量/声像/混响） | 前端添加/删除乐器、单轨 Mute/Solo、单轨调音台、MIDI 键盘/电脑键盘弹奏 |
 | **播放与导出** | 播放/暂停/停止、进度条拖拽（Seek）、循环播放（Loop）、全局音量、导出 `.wav`、导出 `.mid` | 实时录音、VST 插件宿主、外部音频轨导入 |
-| **Agent 集成** | 标准化 `band` CLI、严格 Schema 与乐理校验、跨 Agent Skill、实时同步前端 | 在网页内嵌聊天框或内置 LLM 调用（Agent 由用户在外部宿主中运行） |
+| **Agent 集成** | 标准化 `band-zero` CLI、严格 Schema 与乐理校验、跨 Agent Skill、实时同步前端 | 在网页内嵌聊天框或内置 LLM 调用（Agent 由用户在外部宿主中运行） |
 
 ---
 
@@ -37,7 +37,7 @@
 flowchart TD
     Agent["外部 AI Agent (pi / codex / antigravity)"]
     Skill["项目作曲指南 (skills/ + AGENTS.md)"]
-    CLI["Band CLI (校验 / 编译 / Patch / 乐理体检)"]
+    CLI["Band Zero CLI (校验 / 编译 / Patch / 乐理体检)"]
     FS["本地作品存储 (projects/<id>/score.json)"]
     Server["本地 Node/Vite 服务 (REST API + 文件监听 + SSE)"]
     UI["Web 前端 (React + Tailwind + Canvas 多轨谱面)"]
@@ -64,7 +64,7 @@ flowchart TD
 | **MIDI 编码** | 轻量 TypeScript SMF Type-1 编码器（如 `midi-writer-js` / 自研标准编码器） | 支持多轨、变拍/变速 Meta Event、乐器 Program Change、鼓组 Channel 10 |
 | **Schema 校验** | Zod（前后端、CLI 共享同一套 `src/shared/schema.ts`） | 单一类型定义来源，确保 JSON 校验与 TypeScript 类型严格一致 |
 | **本地服务** | Vite 插件中间件（开发态） + 轻量 Node HTTP/SSE Server（构建运行态） | 统一提供 `/api/projects`、`/api/instruments` 与 `/api/events` SSE 推送 |
-| **CLI 运行时** | TypeScript + `tsx` / 编译产物（挂载为 `npm run band` 及 `npx band`） | 零交互阻塞，支持 `--json` 机器可读输出 |
+| **CLI 运行时** | TypeScript + `tsx` / 编译产物（挂载为 `npm run band-zero` 及 `npx band-zero`） | 零交互阻塞，支持 `--json` 机器可读输出 |
 
 ---
 
@@ -81,7 +81,7 @@ projects/
 │   └── score.json
 ├── secret-jay/
 │   └── score.json
-└── my-new-band-song/
+└── my-new-song/
     └── score.json
 ```
 
@@ -104,7 +104,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
   "meta": {
     "title": "Sunset Drive",
     "subtitle": "City Pop · 仲夏夜海滨律动",
-    "composer": "Agent",
+    "composer": "Band Zero",
     "genre": "City Pop",
     "description": "五件套都市流行乐队编配，轻快电钢琴与律动贝斯领衔。",
     "createdAt": "2026-12-23T08:30:00.000Z",
@@ -237,7 +237,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 2. **音频引擎管线**：
    - **发声层**：
      - 采样引擎：使用 `soundfont2` 加载本地 `TimGM6mb.sf2`，按需解码缓存。
-     - 物理建模钢琴：重构升级 v1 的 [PianoAudioEngine.ts](file:///Users/doux/Workspace/agent-piano/src/audio/PianoAudioEngine.ts)，将所有 `noteOn` / `noteOff` / `setSustainPedal` 改为接受精确 `audioTime: number` 参数（并兼容 `BaseAudioContext`，从而同时支持实时 `AudioContext` 和离线 `OfflineAudioContext`！）。
+     - 物理建模钢琴：v1 的 `PianoAudioEngine.ts` 已重构为 [PianoPhysicalEngine.ts](../src/audio/PianoPhysicalEngine.ts)。`scheduleNote` 按音频时钟指定起音与释放时间，支持实时播放和离线合成。
      - 内置合成器：`SynthPadEngine`、`SynthLeadEngine`（支持 detune 立体声锯齿/三角波、ADSR 包络、低通滤波调制）。
    - **混音总线（Master Mixer Graph）**：
      ```text
@@ -247,7 +247,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
                                                                                                                          ▼
                                                                                                           MasterCompressor/Limiter ──▶ MasterVolume ──▶ Destination
      ```
-   - **高精度 Lookahead 调度器（`BandPlaybackEngine`）**：
+   - **高精度 Lookahead 调度器（`BandZeroAudioEngine`）**：
      - 定时器每 `25ms` 轮询一次，将未来 `150ms` 窗口内的所有轨道音符与踏板事件提前排程到 `AudioContext` 硬件时钟；
      - 播放头位置由 `ctx.currentTime - playbackOriginTime + seekOffsetSec` 计算并通过 `requestAnimationFrame` 驱动 UI 渲染，保证**视觉播放头与声音绝对零漂移**；
      - 支持 `play()`、`pause()`、`stop()`、`seek(seconds)`、`setLoop(enabled)`、`setMasterVolume(vol)`；Seek 或 Stop 时优雅淡出并释放所有在响声部，避免爆音（Click/Pop）。
@@ -273,7 +273,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
   - `/projects/:id` — **作品谱面与试听页（Score & Playback Studio）**
 
 ### 5.2 页面一：作品库首页（Projects Dashboard）
-- **顶部栏**：产品标识（Agent Band）、搜索框（按标题/风格/乐器筛选）、排序切换（最近更新 / 名称）、`+ 新建项目` 按钮、连接状态指示灯（显示本地同步服务已就绪）。
+- **顶部栏**：产品标识（Band Zero）、搜索框（按标题/风格/乐器筛选）、排序切换（最近更新 / 名称）、`+ 新建项目` 按钮、连接状态指示灯（显示本地同步服务已就绪）。
 - **作品卡片网格**：每个项目展示：
   - 作品标题与副标题/风格标签（如 `City Pop`、`影视配乐`）
   - 音乐参数摘要：时长（`03:36`）、`BPM`、拍号（`4/4`）、调号（`C Major`）、小节数
@@ -354,38 +354,38 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 
 > **关键设计**：Agent 端 CLI **不强依赖**本地 Web 服务是否启动——CLI 直接原子读写 `projects/` 磁盘文件即可完成全部作曲与校验；只要前端服务处于运行状态，其内置的文件监听器（debounce ~120ms）会自动捕捉变化并通过 SSE 推送给全部打开的浏览器标签页。
 
-### 6.2 `band` CLI 命令规范
-所有命令均遵循 **非交互式、幂等、支持 `--json` 输出、校验失败返回非零退出码与精准定位报错** 的原则（执行入口：`npm run band -- <cmd>` 或 `npx tsx cli/band.ts <cmd>`）：
+### 6.2 `band-zero` CLI 命令规范
+在仓库根目录运行 `npm run band-zero -- <cmd>` 或 `npx band-zero <cmd>`。下表用 `band-zero` 简写命令入口。命令以非交互方式运行，支持 `--json` 输出，校验失败时返回非零退出码和错误位置。
 
 | 命令 | 说明 | 典型使用场景 |
 | :--- | :--- | :--- |
-| `band instruments [--json]` | 列出全部可用乐器 ID、推荐音域、鼓件映射、是否支持踏板 | Agent 作曲前查询乐器能力 |
-| `band project list [--json]` | 列出所有现有项目 ID、标题、乐器列表与总小节数 | Agent 了解已有作品 |
-| `band project create <id> --title <t> [--bpm 120] [--meter 4/4] [--key "C major"] [--genre ...]` | 初始化新项目 | 开始创作一首新歌 |
-| `band project delete <id>` | 删除指定项目 | 清理废弃作品 |
-| `band score summary <id> [--json]` | 输出低 Token 消耗的结构化总览（曲式段落、轨道列表、每轨音符数/音域/起止小节） | **修改已有作品前必用**，避免读爆上下文 |
-| `band score inspect <id> --track <trackId> [--bars 17-32] [--json]` | 查看指定轨道在指定小节范围内的音符与踏板详情 | 精确定位需修改的乐句 |
-| `band score apply <id> --file <path>`（或 stdin） | 整曲写入并强校验（支持标准 `score.json`） | 初次生成整首作品或脚本编译落盘 |
-| `band track add <id> --instrument <inst> --name <name> [--track-id <tid>] [--file <notes.json>]` | 新增一件乐器轨道（可同时导入该轨音符） | 给现有曲目加贝斯/鼓/弦乐等 |
-| `band track remove <id> --track <trackId>` | 删除指定乐器轨道 | 移除不需要的乐器 |
-| `band track patch <id> --track <trackId> --mode <replace\|replace-bars\|append\|remove-bars> [--bars 17-24] --file <patch.json>` | 对单条轨道进行全轨替换或**按小节区间精准局部修改** | “把副歌第 17–24 小节的钢琴改得更有张力” |
-| `band score update-meta <id> [--title ...] [--bpm ...] [--key ...]` | 更新作品元信息、全局速度或段落定义 | 调整整体 BPM、补充曲式标记 |
-| `band score validate <id> [--json]` | 运行完整 Schema 校验 + 乐理/声部体检（检查空轨、超音域、无效拍值、轨道长度严重失衡、重叠同音警告） | 作曲或改曲完成后的最终质量把关 |
+| `band-zero instruments [--json]` | 列出全部可用乐器 ID、推荐音域、鼓件映射、是否支持踏板 | Agent 作曲前查询乐器能力 |
+| `band-zero project list [--json]` | 列出所有现有项目 ID、标题、乐器列表与总小节数 | Agent 了解已有作品 |
+| `band-zero project create <id> --title <t> [--bpm 120] [--meter 4/4] [--key "C major"] [--genre ...]` | 初始化新项目 | 开始创作一首新歌 |
+| `band-zero project delete <id>` | 删除指定项目 | 清理废弃作品 |
+| `band-zero score summary <id> [--json]` | 输出低 Token 消耗的结构化总览（曲式段落、轨道列表、每轨音符数/音域/起止小节） | **修改已有作品前必用**，避免读爆上下文 |
+| `band-zero score inspect <id> --track <trackId> [--bars 17-32] [--json]` | 查看指定轨道在指定小节范围内的音符与踏板详情 | 精确定位需修改的乐句 |
+| `band-zero score apply <id> --file <path>`（或 stdin） | 整曲写入并强校验（支持标准 `score.json`） | 初次生成整首作品或脚本编译落盘 |
+| `band-zero track add <id> --instrument <inst> --name <name> [--track-id <tid>] [--file <notes.json>]` | 新增一件乐器轨道（可同时导入该轨音符） | 给现有曲目加贝斯/鼓/弦乐等 |
+| `band-zero track remove <id> --track <trackId>` | 删除指定乐器轨道 | 移除不需要的乐器 |
+| `band-zero track patch <id> --track <trackId> --mode <replace\|replace-bars\|append\|remove-bars> [--bars 17-24] --file <patch.json>` | 对单条轨道进行全轨替换或**按小节区间精准局部修改** | “把副歌第 17–24 小节的钢琴改得更有张力” |
+| `band-zero score update-meta <id> [--title ...] [--bpm ...] [--key ...]` | 更新作品元信息、全局速度或段落定义 | 调整整体 BPM、补充曲式标记 |
+| `band-zero score validate <id> [--json]` | 运行完整 Schema 校验 + 乐理/声部体检（检查空轨、超音域、无效拍值、轨道长度严重失衡、重叠同音警告） | 作曲或改曲完成后的最终质量把关 |
 
 ### 6.3 跨 Agent Skill 规范
 为保证用户使用 `pi`、`codex`、`antigravity` 等不同 Agent 打开项目目录时均可无缝发现和遵循同一套创作工作流：
-1. **标准 Skill 目录**：在仓库中提供 `skills/compose-music/SKILL.md`（并附带 `references/arrangement-guide.md` 与 `references/schema-cheatsheet.md`）。
-2. **根目录 `AGENTS.md` 同步更新**：在根目录 `AGENTS.md` 精炼声明项目结构、核心 CLI 命令速查以及指向 `skills/compose-music/SKILL.md` 的工作流入口。
+1. **标准 Skill 目录**：Skill 名称为 `band-zero`，主文件为 `skills/band-zero/SKILL.md`，自动发现目录为 `.agents/skills/band-zero/`（并附带 `references/arrangement-guide.md` 与 `references/schema-cheatsheet.md`）。
+2. **根目录 `AGENTS.md` 同步更新**：在根目录 `AGENTS.md` 精炼声明项目结构、核心 CLI 命令速查以及指向 `skills/band-zero/SKILL.md` 的工作流入口。
 3. **Skill 内置核心编曲工作流**：
    - **新曲创作 SOP**：
-     1. 运行 `band instruments --json` 确认可用乐器与音域；
+     1. 运行 `band-zero instruments --json` 确认可用乐器与音域；
      2. 规划音乐蓝图：曲风、调性、BPM、拍号、曲式结构（Intro / Verse / Chorus / Bridge / Outro）、和弦进行与声部分工（低音层 / 节奏层 / 和声层 / 旋律层）；
-     3. 鼓励用临时脚本（如 Node/TS/Python 脚本）程序化生成复杂织体、人性化力度起伏（Humanization）与延音踏板，再通过 `band score apply` 校验并原子落盘（避免纯手工拼接数千行 JSON 引发节奏漂移与语法错误），完成后清理临时脚本；
-     4. 运行 `band score validate <id>` 确认零错误，告知用户作品已推送到前端页面、可点击播放试听。
+     3. 鼓励用临时脚本（如 Node/TS/Python 脚本）程序化生成复杂织体、人性化力度起伏（Humanization）与延音踏板，再通过 `band-zero score apply` 校验并原子落盘（避免纯手工拼接数千行 JSON 引发节奏漂移与语法错误），完成后清理临时脚本；
+     4. 运行 `band-zero score validate <id>` 确认零错误，告知用户作品已推送到前端页面、可点击播放试听。
    - **旧曲修改 SOP**：
-     1. 先运行 `band score summary <id>` 与 `band score inspect <id> --track ... --bars ...` 精确理解现有结构；
-     2. 仅使用 `band track add/remove/patch` 精准修改目标轨道或目标小节区间，不破坏其他轨道与段落；
-     3. 运行 `band score validate <id>` 确认通过。
+     1. 先运行 `band-zero score summary <id>` 与 `band-zero score inspect <id> --track ... --bars ...` 精确理解现有结构；
+     2. 仅使用 `band-zero track add/remove/patch` 精准修改目标轨道或目标小节区间，不破坏其他轨道与段落；
+     3. 运行 `band-zero score validate <id>` 确认通过。
 
 ---
 
@@ -399,7 +399,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
   - v1 专属的电脑键盘弹奏、Web MIDI 实时输入、3D 相机视角与踏板手动按钮代码
 
 ### 7.2 保留与迁移的 v1 曲目（7 首 → 7 个独立项目）
-编写一次性迁移脚本，将 [src/piano/demoPieces.ts](file:///Users/doux/Workspace/agent-piano/src/piano/demoPieces.ts) 中的全部 7 首现有曲目转换为标准 v2 `projects/<id>/score.json`，保留原始音乐表现力（含精确 `tempoMap` 变速曲线、段落 `sections` 与延音踏板 `controls.sustain`），迁移完成后可移除旧的 `src/piano/` 构建代码：
+编写一次性迁移脚本，将 v1 的 `src/piano/demoPieces.ts` 中的全部 7 首现有曲目转换为标准 v2 `projects/<id>/score.json`，保留原始音乐表现力（含精确 `tempoMap` 变速曲线、段落 `sections` 与延音踏板 `controls.sustain`），迁移完成后可移除旧的 `src/piano/` 构建代码：
 
 | 迁移后 Project ID | 作品标题 | 副标题 / 风格 | 初始轨道 | 关键特征保留 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -418,10 +418,11 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 ## 8. 推荐仓库目录结构
 
 ```text
-agent-piano/
+band-zero/
 ├── AGENTS.md                         # 根目录 Agent 总指引（兼容 pi / codex / antigravity）
+├── .agents/skills/band-zero/         # 供 Agent 自动发现的 Skill 副本
 ├── skills/
-│   └── compose-music/
+│   └── band-zero/
 │       ├── SKILL.md              # 作曲/编曲/改曲标准工作流 Skill
 │       └── references/           # Schema 速查与编曲配器参考
 ├── docs/
@@ -438,7 +439,8 @@ agent-piano/
 ├── public/
 │   └── soundfonts/                   # 离线内置轻量 SoundFont 音色资源
 ├── cli/
-│   └── band.ts                       # Band CLI 入口与子命令实现
+│   ├── band-zero.mjs                 # band-zero 命令入口
+│   └── band-zero.ts                  # 子命令实现
 ├── server/
 │   ├── projectStore.ts               # projects/ 原子读写、扫描与管理逻辑
 │   ├── fileWatcher.ts                # 文件变更监听与 SSE 事件广播
@@ -450,7 +452,7 @@ agent-piano/
 │   │   ├── musicTheory.ts            # 音名↔MIDI 转换、音域工具
 │   │   └── timeline.ts               # Beat↔Seconds 变速编译引擎
 │   ├── audio/
-│   │   ├── BandAudioEngine.ts        # 混音总线、Lookahead 高精度多轨调度器
+│   │   ├── BandZeroAudioEngine.ts    # 混音总线、Lookahead 高精度多轨调度器
 │   │   ├── PianoPhysicalEngine.ts    # 从 v1 升级的物理建模三角钢琴引擎
 │   │   ├── SoundfontEngine.ts        # 离线 SoundFont 多乐器采样引擎
 │   │   ├── SynthEngine.ts            # Synth Pad / Synth Lead 内置 Web Audio 合成器
@@ -486,7 +488,7 @@ agent-piano/
 | **Phase 2：现有曲目迁移** | 编写迁移脚本将 v1 全部 7 首钢琴曲完整无损转为 `projects/*/score.json`，并创建 1 首多乐器示范曲验证多轨结构。 |
 | **Phase 3：离线多乐器音频与导出引擎** | 内置离线 SoundFont 资源；升级 v1 钢琴引擎支持精确 `audioTime` 与 `OfflineAudioContext`；实现 27 种乐器发声、Lookahead 调度器、Seek/Loop、以及 `.wav` 与 `.mid` 导出。 |
 | **Phase 4：前端只读多轨谱面与项目管理** | 完成作品库首页与作品详情页；实现 Canvas 高性能多轨只读 Piano-Roll、鼓件分槽、音名内联标注、播放高亮、缩放与 SSE 实时热更新反馈。 |
-| **Phase 5：Agent CLI 与 Skill 闭环** | 实现 `band` 全套 CLI 命令与校验体检；编写 `skills/compose-music/SKILL.md` 并更新 `AGENTS.md`；端到端联调验证“Agent 创作 → 前端自动更新 → 点击播放 & 导出 → Agent 局部修改 → 前端同步更新”完整链路。 |
+| **Phase 5：Agent CLI 与 Skill 闭环** | 实现 `band-zero` 全套 CLI 命令与校验体检；编写 `skills/band-zero/SKILL.md` 并更新 `AGENTS.md`；端到端联调验证“Agent 创作 → 前端自动更新 → 点击播放 & 导出 → Agent 局部修改 → 前端同步更新”完整链路。 |
 
 ---
 
@@ -499,7 +501,7 @@ agent-piano/
    - 进入任意项目后，各乐器竖向排列，左侧明确显示乐器图标与名称，右侧能清晰看出对应时间点的音符（音名/时值/鼓件）且随播放实时高亮；
    - 界面中不存在任何供人工编辑音符、增删乐器或调节单轨混音的交互控件。
 4. **Agent 端到端闭环**：
-   - 通过 `band` CLI 创建新项目、添加多种乐器、写入谱面并校验通过后，已打开的前端页面在 1 秒内自动同步展示新作品与全部轨道，点击播放即可发声；
-   - 通过 `band track patch` / `band track add` / `band track remove` 修改已有作品后，前端谱面与乐器列表即时更新，重新播放立即生效。
+   - 通过 `band-zero` CLI 创建新项目、添加多种乐器、写入谱面并校验通过后，已打开的前端页面在 1 秒内自动同步展示新作品与全部轨道，点击播放即可发声；
+   - 通过 `band-zero track patch` / `band-zero track add` / `band-zero track remove` 修改已有作品后，前端谱面与乐器列表即时更新，重新播放立即生效。
 5. **导出一致性**：任意作品导出的 `.wav` 音频可被系统播放器正常播放且内容与网页试听一致；导出的 `.mid` 可被主流 DAW / 播放器正确识别多轨乐器、速度变化与鼓组声部。
 6. **v1 作品完整性**：原有的 7 首钢琴演示曲均以独立项目形式出现在首页列表中，谱面展示与完整演奏听感不低于 v1 水准。

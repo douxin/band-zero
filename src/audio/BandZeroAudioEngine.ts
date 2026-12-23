@@ -19,7 +19,7 @@ interface TrackPlaybackState {
   reverbSendNode: GainNode;
 }
 
-export interface BandAudioCallbacks {
+export interface BandZeroAudioCallbacks {
   onStatusChange?: (status: PlaybackStatus) => void;
   onTimeUpdate?: (timeSec: number) => void;
   onEnded?: () => void;
@@ -30,7 +30,7 @@ const LOOKAHEAD_SEC = 0.16;
 const SCHEDULER_INTERVAL_MS = 25;
 const START_LEAD_SEC = 0.045;
 
-export class BandAudioEngine {
+export class BandZeroAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private dryBus: GainNode | null = null;
@@ -54,13 +54,13 @@ export class BandAudioEngine {
   private pauseOffsetSec = 0;
   private playRequest = 0;
   private schedulerId: number | null = null;
-  private callbacks: BandAudioCallbacks;
+  private callbacks: BandZeroAudioCallbacks;
 
-  constructor(callbacks: BandAudioCallbacks = {}) {
+  constructor(callbacks: BandZeroAudioCallbacks = {}) {
     this.callbacks = callbacks;
   }
 
-  public setCallbacks(callbacks: BandAudioCallbacks): void {
+  public setCallbacks(callbacks: BandZeroAudioCallbacks): void {
     this.callbacks = callbacks;
   }
 

@@ -32,7 +32,7 @@
 | `glockenspiel` | Glockenspiel · 钟琴 | `G5–C8` (79–108) | No |
 | `choir` | Choir Aahs · 合唱团 | `E2–C6` (40–84) | No |
 
-Use `npm run band -- instruments --json` for current ranges and mix defaults. Write concert pitches, including transposing instruments. The same instrument may appear on any number of tracks with unique IDs. Only the kit uses unpitched notes. Timpani, tubular bells and glockenspiel take `pitch`, for example `{"startBeat":0,"durationBeats":1,"pitch":"D2","velocity":0.68}` for timpani.
+Use `npm run band-zero -- instruments --json` for current ranges and mix defaults. Write concert pitches, including transposing instruments. The same instrument may appear on any number of tracks with unique IDs. Only the kit uses unpitched notes. Timpani, tubular bells and glockenspiel take `pitch`, for example `{"startBeat":0,"durationBeats":1,"pitch":"D2","velocity":0.68}` for timpani.
 
 ## Drum Piece IDs (`instrument: "drum-kit"`)
 `kick`, `snare`, `rimshot`, `clap`, `hihat_closed`, `hihat_open`, `tom_low`, `tom_mid`, `tom_high`, `crash`, `ride`.
@@ -46,7 +46,7 @@ Use `npm run band -- instruments --json` for current ranges and mix defaults. Wr
   "meta": {
     "title": "Song Title",
     "subtitle": "Optional subtitle",
-    "composer": "Agent",
+    "composer": "Band Zero",
     "genre": "City Pop",
     "description": "Short summary"
   },

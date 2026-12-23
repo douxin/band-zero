@@ -12,15 +12,15 @@
 
 ## 执行步骤
 
-1. 用 `npm run band -- project list --json` 确定目标 ID。标题有歧义时先确认。用 `npm run band -- cover inspect <id> --json` 查询现有封面。`custom: false` 表示使用内置图片。
-2. 需要创作时，先用 `npm run band -- score summary <id> --json` 了解主题、风格、段落与乐器。若用户希望延续旧图，查看现有封面与可用的 `cover-prompt.md`。按照用户要求构思，默认使用 2:1 横向构图，建议 1536 × 768，主体靠近中央，下方为试听控件留出空间，避免文字、水印和标志。
+1. 用 `npm run band-zero -- project list --json` 确定目标 ID。标题有歧义时先确认。用 `npm run band-zero -- cover inspect <id> --json` 查询现有封面。`custom: false` 表示使用内置图片。
+2. 需要创作时，先用 `npm run band-zero -- score summary <id> --json` 了解主题、风格、段落与乐器。若用户希望延续旧图，查看现有封面与可用的 `cover-prompt.md`。按照用户要求构思，默认使用 2:1 横向构图，建议 1536 × 768，主体靠近中央，下方为试听控件留出空间，避免文字、水印和标志。
 3. 用当前 Agent 可用的绘图工具生成图片，在临时目录保存候选图和实际使用的绘图提示词。查看图片，检查主体和裁剪范围。没有绘图能力时说明限制，可提供提示词，保留原封面，不能用随机图冒充生成结果。用户已提供图片时直接使用，无须重新生成。
 4. 确认要应用的图片后，通过 CLI 安装。命令只负责解码、居中裁剪、缩放和替换，不会调用绘图服务。它需要本地 `ffmpeg`，接受不超过 32 MiB 的 PNG、JPEG 或 WebP。首次安装与更新使用同一命令。
 
    ```bash
-   npm run band -- cover set <id> --file /tmp/art.png --prompt-file /tmp/prompt.md --json
-   npm run band -- cover inspect <id> --json
+   npm run band-zero -- cover set <id> --file /tmp/art.png --prompt-file /tmp/prompt.md --json
+   npm run band-zero -- cover inspect <id> --json
    ```
 
-   用户直接提供图片时省略 `--prompt-file`，旧提示词会随旧图一起移除。仅在用户要求移除专属封面或恢复默认时执行 `npm run band -- cover remove <id> --json`。不要在生成新图前删除旧图。
+   用户直接提供图片时省略 `--prompt-file`，旧提示词会随旧图一起移除。仅在用户要求移除专属封面或恢复默认时执行 `npm run band-zero -- cover remove <id> --json`。不要在生成新图前删除旧图。
 5. 将结果和项目 ID 告知用户。最终封面为 `projects/<id>/cover.jpg`，配套提示词为可选的 `projects/<id>/cover-prompt.md`。封面变更独立同步到作品库与试听页，不写入乐谱，不更新音乐的修改时间。处理失败时说明具体原因，不要宣称已成功。

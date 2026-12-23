@@ -1,13 +1,13 @@
 ---
-name: compose-music
-description: Compose, arrange, inspect, and surgically revise multi-instrument digital band pieces in this Agent Band workspace using the `band` CLI. Use whenever the user asks to create a new song, arrange instruments, add/remove tracks, adjust sections/bars/tempo, or refine an existing composition in `projects/`.
+name: band-zero
+description: Compose, arrange, inspect, and surgically revise multi-instrument digital band pieces in Band Zero using the `band-zero` CLI. Use whenever the user asks to create a new song, arrange instruments, add/remove tracks, adjust sections/bars/tempo, or refine an existing composition in `projects/`.
 ---
 
-# Agent Band Composition Workflow
+# Band Zero Composition Workflow
 
-This workspace is an **Agent-First Digital Band** application. Every song is a project stored as `projects/<id>/score.json` (Schema v2, beat-based). Whenever you write or patch a project via `npm run band -- ...`, the open web UI automatically refreshes via SSE so the user can inspect the multi-track score and click Play.
+Band Zero is an **Agent-First digital band** application. Every song is a project stored as `projects/<id>/score.json` (Schema v2, beat-based). Whenever you write or patch a project via `npm run band-zero -- ...`, the open web UI automatically refreshes via SSE so the user can inspect the multi-track score and click Play.
 
-This is the current project workflow. Follow AGENTS.md and this file if an older copy is auto-loaded. Choose the number of tracks and instruments to fit the music. There is no fixed minimum or maximum for the ensemble. Preserve a requested solo, ensemble or track count. Compose music only by default, keeping any existing artwork unchanged.
+Follow `AGENTS.md` and `skills/band-zero/SKILL.md` if a local copy differs. Choose the number of tracks and instruments to fit the music. There is no fixed minimum or maximum for the ensemble. Preserve a requested solo, ensemble or track count. Compose music only by default, keeping any existing artwork unchanged.
 
 Use these references:
 - Schema & CLI cheat sheet: `references/schema-cheatsheet.md`
@@ -17,9 +17,9 @@ Use these references:
 
 ## Mandatory Rules
 
-1. **Always write through `npm run band -- ...`** (never write raw `score.json` by hand unless debugging) so schema validation, pitch normalization, chronological sorting, and atomic writes are guaranteed.
-2. **Never hand-type thousands of JSON note lines.** For full compositions or multi-bar patterns, write a short temporary script (e.g., `/tmp/compose_<id>.mjs` or `.ts`) that musically generates structured chord progressions, melodies, counter-melodies, drum grooves, dynamics, and sustain pedals, outputs valid JSON, applies it via `npm run band -- score apply` or `track add/patch`, and then deletes the temporary script.
-3. **Always validate after writing**: run `npm run band -- score validate <id> --json` and fix any errors (and review warnings like out-of-range pitches or empty tracks).
+1. **Always write through `npm run band-zero -- ...`** (never write raw `score.json` by hand unless debugging) so schema validation, pitch normalization, chronological sorting, and atomic writes are guaranteed.
+2. **Never hand-type thousands of JSON note lines.** For full compositions or multi-bar patterns, write a short temporary script (e.g., `/tmp/compose_<id>.mjs` or `.ts`) that musically generates structured chord progressions, melodies, counter-melodies, drum grooves, dynamics, and sustain pedals, outputs valid JSON, applies it via `npm run band-zero -- score apply` or `track add/patch`, and then deletes the temporary script.
+3. **Always validate after writing**: run `npm run band-zero -- score validate <id> --json` and fix any errors (and review warnings like out-of-range pitches or empty tracks).
 4. **Preserve untouched tracks during revisions**: when modifying an existing song, NEVER overwrite the entire project blindly — inspect first, then use `track add`, `track remove`, or `track patch --mode replace-bars --bars <start-end>`.
 
 ---
@@ -28,8 +28,8 @@ Use these references:
 
 1. **Check available instruments & existing projects**:
    ```bash
-   npm run band -- instruments --json
-   npm run band -- project list --json
+   npm run band-zero -- instruments --json
+   npm run band-zero -- project list --json
    ```
 2. **Design the musical blueprint first** (before writing code):
    - Pick `id` (`kebab-case`), `title`, `subtitle`, `genre`, `keySignature`, `bpm` (plus optional `tempoMap` for ritardando/accelerando), and `timeSignature`.
@@ -41,8 +41,8 @@ Use these references:
    - Create a temporary generator script that builds the full Score v2 JSON with musical phrasing, phrase-level velocity contours (including quieter dynamics for supporting voices), tasteful humanization (`microOffsetSec` within `±0.008s`), and sustain pedal spans for piano/electric-piano.
    - Apply and validate:
      ```bash
-     node /tmp/compose_<id>.mjs | npm run band -- score apply <id> --json
-     npm run band -- score validate <id> --json
+     node /tmp/compose_<id>.mjs | npm run band-zero -- score apply <id> --json
+     npm run band-zero -- score validate <id> --json
      rm -f /tmp/compose_<id>.mjs
      ```
 4. **Report concisely to the user**: summarize the project ID, musical structure (tempo, key, duration, sections), track count, key instrumentation, and invite the user to click Play in the web UI.
@@ -53,31 +53,31 @@ Use these references:
 
 1. **Read the compact summary first** (saves tokens):
    ```bash
-   npm run band -- score summary <id> --json
+   npm run band-zero -- score summary <id> --json
    ```
-   - For re-orchestration, read `references/arrangement-guide.md` and run `npm run band -- instruments --json` before choosing parts. Keep the requested scope.
+   - For re-orchestration, read `references/arrangement-guide.md` and run `npm run band-zero -- instruments --json` before choosing parts. Keep the requested scope.
 2. **Inspect only the target track & bar window** you plan to change:
    ```bash
-   npm run band -- score inspect <id> --track <trackId> --bars 17-32 --json
+   npm run band-zero -- score inspect <id> --track <trackId> --bars 17-32 --json
    ```
 3. **Apply targeted changes**:
    - Add a new instrument to an existing piece (e.g., turning a piano solo into a full band):
      ```bash
-     npm run band -- track add <id> --instrument electric-bass --name "Electric Bass" --file /tmp/bass.json --json
+     npm run band-zero -- track add <id> --instrument electric-bass --name "Electric Bass" --file /tmp/bass.json --json
      ```
    - Remove an instrument:
      ```bash
-     npm run band -- track remove <id> --track <trackId> --json
+     npm run band-zero -- track remove <id> --track <trackId> --json
      ```
    - Revise specific bars of a track (1-based inclusive bar numbers):
      ```bash
-     npm run band -- track patch <id> --track <trackId> --mode replace-bars --bars 17-24 --file /tmp/patch.json --json
+     npm run band-zero -- track patch <id> --track <trackId> --mode replace-bars --bars 17-24 --file /tmp/patch.json --json
      ```
    - Adjust metadata, BPM, sections, or tempoMap:
      ```bash
-     npm run band -- score update-meta <id> --bpm 110 --json
+     npm run band-zero -- score update-meta <id> --bpm 110 --json
      ```
 4. **Validate & clean up**:
    ```bash
-   npm run band -- score validate <id> --json
+   npm run band-zero -- score validate <id> --json
    ```

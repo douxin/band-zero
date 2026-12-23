@@ -12,7 +12,8 @@ import {
 import { buildProjectSummary } from '../src/shared/timeline';
 
 export function resolveProjectsDir(override?: string): string {
-  return path.resolve(override ?? process.env.BAND_PROJECTS_DIR ?? path.join(process.cwd(), 'projects'));
+  const dir = override ?? process.env.BAND_ZERO_PROJECTS_DIR;
+  return path.resolve(dir ?? path.join(process.cwd(), 'projects'));
 }
 
 export function getScoreFilePath(projectId: string, projectsDir?: string): string {
@@ -162,7 +163,7 @@ export async function createEmptyProject(
     meta: {
       title: input.title.trim(),
       ...(input.subtitle?.trim() ? { subtitle: input.subtitle.trim() } : {}),
-      composer: input.composer?.trim() || 'Agent',
+      composer: input.composer?.trim() || 'Band Zero',
       ...(input.genre?.trim() ? { genre: input.genre.trim() } : {}),
       ...(input.description?.trim() ? { description: input.description.trim() } : {}),
       createdAt: nowIso,
@@ -206,7 +207,7 @@ export async function updateProjectMeta(
       ...existing.meta,
       ...(patch.title !== undefined ? { title: patch.title.trim() } : {}),
       ...(patch.subtitle !== undefined ? { subtitle: patch.subtitle.trim() || undefined } : {}),
-      ...(patch.composer !== undefined ? { composer: patch.composer.trim() || 'Agent' } : {}),
+      ...(patch.composer !== undefined ? { composer: patch.composer.trim() || 'Band Zero' } : {}),
       ...(patch.genre !== undefined ? { genre: patch.genre.trim() || undefined } : {}),
       ...(patch.description !== undefined ? { description: patch.description.trim() || undefined } : {}),
     },

@@ -1,0 +1,142 @@
+# <img src="public/band-zero.svg" width="32" height="32" alt=""> Band Zero（零号乐团）
+
+[English](README.md) · **简体中文**
+
+用自然语言告诉编程 Agent 你想听什么，在浏览器里试听它写出的音乐。你可以从一段钢琴独奏开始，逐步扩展成交响乐，也可以只改某个声部的四个小节。
+
+Agent 通过 `band-zero` 命令行工具写入乐谱。网页自动同步，显示只读的多轨钢琴卷帘谱，并用内置的 27 种乐器合成音乐。**试听和导出仓库里的示例作品，无需安装 Agent、配置 API Key 或额外下载音色库。**
+
+[快速开始](#快速开始) · [用 Agent 创作](#用-agent-创作) · [导出作品](#导出作品) · [命令行工具](#命令行工具) · [常见问题](#常见问题)
+
+## 快速开始
+
+安装自带 npm 的 [Node.js](https://nodejs.org/)（推荐 24 或 26 版），准备一个支持 Web Audio 的现代桌面浏览器。
+
+1. 在 GitHub 仓库页点击 **Code → HTTPS**，复制仓库地址。把 `git clone <URL> band-zero` 中的 `<URL>` 换成复制的地址后执行。也可以直接下载 ZIP 并解压。
+2. 在仓库根目录打开终端。如果使用上面的克隆命令，先执行 `cd band-zero`。确认目录下有 `package.json` 和 `projects/`，再运行以下命令。
+
+   ```sh
+   npm ci
+   npm run dev
+   ```
+
+3. 保持终端运行，打开 [http://127.0.0.1:5173](http://127.0.0.1:5173)。如果 Vite 显示了其他端口，以终端输出的地址为准。
+4. 在**作品库**搜索 `first-reply`，点击《第一句回音 · The First Reply》的**标题**进入谱面，按**空格键**播放。再打开《第一句回音 · 交响版》（`first-reply-orchestral`），听听同一个主题扩展到 21 轨后有哪些变化。
+
+点击作品卡片上的播放按钮可以直接试听。进入谱面后，按**空格键**播放或暂停，按 **Esc** 停止并回到起点，点击**全曲**查看整首作品。
+
+在终端按 **Ctrl+C** 可以停止服务。下次使用时，在同一目录运行 `npm run dev` 即可。
+
+## 用 Agent 创作
+
+用 Codex、pi 或 Antigravity 等编程 Agent 打开**启动服务的同一份仓库**。在所选工具中完成登录或模型配置，允许它读取项目、写入文件和执行 npm 命令。保持网页打开，在 Agent 的对话框里发送指令。
+
+### 1. 创作第一首曲子
+
+把下面这段话发给 Agent。它可以直接创建项目。
+
+```text
+先阅读 AGENTS.md 和 skills/band-zero/SKILL.md，使用 band-zero Skill。
+通过 npm run band-zero -- <命令> 操作。
+新建作品《夜行列车》，项目 ID 为 night-train。
+如果这个 ID 已存在，请停止操作，保留原作品。
+
+写一首 16 小节的曲子，4/4 拍，80 BPM，D 小调。
+钢琴先奏出一个短小的动机，第 5–8 小节让大提琴回应。
+第 9–12 小节让两个声部合奏，最后一句留给钢琴独奏。
+保存乐谱，运行 score validate，告诉我项目 ID 和校验警告。
+```
+
+在作品库搜索 `night-train`，点击标题查看谱面。按这个速度，16 小节约为 48 秒。听到第 12 秒左右，留意大提琴是怎样接过钢琴的旋律的。
+
+### 2. 只修改一个声部
+
+```text
+检查 night-train 中大提琴的第 5–8 小节。让音符更绵长，起音更轻柔。
+使用 track patch --mode replace-bars 只修改这几小节。
+保留钢琴和其他小节的内容，改完后重新校验。
+```
+
+页面显示**已同步**时，Agent 保存后谱面会自动更新。如果更新时正在播放，请再次点击播放，试听新版本。
+
+你也可以先在作品库点击**新建项目**。新建的是空白乐谱，页面上有一段包含项目 ID 的示例指令。复制后补充创作要求，发给 Agent，让它在这个已有项目中谱曲。
+
+## 导出作品
+
+打开作品，在右上角选择导出格式。文件会下载到浏览器的下载目录。
+
+| 按钮 | 输出内容 | 适用场景 |
+| --- | --- | --- |
+| **导出 WAV** | 44.1 kHz、16 位 PCM 立体声音频 | 直接分享、用作视频配乐 |
+| **导出 MIDI** | 多轨 `.mid` 文件 | 在音乐制作软件中编辑音符、更换音色 |
+
+MIDI 的实际音色取决于播放软件。大型编曲可能使用多个 MIDI 端口，如果播放器忽略端口信息，不同声部的音色可能冲突。想让别人听到 Band Zero 合成的效果，建议分享 WAV。
+
+## 命令行工具
+
+在仓库根目录另开一个终端，通过 `npm run band-zero -- <命令>` 或 `npx band-zero <命令>` 调用 CLI。以下命令只查看或校验示例作品，不会修改乐谱。
+
+```sh
+npm run band-zero -- help
+npm run band-zero -- project list
+npm run band-zero -- instruments
+npm run band-zero -- score summary first-reply
+npm run band-zero -- score inspect first-reply --track question --bars 1-4
+npm run --silent band-zero -- score validate first-reply --json
+```
+
+加上 `--json` 可以获得结构化输出，使用 `npm run --silent` 可以隐藏 npm 自身的提示信息。小节从 1 开始编号，范围包含首尾小节。音符位置从全曲第 0 拍开始计算，以四分音符为一拍。例如，4/4 拍的第 5 小节从第 16 拍开始。
+
+<details>
+<summary>不用 Agent，试着写入一段钢琴旋律</summary>
+
+把以下内容保存为仓库根目录下的 <code>notes.json</code>。
+
+```json
+[
+  { "startBeat": 0, "durationBeats": 1, "pitch": "D4", "velocity": 0.65 },
+  { "startBeat": 1, "durationBeats": 1, "pitch": "F4", "velocity": 0.55 },
+  { "startBeat": 2, "durationBeats": 2, "pitch": "A4", "velocity": 0.72 }
+]
+```
+
+先执行第一条命令。如果提示项目 ID 已存在，请先把三条命令中的 ID 换成同一个新 ID，再从头执行。
+
+```sh
+npm run band-zero -- project create piano-test --title "Piano Test" --bpm 80 --meter 4/4 --key "D minor"
+npm run band-zero -- track add piano-test --instrument grand-piano --name "Piano" --file notes.json
+npm run band-zero -- score validate piano-test
+```
+
+在作品库打开《Piano Test》试听。三个音符已写入乐谱，可以删除临时文件 <code>notes.json</code>。
+
+</details>
+
+## 作品文件
+
+每首作品的乐谱都保存在 `projects/<id>/score.json`。备份整个作品目录或提交到 Git 可以保留历史版本。想在示例上试改，先点击 **… → 复制项目**，把副本的 ID 发给 Agent。**删除项目**会删除磁盘上的对应目录。
+
+- **写入乐谱**　用 `score apply` 写入完整乐谱，用 `track patch` 局部修改。CLI 在写入时校验数据。编制没有固定轨数，多条音轨可以共用一种乐器，每轨使用独立 ID。
+- **更换作品目录**　在启动服务和 Agent 前，给两者设置相同的 `BAND_ZERO_PROJECTS_DIR` 环境变量，指向同一个绝对路径。该目录会替代默认作品库。
+- **作品封面**　作曲和改曲会保留已有封面。需要时可以[单独更换封面](docs/cover.md)，导入图片需要 FFmpeg。
+
+## 常见问题
+
+| 遇到的情况 | 排查方法 |
+| --- | --- |
+| 安装或启动失败 | 用 `node -v` 和 `npm -v` 检查版本。在包含锁文件的仓库根目录执行 `npm ci`，确保没有跳过开发依赖。 |
+| 播放和导出按钮不可用 | 当前项目还没有音符。可以先打开 `first-reply` 测试播放，或让 Agent 写入乐谱并校验。 |
+| 找不到刚保存的作品 | 在 Agent 的终端执行 `npm run band-zero -- project list`。核对工作目录、`BAND_ZERO_PROJECTS_DIR` 和网页搜索条件。如果一直显示**重连中**，重启服务后刷新页面。 |
+| 采样乐器加载失败 | 确认 `public/soundfonts/TimGM6mb.sf2` 存在，并通过本地服务地址打开网页。 |
+
+## 开发与构建
+
+```sh
+npm test
+npm run build
+npm run start
+```
+
+构建后的服务默认运行在 [http://127.0.0.1:4173](http://127.0.0.1:4173)。作品管理和实时同步依赖 Node 服务，只把 `dist/` 部署到 GitHub Pages 等静态托管平台无法使用完整功能。项目接口没有身份验证，请仅在本机运行。
+
+**延伸阅读** · [Agent 创作流程](skills/band-zero/SKILL.md) · [乐谱格式与 CLI 速查](skills/band-zero/references/schema-cheatsheet.md) · [编曲与混音指南](skills/band-zero/references/arrangement-guide.md) · [产品设计文档](docs/product-spec.md)

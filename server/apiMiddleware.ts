@@ -34,7 +34,7 @@ function sendJson(res: ServerResponse, status: number, payload: unknown): void {
   res.end(body);
 }
 
-export function createBandApiHandler(projectsDir?: string): {
+export function createBandZeroApiHandler(projectsDir?: string): {
   middleware: (req: IncomingMessage, res: ServerResponse, next: () => void) => void;
   close: () => Promise<void>;
 } {

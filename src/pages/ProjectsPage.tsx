@@ -54,7 +54,9 @@ export function ProjectsPage({
 }: ProjectsPageProps & { loadError: string; onRetry: () => void }) {
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('updatedAt');
-  const [list, setList] = useState(() => typeof window !== 'undefined' && window.localStorage.getItem('band.view') === 'list');
+  const [list, setList] = useState(
+    () => typeof window !== 'undefined' && window.localStorage.getItem('band-zero.view') === 'list'
+  );
   const [createOpen, setCreateOpen] = useState(false);
   const [renaming, setRenaming] = useState<ProjectSummary | null>(null);
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
@@ -104,7 +106,7 @@ export function ProjectsPage({
 
   const changeView = (asList: boolean) => {
     setList(asList);
-    localStorage.setItem('band.view', asList ? 'list' : 'grid');
+    localStorage.setItem('band-zero.view', asList ? 'list' : 'grid');
   };
 
   async function duplicate(id: string) {
@@ -122,7 +124,7 @@ export function ProjectsPage({
     <div className="library">
       <header className="masthead">
         <div className="wrap">
-          <div className="brand"><img src="/band.svg" alt="" />Agent Band</div>
+          <div className="brand"><img src="/band-zero.svg" alt="" />Band Zero</div>
           <label className="search-box">
             <Search size={18} />
             <input type="search" value={query} onChange={e => setQuery(e.target.value)}

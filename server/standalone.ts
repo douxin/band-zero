@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { createBandApiHandler } from './apiMiddleware';
+import { createBandZeroApiHandler } from './apiMiddleware';
 
 const PORT = Number(process.env.PORT ?? 4173);
 const HOST = process.env.HOST ?? '127.0.0.1';
@@ -23,7 +23,7 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 async function startServer() {
-  const api = createBandApiHandler();
+  const api = createBandZeroApiHandler();
 
   const server = http.createServer((req, res) => {
     api.middleware(req, res, () => {
@@ -64,7 +64,7 @@ async function startServer() {
   });
 
   server.listen(PORT, HOST, () => {
-    console.log(`Agent Band Studio running at http://${HOST}:${PORT}`);
+    console.log(`Band Zero running at http://${HOST}:${PORT}`);
   });
 
   const shutdown = async () => {

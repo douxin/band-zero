@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { Cover } from '../components/projects/Cover';
 import { fetchProjectDetail } from '../api/client';
-import { BandAudioEngine, type PlaybackStatus } from '../audio/BandAudioEngine';
+import { BandZeroAudioEngine, type PlaybackStatus } from '../audio/BandZeroAudioEngine';
 import { exportScoreToMidiBlob, midiPortCount } from '../audio/export/midiExporter';
 import { exportScoreToWav } from '../audio/export/wavExporter';
 import type { ProjectSyncMessage, SyncConnectionState } from '../hooks/useProjectSync';
@@ -66,7 +66,7 @@ export function ProjectDetailPage({
   const lastSeen = useRef(lastSyncEvent);
   const request = useRef(0);
   const loaded = useRef<Score | null>(null);
-  const engineRef = useRef<BandAudioEngine | null>(null);
+  const engineRef = useRef<BandZeroAudioEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -80,7 +80,7 @@ export function ProjectDetailPage({
 
   // Initialize audio engine once per project page lifecycle
   useEffect(() => {
-    const engine = new BandAudioEngine({
+    const engine = new BandZeroAudioEngine({
       onStatusChange: (status) => setPlaybackStatus(status),
       onTimeUpdate: (t) => setCurrentTimeSec(t),
       onEnded: () => setCurrentTimeSec(0),
@@ -277,7 +277,7 @@ export function ProjectDetailPage({
       : `${Math.round(score?.timing.bpm ?? 120)} BPM`
     : '';
 
-  const agentPromptHint = `请使用 band CLI 为项目 "${projectId}" 创作一首多乐器编曲并推送保存。`;
+  const agentPromptHint = `请阅读 skills/band-zero/SKILL.md，使用 band-zero CLI 为项目 "${projectId}" 创作并保存一首多乐器作品。完成后执行 npm run band-zero -- score validate ${projectId} --json 校验乐谱。`;
 
   const copyHint = async () => {
     try {

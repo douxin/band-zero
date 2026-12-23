@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { createBandApiHandler } from '../server/apiMiddleware';
+import { createBandZeroApiHandler } from '../server/apiMiddleware';
 import { ProjectFileWatcher, type ProjectSyncEvent } from '../server/fileWatcher';
 import { listProjects } from '../server/projectStore';
 import { removeCover, setCover } from '../server/coverStore';
@@ -14,15 +14,15 @@ const ffmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
 const needsFFmpeg = { skip: ffmpeg ? false : 'FFmpeg is required to import cover art' };
 
 function cli(root: string, args: string[], success = true) {
-  const result = spawnSync(process.execPath, ['--import', 'tsx', 'cli/band.ts', ...args, '--json'], {
-    env: { ...process.env, BAND_PROJECTS_DIR: root }, encoding: 'utf8',
+  const result = spawnSync(process.execPath, ['cli/band-zero.mjs', ...args, '--json'], {
+    env: { ...process.env, BAND_ZERO_PROJECTS_DIR: root }, encoding: 'utf8',
   });
   assert.equal(result.status === 0, success, result.stderr || result.stdout);
   return JSON.parse(success ? result.stdout : result.stderr);
 }
 
 async function fixture(t: import('node:test').TestContext) {
-  const root = await mkdtemp(join(tmpdir(), 'agent-band-'));
+  const root = await mkdtemp(join(tmpdir(), 'band-zero-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   cli(root, ['project', 'create', 'song', '--title', '临时测试']);
   return { root, dir: join(root, 'song') };
@@ -61,7 +61,7 @@ test('explicit cover import, failed import, replacement and removal never touch 
   assert.notDeepEqual(await readFile(image), bytes);
   assert.deepEqual((await readdir(dir)).sort(), ['cover.jpg', 'score.json']);
 
-  const api = createBandApiHandler(root);
+  const api = createBandZeroApiHandler(root);
   t.after(() => api.close());
   function getCover() {
     return new Promise<{status: number; data: Buffer}>((resolve, reject) => {

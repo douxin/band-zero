@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Loader2, Minus, Pause, Play, Plus, Repeat, Square, Volume2, VolumeX } from 'lucide-react';
-import type { PlaybackStatus } from '../../audio/BandAudioEngine';
+import type { PlaybackStatus } from '../../audio/BandZeroAudioEngine';
 import { formatClock } from '../../shared/musicTheory';
 
 interface TransportBarProps {

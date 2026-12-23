@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import fs from 'node:fs/promises';
 import process from 'node:process';
 import path from 'node:path';
@@ -180,10 +179,11 @@ function printOutput(asJson: boolean, data: unknown, humanText: string): void {
 }
 
 function printHelp(): void {
-  console.log(`Agent Band CLI (v2.0) — Non-interactive composition & project management tool
+  console.log(`Band Zero CLI (v2.0) — Non-interactive composition & project management tool
 
 Usage:
-  npm run band -- <command> [subcommand] [args] [options]
+  npm run band-zero -- <command> [subcommand] [args] [options]
+  npx band-zero <command> [subcommand] [args] [options]
 
 Commands:
   instruments [--json]
@@ -252,7 +252,7 @@ async function run(): Promise<void> {
   // 1. instruments
   if (cmd === 'instruments') {
     const arrangement = {
-      guide: 'skills/compose-music/SKILL.md',
+      guide: 'skills/band-zero/SKILL.md',
       trackPolicy: 'No fixed ensemble size. Use independent parts as needed. Instruments may repeat with unique track IDs.',
       pitchPolicy: 'Only drum-kit uses drum IDs. Use concert pitch for all other instruments, including timpani and bells.',
     };
@@ -773,7 +773,7 @@ async function run(): Promise<void> {
     throw new Error(`Unknown track subcommand "${sub ?? ''}". Use add | remove | patch.`);
   }
 
-  throw new Error(`Unknown command "${cmd}". Run \`npm run band -- --help\` for usage.`);
+  throw new Error(`Unknown command "${cmd}". Run \`npm run band-zero -- --help\` for usage.`);
 }
 
 run().catch((err) => {

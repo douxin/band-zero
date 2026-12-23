@@ -356,7 +356,7 @@ export function buildProjectSummary(score: Score, includeDynamics = false): Proj
     id: score.id,
     title: score.meta.title,
     subtitle: score.meta.subtitle,
-    composer: score.meta.composer || 'Agent',
+    composer: score.meta.composer || 'Band Zero',
     genre: score.meta.genre,
     description: score.meta.description,
     bpm: score.timing.bpm,

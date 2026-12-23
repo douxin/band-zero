@@ -5,7 +5,7 @@ import { INSTRUMENT_BY_ID, INSTRUMENT_IDS, INSTRUMENT_REGISTRY, type InstrumentS
 import { ScoreSchema, validateScoreDetailed } from '../src/shared/schema';
 import { compileTimeline } from '../src/shared/timeline';
 import { loadLocalSoundFont } from '../src/audio/SoundfontEngine';
-import { BandAudioEngine } from '../src/audio/BandAudioEngine';
+import { BandZeroAudioEngine } from '../src/audio/BandZeroAudioEngine';
 import { exportScoreToMidiBytes, midiPortCount } from '../src/audio/export/midiExporter';
 import { exportScoreToWav } from '../src/audio/export/wavExporter';
 
@@ -125,7 +125,7 @@ test('live and WAV paths schedule all sampled parts, retaining distinct low harp
     configurable: true, value: { AudioContext: AudioGraph, setInterval: () => 1, clearInterval() {} },
   });
   Object.defineProperty(globalThis, 'OfflineAudioContext', { configurable: true, value: AudioGraph });
-  const engine = new BandAudioEngine();
+  const engine = new BandZeroAudioEngine();
   t.after(() => {
     engine.dispose();
     Reflect.deleteProperty(globalThis, 'window');

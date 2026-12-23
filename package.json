@@ -1,19 +1,22 @@
 {
-  "name": "agent-band",
+  "name": "band-zero",
   "private": true,
   "version": "2.0.0",
   "type": "module",
+  "bin": {
+    "band-zero": "cli/band-zero.mjs"
+  },
   "scripts": {
     "test": "node --import tsx --test tests/*.test.ts",
     "dev": "vite",
     "build": "tsc && vite build",
     "start": "node --import tsx server/standalone.ts",
     "preview": "node --import tsx server/standalone.ts",
-    "band": "node --import tsx cli/band.ts"
+    "band-zero": "node cli/band-zero.mjs"
   },
   "dependencies": {
-    "chokidar": "^5.0.0",
-    "lucide-react": "^0.577.0",
+    "chokidar": "^6.0.1",
+    "lucide-react": "^1.95.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "soundfont2": "^0.5.0",
@@ -21,7 +24,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.2",
-    "@types/node": "^25.5.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^4.7.0",
