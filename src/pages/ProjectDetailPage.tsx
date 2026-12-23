@@ -4,15 +4,14 @@ import {
   Check,
   Copy,
   Download,
-  FileAudio,
-  FileMusic,
   Loader2,
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import { Cover } from '../components/projects/Cover';
 import { fetchProjectDetail } from '../api/client';
 import { BandAudioEngine, type PlaybackStatus } from '../audio/BandAudioEngine';
-import { exportScoreToMidiBlob } from '../audio/export/midiExporter';
+import { exportScoreToMidiBlob, midiPortCount } from '../audio/export/midiExporter';
 import { exportScoreToWav } from '../audio/export/wavExporter';
 import type { ProjectSyncMessage, SyncConnectionState } from '../hooks/useProjectSync';
 import { beatToBarInfo } from '../shared/musicTheory';
@@ -24,6 +23,7 @@ import { SyncBadge } from './ProjectsPage';
 
 interface ProjectDetailPageProps {
   projectId: string;
+  coverVersion?: string;
   syncStatus: SyncConnectionState;
   lastSyncEvent: ProjectSyncMessage | null;
   onBack: () => void;
@@ -42,6 +42,7 @@ function triggerDownload(blob: Blob, filename: string): void {
 
 export function ProjectDetailPage({
   projectId,
+  coverVersion,
   syncStatus,
   lastSyncEvent,
   onBack,
@@ -55,13 +56,16 @@ export function ProjectDetailPage({
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
   const [loopEnabled, setLoopEnabled] = useState(false);
   const [volume, setVolume] = useState(0.88);
-  const [pxPerBeat, setPxPerBeat] = useState(32);
+  const [zoom, setZoom] = useState<number | null>(null);
   const [autoFollow, setAutoFollow] = useState(true);
   const [viewportWidth, setViewportWidth] = useState(960);
 
   const [exportingWavStage, setExportingWavStage] = useState<string | null>(null);
   const [copiedHint, setCopiedHint] = useState(false);
 
+  const lastSeen = useRef(lastSyncEvent);
+  const request = useRef(0);
+  const loaded = useRef<Score | null>(null);
   const engineRef = useRef<BandAudioEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -87,6 +91,8 @@ export function ProjectDetailPage({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      request.current++;
+      engine.setCallbacks({});
       engine.dispose();
       engineRef.current = null;
     };
@@ -95,10 +101,14 @@ export function ProjectDetailPage({
   // Load initial score
   const loadProject = useCallback(
     async (isLiveUpdate = false) => {
+      const token = ++request.current;
       try {
         if (!isLiveUpdate) setLoading(true);
         setError(null);
         const { project } = await fetchProjectDetail(projectId);
+        if (token !== request.current) return;
+        if (isLiveUpdate && JSON.stringify(project) === JSON.stringify(loaded.current)) return;
+        loaded.current = project;
         const wasPlaying = engineRef.current?.getStatus() === 'playing';
         setScore(project);
         engineRef.current?.loadScore(project);
@@ -112,9 +122,12 @@ export function ProjectDetailPage({
           );
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : '加载作品失败');
+        if (token !== request.current) return;
+        const msg = err instanceof Error ? err.message : '加载作品失败';
+        if (isLiveUpdate && loaded.current) showToast('同步失败，保留上次的谱面。' + msg);
+        else setError(msg);
       } finally {
-        setLoading(false);
+        if (token === request.current) setLoading(false);
       }
     },
     [projectId, showToast]
@@ -126,6 +139,8 @@ export function ProjectDetailPage({
 
   // React to live SSE events for this project
   useEffect(() => {
+    if (lastSeen.current === lastSyncEvent) return;
+    lastSeen.current = lastSyncEvent;
     if (!lastSyncEvent || lastSyncEvent.projectId !== projectId) return;
     if (lastSyncEvent.type === 'project:deleted') {
       engineRef.current?.stop();
@@ -166,7 +181,7 @@ export function ProjectDetailPage({
   // Playback handlers
   const handleTogglePlay = useCallback(() => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine || !engine.getTimeline()?.tracks.some(t => t.notes.length)) return;
     if (engine.getStatus() === 'playing') {
       engine.pause();
     } else {
@@ -214,13 +229,11 @@ export function ProjectDetailPage({
   }, [handleTogglePlay, handleStop]);
 
   // Zoom controls
-  const handleZoomIn = () => setPxPerBeat((p) => Math.min(96, Math.round(p * 1.3)));
-  const handleZoomOut = () => setPxPerBeat((p) => Math.max(6, Math.round(p / 1.3)));
-  const handleZoomFit = () => {
-    if (!timeline) return;
-    const fitPx = Math.max(6, Math.min(72, Math.floor((viewportWidth - 48) / Math.max(16, timeline.totalBeats))));
-    setPxPerBeat(fitPx);
-  };
+  const fit = Math.min(96, Math.max(1, viewportWidth - 12) / (timeline?.totalBeats || 16));
+  const pxPerBeat = zoom ?? fit;
+  const handleZoomIn = () => setZoom(Math.min(96, pxPerBeat * 1.5));
+  const handleZoomOut = () => setZoom(Math.max(fit, pxPerBeat / 1.5));
+  const handleZoomFit = () => setZoom(null);
 
   // Export handlers
   const handleExportMidi = () => {
@@ -228,7 +241,10 @@ export function ProjectDetailPage({
     try {
       const blob = exportScoreToMidiBlob(score);
       triggerDownload(blob, `${score.id}.mid`);
-      showToast(`已导出 MIDI 文件：${score.id}.mid`);
+      const ports = midiPortCount(score);
+      showToast(ports > 1
+        ? `已导出 ${ports} 端口 MIDI。播放器若忽略端口，音色可能冲突，建议使用 WAV 试听。`
+        : `已导出 MIDI 文件：${score.id}.mid`);
     } catch (err) {
       showToast(`导出 MIDI 失败：${err instanceof Error ? err.message : String(err)}`);
     }
@@ -263,16 +279,20 @@ export function ProjectDetailPage({
 
   const agentPromptHint = `请使用 band CLI 为项目 "${projectId}" 创作一首多乐器编曲并推送保存。`;
 
-  const copyHint = () => {
-    void navigator.clipboard?.writeText(agentPromptHint);
-    setCopiedHint(true);
-    window.setTimeout(() => setCopiedHint(false), 2000);
+  const copyHint = async () => {
+    try {
+      await navigator.clipboard.writeText(agentPromptHint);
+      setCopiedHint(true);
+      window.setTimeout(() => setCopiedHint(false), 2000);
+    } catch {
+      showToast('无法访问剪贴板，请选中指令后手动复制。');
+    }
   };
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#0a0c11] text-zinc-400">
-        <Loader2 className="mr-2 h-5 w-5 animate-spin text-indigo-400" />
+      <div className="flex h-screen items-center justify-center bg-[#0a0b0d] text-zinc-400">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#54efb0]" />
         <span className="text-sm">正在加载作品谱面...</span>
       </div>
     );
@@ -280,7 +300,7 @@ export function ProjectDetailPage({
 
   if (error || !score || !timeline) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#0a0c11] p-6 text-center">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#0a0b0d] p-6 text-center">
         <p className="text-sm text-rose-300">{error || '未找到该作品'}</p>
         <button
           type="button"
@@ -295,91 +315,28 @@ export function ProjectDetailPage({
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#0a0c11] text-zinc-100">
-      {/* Top Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#0e111a] px-5 py-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              engineRef.current?.stop();
-              onBack();
-            }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/4 text-zinc-300 transition hover:bg-white/10 hover:text-white"
-            title="返回作品库"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-sm font-semibold text-zinc-100 sm:text-base">
-                {score.meta.title}
-              </h1>
-              {score.meta.genre && (
-                <span className="rounded-md border border-white/8 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
-                  {score.meta.genre}
-                </span>
-              )}
-              <span className="hidden rounded-md bg-white/4 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 md:inline">
-                {score.id}
-              </span>
-            </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-              {score.meta.subtitle && <span className="truncate max-w-xs">{score.meta.subtitle}</span>}
-              <span className="text-zinc-600">·</span>
-              <span className="font-mono text-zinc-300">{bpmDisplay}</span>
-              <span className="text-zinc-600">·</span>
-              <span className="font-mono">
-                {score.timing.timeSignature.numerator}/{score.timing.timeSignature.denominator}
-              </span>
-              <span className="text-zinc-600">·</span>
-              <span>{score.timing.keySignature}</span>
-              <span className="text-zinc-600">·</span>
-              <span className="font-mono">
-                {score.tracks.length} 乐器 / {totalNotes} 音符
-              </span>
-            </div>
-          </div>
+    <div className="studio">
+      <header className="studio-head">
+        <button className="icon-btn" onClick={onBack} title="返回作品库"><ArrowLeft size={19} /></button>
+        <div className="thumbnail"><Cover id={score.id} version={coverVersion} /></div>
+        <div className="identity">
+          <h1 title={score.meta.subtitle}>{score.meta.title}</h1>
+          <p>{bpmDisplay}　·　{score.timing.timeSignature.numerator}/{score.timing.timeSignature.denominator}　·　{score.timing.keySignature}　·　{timeline.totalBars} 小节</p>
         </div>
-
-        {/* Export Actions & Live Sync Status */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={!hasNotes || Boolean(exportingWavStage)}
-            onClick={() => void handleExportWav()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {exportingWavStage ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-300" />
-                <span className="max-w-[140px] truncate">{exportingWavStage}</span>
-              </>
-            ) : (
-              <>
-                <FileAudio className="h-3.5 w-3.5 text-sky-400" />
-                <span>导出 WAV</span>
-              </>
-            )}
+        <SyncBadge status={syncStatus} />
+        <div className="exports">
+          <button disabled={!hasNotes || !!exportingWavStage} className="outline-btn" onClick={handleExportWav}>
+            {exportingWavStage ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+            <span>{exportingWavStage ? '导出中…' : '导出 WAV'}</span>
           </button>
-
-          <button
-            type="button"
-            disabled={!hasNotes}
-            onClick={handleExportMidi}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <FileMusic className="h-3.5 w-3.5 text-amber-400" />
-            <span>导出 MIDI</span>
-          </button>
-
-          <SyncBadge status={syncStatus} />
+          <button disabled={!hasNotes} onClick={handleExportMidi} className="outline-btn"><Download size={16} />导出 MIDI</button>
         </div>
       </header>
-
-      {/* Minimal Transport & Read-Only View Bar */}
+      {exportingWavStage && <div className="notification" role="status">{exportingWavStage}</div>}
       <TransportBar
+        count={score.tracks.length}
+        projectId={score.id}
+        fit={fit}
         status={playbackStatus}
         currentTimeSec={currentTimeSec}
         totalSeconds={timeline.totalSeconds}
@@ -403,29 +360,29 @@ export function ProjectDetailPage({
       />
 
       {/* Main Read-Only Multi-Track Score Area */}
-      {score.tracks.length === 0 ? (
+      {!hasNotes ? (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <div className="max-w-lg rounded-2xl border border-dashed border-white/12 bg-[#111520]/80 p-8">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-300">
+          <div className="max-w-lg rounded-2xl border border-dashed border-white/12 bg-[#16181b] p-8">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-[#54efb0]">
               <Sparkles className="h-6 w-6" />
             </div>
             <h2 className="mt-4 text-base font-semibold text-zinc-100">等待 Agent 谱写乐曲</h2>
             <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-              当前项目尚未包含任何乐器轨道。本页面为只读审听视图，请在外部 Agent（如{' '}
+              当前项目尚未包含音符。本页面为只读审听视图，请在外部 Agent（如{' '}
               <span className="text-zinc-200">pi / codex / antigravity</span>
               ）中打开本仓库目录并下达作曲指令，生成结果将自动同步呈现在这里。
             </p>
 
-            <div className="mt-5 rounded-xl border border-white/8 bg-[#0a0d14] p-3 text-left">
+            <div className="mt-5 rounded-xl border border-white/8 bg-[#0a0b0d] p-3 text-left">
               <div className="flex items-center justify-between text-[11px] text-zinc-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="h-3.5 w-3.5 text-indigo-400" />
+                  <Terminal className="h-3.5 w-3.5 text-[#54efb0]" />
                   示例 Agent 指令
                 </span>
                 <button
                   type="button"
                   onClick={copyHint}
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-indigo-300 transition hover:bg-white/6"
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-[#54efb0] transition hover:bg-white/6"
                 >
                   {copiedHint ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                   {copiedHint ? '已复制' : '复制'}
@@ -448,18 +405,14 @@ export function ProjectDetailPage({
           isPlaying={playbackStatus === 'playing'}
           pxPerBeat={pxPerBeat}
           autoFollow={autoFollow}
+          onManualScroll={() => setAutoFollow(false)}
           onViewportWidthChange={setViewportWidth}
           onSeekSec={handleSeek}
         />
       )}
 
       {/* Live Sync / Export Toast */}
-      {toast && (
-        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl border border-indigo-400/30 bg-[#151a2a]/95 px-4 py-2.5 text-xs font-medium text-indigo-100 shadow-2xl backdrop-blur">
-          <span className="h-2 w-2 rounded-full bg-indigo-400" />
-          <span>{toast}</span>
-        </div>
-      )}
+      {toast && <div role="status" className="notification">{toast}</div>}
     </div>
   );
 }

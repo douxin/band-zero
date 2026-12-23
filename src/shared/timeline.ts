@@ -327,13 +327,32 @@ export function compileTimeline(score: Score): CompiledTimeline {
   };
 }
 
-export function buildProjectSummary(score: Score): ProjectSummary {
+// A time-binned view of score dynamics, not sampled PCM. Do not send note data to the library.
+function dynamics(timeline: CompiledTimeline): number[] {
+  const bins = new Float32Array(96);
+  if (!timeline.totalSeconds) return [];
+  const scale = bins.length / timeline.totalSeconds;
+  for (const { notes } of timeline.tracks) {
+    for (const note of notes) {
+      const start = Math.floor(note.startSec * scale);
+      const end = Math.min(bins.length, Math.ceil(note.endSec * scale));
+      for (let i = start; i < end; i++) {
+        bins[i] += note.velocity ** 2 * (i === start ? 1 : 0.32);
+      }
+    }
+  }
+  const peak = Math.max(...bins, 0.001);
+  return Array.from(bins, v => Math.round(Math.sqrt(v / peak) * 100));
+}
+
+export function buildProjectSummary(score: Score, includeDynamics = false): ProjectSummary {
   const timeline = compileTimeline(score);
   const noteCount = score.tracks.reduce((sum, t) => sum + t.notes.length, 0);
   const instruments = Array.from(new Set(score.tracks.map((t) => t.instrument)));
   const nowIso = new Date().toISOString();
 
   return {
+    ...(includeDynamics ? { dynamics: dynamics(timeline) } : {}),
     id: score.id,
     title: score.meta.title,
     subtitle: score.meta.subtitle,

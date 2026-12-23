@@ -1,9 +1,15 @@
-import { DRUM_BY_ID, INSTRUMENT_BY_ID } from '../../shared/instruments';
-import { parsePitchToMidi } from '../../shared/musicTheory';
+import { INSTRUMENT_BY_ID } from '../../shared/instruments';
 import type { Score } from '../../shared/schema';
 import { compileTimeline } from '../../shared/timeline';
 
 const PPQ = 480;
+const melodicChannels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
+
+// One kit per port keeps channel-wide controls independent across drum tracks.
+export function midiPortCount(score: Score): number {
+  const kits = score.tracks.filter(t => INSTRUMENT_BY_ID.get(t.instrument)?.isPercussion).length;
+  return Math.max(kits, Math.ceil((score.tracks.length - kits) / melodicChannels.length));
+}
 
 interface RawMidiEvent {
   tick: number;
@@ -69,6 +75,8 @@ function buildTrackChunk(events: RawMidiEvent[]): Uint8Array {
  * Export a multi-track Score to a standard Type-1 Standard MIDI File (.mid).
  */
 export function exportScoreToMidiBytes(score: Score): Uint8Array {
+  const ports = midiPortCount(score);
+  if (ports > 128) throw new Error('所需 MIDI 端口超过 128 个，请分组导出或使用 WAV。');
   const timeline = compileTimeline(score);
   const chunks: Uint8Array[] = [];
 
@@ -88,20 +96,25 @@ export function exportScoreToMidiBytes(score: Score): Uint8Array {
       metaEvents.push({ tick: 0, order: 2, bytes: tempoMetaBytes(score.timing.bpm) });
     }
     for (const seg of sortedMap) {
-      if (seg.curve === 'step' || Math.abs(seg.endBpm - seg.startBpm) < 0.25) {
+      if (seg.curve === 'step' || seg.endBpm === seg.startBpm) {
         metaEvents.push({
           tick: Math.round(seg.startBeat * PPQ),
           order: 2,
           bytes: tempoMetaBytes(seg.startBpm),
         });
+        if (seg.endBpm !== seg.startBpm) {
+          metaEvents.push({ tick: Math.round(seg.endBeat * PPQ), order: 2, bytes: tempoMetaBytes(seg.endBpm) });
+        }
       } else {
-        // Sample linear accelerando / ritardando smoothly every 0.5 beats
-        const stepBeats = 0.5;
+        // Match elapsed time over each interval instead of accumulating ramp error.
+        const stepBeats = 0.25;
         const steps = Math.max(1, Math.ceil((seg.endBeat - seg.startBeat) / stepBeats));
         for (let i = 0; i <= steps; i++) {
           const frac = i / steps;
           const b = seg.startBeat + (seg.endBeat - seg.startBeat) * frac;
-          const bpm = seg.startBpm + (seg.endBpm - seg.startBpm) * frac;
+          const next = seg.startBeat + (seg.endBeat - seg.startBeat) * ((i + 1) / steps);
+          const bpm = i === steps ? seg.endBpm
+            : (60 * (next - b)) / (timeline.beatToSec(next) - timeline.beatToSec(b));
           metaEvents.push({
             tick: Math.round(b * PPQ),
             order: 2,
@@ -125,17 +138,17 @@ export function exportScoreToMidiBytes(score: Score): Uint8Array {
 
   chunks.push(buildTrackChunk(metaEvents));
 
-  // Allocate MIDI channels (skipping channel 9 reserved for percussion)
-  const melodicChannels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15];
+  // Preserve single-port files. For larger ensembles, put FF 21 before channel events.
   let melodicCursor = 0;
+  let kitCursor = 0;
 
-  for (const track of score.tracks) {
+  for (const { track, notes } of timeline.tracks) {
     const spec = INSTRUMENT_BY_ID.get(track.instrument);
     if (!spec) continue;
 
-    const channel = spec.isPercussion
-      ? 9
-      : melodicChannels[melodicCursor++ % melodicChannels.length];
+    const index = spec.isPercussion ? kitCursor++ : melodicCursor++;
+    const port = spec.isPercussion ? index : Math.floor(index / melodicChannels.length);
+    const channel = spec.isPercussion ? 9 : melodicChannels[index % melodicChannels.length];
     const mix = track.mix ?? spec.defaultMix;
 
     const events: RawMidiEvent[] = [
@@ -148,6 +161,7 @@ export function exportScoreToMidiBytes(score: Score): Uint8Array {
       // CC91 Reverb Send
       { tick: 0, order: 4, bytes: [0xb0 | channel, 91, Math.round(mix.reverbSend * 127)] },
     ];
+    if (ports > 1) events.push({ tick: 0, order: -1, bytes: metaEvent(0x21, [port]) });
 
     for (const s of track.controls?.sustain ?? []) {
       events.push({
@@ -157,40 +171,31 @@ export function exportScoreToMidiBytes(score: Score): Uint8Array {
       });
     }
 
-    for (const note of track.notes) {
-      let midi = 60;
-      if (spec.isPercussion && note.drum) {
-        midi = DRUM_BY_ID.get(note.drum)?.midi ?? 36;
-      } else if (note.pitch !== undefined) {
-        midi = parsePitchToMidi(note.pitch);
-      }
-
-      const startTick = Math.max(0, Math.round(note.startBeat * PPQ));
-      let durFactor = 1.0;
-      if (note.articulation === 'staccato') durFactor = 0.55;
-      else if (note.articulation === 'legato') durFactor = 1.04;
-      const durTicks = Math.max(12, Math.round(note.durationBeats * durFactor * PPQ));
-
-      const velBoost = note.articulation === 'accent' ? Math.min(1, note.velocity * 1.15) : note.velocity;
-      const velByte = Math.max(1, Math.min(127, Math.round(velBoost * 127)));
-
+    // Use the same humanized onsets, articulations and velocities as playback.
+    // A late note-off must not cut off a subsequent strike of the same pitch.
+    const lastOff = new Map<number, RawMidiEvent>();
+    for (const note of [...notes].sort((a, b) => a.startSec - b.startSec)) {
+      const { midi } = note;
+      const startTick = Math.round(timeline.secToBeat(note.startSec) * PPQ);
+      const previous = lastOff.get(midi);
+      if (previous && previous.tick > startTick) previous.tick = startTick;
+      const velByte = Math.max(1, Math.min(127, Math.round(note.velocity * 127)));
       events.push({
         tick: startTick,
         order: 10,
         bytes: [0x90 | channel, midi & 0x7f, velByte],
       });
-      events.push({
-        tick: startTick + durTicks,
-        order: 6, // Note-Off slightly precedes simultaneous Note-On of same pitch
+      const off = {
+        tick: Math.max(startTick + 1, Math.round(timeline.secToBeat(note.endSec) * PPQ)),
+        order: 6,
         bytes: [0x80 | channel, midi & 0x7f, 0],
-      });
+      };
+      lastOff.set(midi, off);
+      events.push(off);
     }
 
     chunks.push(buildTrackChunk(events));
   }
-
-  // Ensure timeline reference is valid (for completeness)
-  void timeline.totalBeats;
 
   // Header chunk: MThd (6 bytes): format 1, numTracks, PPQ
   const numTracks = chunks.length;

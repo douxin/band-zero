@@ -1,4 +1,5 @@
-import { SoundFont2 } from 'soundfont2';
+import * as sf2 from 'soundfont2';
+import type { SoundFont2 } from 'soundfont2';
 import { INSTRUMENT_BY_ID, type InstrumentId } from '../shared/instruments';
 import type { ActiveVoiceHandle } from './PianoPhysicalEngine';
 
@@ -17,13 +18,17 @@ export function loadLocalSoundFont(url = DEFAULT_SOUNDFONT_URL): Promise<SoundFo
         throw new Error(`Failed to load offline SoundFont (${response.status}): ${url}`);
       }
       const arrayBuffer = await response.arrayBuffer();
-      return new SoundFont2(new Uint8Array(arrayBuffer));
-    })();
+      const bank = 'SoundFont2' in sf2 ? sf2 : (sf2 as { default: typeof sf2 }).default;
+      return new bank.SoundFont2(new Uint8Array(arrayBuffer));
+    })().catch(error => {
+      cachedSoundFontPromise = null;
+      throw error;
+    });
   }
   return cachedSoundFontPromise;
 }
 
-// Per-instrument acoustic gain calibration so all 12 instruments blend evenly in ensemble mixes
+// Relative gains for the bundled TimGM6mb samples, after SF2 attenuation.
 const INSTRUMENT_GAIN_CALIBRATION: Partial<Record<InstrumentId, number>> = {
   'electric-piano': 0.72,
   'acoustic-guitar': 0.74,
@@ -34,6 +39,21 @@ const INSTRUMENT_GAIN_CALIBRATION: Partial<Record<InstrumentId, number>> = {
   violin: 0.68,
   cello: 0.76,
   flute: 0.62,
+  viola: 0.71,
+  contrabass: 0.63,
+  'pizzicato-strings': 0.71,
+  harp: 0.32,
+  'french-horn': 0.62,
+  trumpet: 0.49,
+  trombone: 0.87,
+  tuba: 0.57,
+  oboe: 0.31,
+  clarinet: 0.61,
+  bassoon: 0.73,
+  timpani: 0.77,
+  'tubular-bells': 0.83,
+  glockenspiel: 0.74,
+  choir: 0.69,
 };
 
 function timecentsToSec(tc: number | undefined, fallback: number): number {
@@ -108,7 +128,8 @@ export class SoundfontEngine {
     const coarseTune = getGen(51) ?? 0;
     const fineTune = (getGen(52) ?? 0) + (header.pitchCorrection ?? 0);
     const semitoneDiff = clampedMidi - rootKey + coarseTune + fineTune / 100;
-    const playbackRate = Math.max(0.125, Math.min(8, Math.pow(2, semitoneDiff / 12)));
+    // The lowest harp and pizzicato samples transpose down by more than three octaves.
+    const playbackRate = Math.max(1 / 16, Math.min(8, Math.pow(2, semitoneDiff / 12)));
     source.playbackRate.setValueAtTime(playbackRate, startTime);
 
     // Loop mode (SF2 gen 54: 1 = continuous loop, 3 = loop until release)

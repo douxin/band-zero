@@ -4,11 +4,12 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
     "dev": "vite",
     "build": "tsc && vite build",
-    "start": "tsx server/standalone.ts",
-    "preview": "tsx server/standalone.ts",
-    "band": "tsx cli/band.ts"
+    "start": "node --import tsx server/standalone.ts",
+    "preview": "node --import tsx server/standalone.ts",
+    "band": "node --import tsx cli/band.ts"
   },
   "dependencies": {
     "chokidar": "^5.0.0",

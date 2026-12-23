@@ -210,6 +210,8 @@ export interface ValidationResult {
 }
 
 export interface ProjectSummary {
+  dynamics?: number[];
+  coverVersion?: string;
   id: string;
   title: string;
   subtitle?: string;

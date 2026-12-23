@@ -1,10 +1,12 @@
 import path from 'node:path';
+import { once } from 'node:events';
+import { COVER_FILE } from './coverStore';
 import chokidar, { type FSWatcher } from 'chokidar';
 import { ProjectIdSchema } from '../src/shared/schema';
-import { ensureProjectsDir } from './projectStore';
+import { ensureProjectsDir, resolveProjectsDir } from './projectStore';
 
 export interface ProjectSyncEvent {
-  type: 'project:created' | 'project:updated' | 'project:deleted';
+  type: 'project:created' | 'project:updated' | 'project:deleted' | 'cover:updated';
   projectId: string;
   timestamp: string;
 }
@@ -18,19 +20,32 @@ export class ProjectFileWatcher {
   private projectsDir: string;
 
   constructor(projectsDir?: string) {
-    this.projectsDir = projectsDir ?? path.join(process.cwd(), 'projects');
+    this.projectsDir = resolveProjectsDir(projectsDir);
   }
 
   public async start(): Promise<void> {
     if (this.watcher) return;
     this.projectsDir = await ensureProjectsDir(this.projectsDir);
 
+    try {
+      await this.watch(false);
+    } catch (err) {
+      await this.close();
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code !== 'EMFILE' && code !== 'ENOSPC') throw err;
+      await this.watch(true);
+    }
+  }
+
+  private async watch(usePolling: boolean): Promise<void> {
     this.watcher = chokidar.watch(this.projectsDir, {
+      usePolling,
+      interval: 150,
       ignoreInitial: true,
       depth: 2,
       ignored: (filePath: string) => {
         const base = path.basename(filePath);
-        return base.startsWith('.score.json.tmp') || base === '.DS_Store';
+        return base.startsWith('.score.json.tmp') || base.startsWith('.cover.tmp.') || base === '.DS_Store';
       },
       awaitWriteFinish: {
         stabilityThreshold: 120,
@@ -39,7 +54,9 @@ export class ProjectFileWatcher {
     });
 
     const handleFileEvent = (type: ProjectSyncEvent['type'], filePath: string) => {
-      if (path.basename(filePath) !== 'score.json') return;
+      const filename = path.basename(filePath);
+      if (filename === COVER_FILE) type = 'cover:updated';
+      else if (filename !== 'score.json') return;
       const rel = path.relative(this.projectsDir, filePath);
       const parts = rel.split(path.sep);
       if (parts.length !== 2) return;
@@ -68,6 +85,13 @@ export class ProjectFileWatcher {
         timestamp: new Date().toISOString(),
       });
     });
+    const ready = once(this.watcher, 'ready');
+    // Multiple native handles may fail at once while switching to polling.
+    this.watcher.on('error', error => {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== 'EMFILE' && code !== 'ENOSPC') console.error('Project watcher:', error);
+    });
+    await ready;
   }
 
   public subscribe(listener: EventListener): () => void {
@@ -89,11 +113,12 @@ export class ProjectFileWatcher {
   }
 
   private scheduleEmit(event: ProjectSyncEvent): void {
-    const existing = this.debounceTimers.get(event.projectId);
+    const key = (event.type === 'cover:updated' ? 'cover:' : 'score:') + event.projectId;
+    const existing = this.debounceTimers.get(key);
     if (existing) clearTimeout(existing);
 
     const timer = setTimeout(() => {
-      this.debounceTimers.delete(event.projectId);
+      this.debounceTimers.delete(key);
       for (const listener of this.listeners) {
         try {
           listener(event);
@@ -103,6 +128,6 @@ export class ProjectFileWatcher {
       }
     }, 90);
 
-    this.debounceTimers.set(event.projectId, timer);
+    this.debounceTimers.set(key, timer);
   }
 }

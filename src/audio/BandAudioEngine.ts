@@ -52,6 +52,7 @@ export class BandAudioEngine {
 
   private playbackStartCtxTime = 0;
   private pauseOffsetSec = 0;
+  private playRequest = 0;
   private schedulerId: number | null = null;
   private callbacks: BandAudioCallbacks;
 
@@ -103,10 +104,18 @@ export class BandAudioEngine {
     }
   }
 
+  // Unlock Web Audio inside the library click, before the asynchronous score fetch.
+  public async prepare(): Promise<void> {
+    const ctx = this.ensureContext();
+    if (ctx.state === 'suspended') await ctx.resume();
+  }
+
   public async play(): Promise<void> {
     if (!this.score || !this.timeline) return;
     if (this.status === 'playing' || this.status === 'loading') return;
 
+    const request = ++this.playRequest;
+    this.setStatus('loading');
     try {
       const needsSoundfont = this.score.tracks.some((t) => {
         const spec = INSTRUMENT_BY_ID.get(t.instrument);
@@ -116,11 +125,12 @@ export class BandAudioEngine {
       const ctx = this.ensureContext();
       if (ctx.state === 'suspended') {
         await ctx.resume();
+        if (request !== this.playRequest) return;
       }
 
       if (needsSoundfont && !this.soundfontEngine) {
-        this.setStatus('loading');
         const sf = await loadLocalSoundFont();
+        if (request !== this.playRequest) return;
         this.soundfontEngine = new SoundfontEngine(ctx, sf);
       }
 
@@ -135,7 +145,8 @@ export class BandAudioEngine {
       this.setStatus('playing');
       this.startScheduler();
     } catch (err) {
-      this.setStatus('stopped');
+      if (request !== this.playRequest) return;
+      this.stop();
       this.callbacks.onError?.(err instanceof Error ? err : new Error(String(err)));
     }
   }
@@ -150,6 +161,7 @@ export class BandAudioEngine {
   }
 
   public stop(): void {
+    this.playRequest++;
     this.stopScheduler();
     this.stopAllVoices();
     this.pauseOffsetSec = 0;
@@ -176,6 +188,8 @@ export class BandAudioEngine {
 
   public dispose(): void {
     this.stop();
+    this.score = null;
+    this.timeline = null;
     this.disconnectTrackGraph();
     if (this.ctx) {
       void this.ctx.close();
@@ -284,25 +298,42 @@ export class BandAudioEngine {
 
   private resetTrackCursors(fromSec: number): void {
     for (const ts of this.trackStates) {
-      // Binary search first span starting at or slightly before fromSec
+      // Find the first future onset in performance time.
       let lo = 0;
       let hi = ts.spans.length;
       while (lo < hi) {
         const mid = (lo + hi) >>> 1;
-        if (ts.spans[mid].note.startSec < fromSec - 0.005) {
+        if (ts.spans[mid].note.startSec < fromSec) {
           lo = mid + 1;
         } else {
           hi = mid;
         }
       }
       ts.nextIdx = lo;
+      const spec = INSTRUMENT_BY_ID.get(ts.instrument)!;
+      if (spec.isPercussion || !this.ctx || !lo) continue;
+      // Resume held notes (including pedal holds) for their remaining duration.
+      const start = this.ctx.currentTime + START_LEAD_SEC;
+      for (let i = 0; i < lo; i++) {
+        const { note, releaseSec } = ts.spans[i];
+        if (releaseSec <= fromSec + 0.01) continue;
+        this.dispatchNote(spec.engine, ts.instrument, ts.inputNode, note.midi,
+          start, start + (releaseSec - fromSec), note.velocity);
+      }
     }
   }
 
   private startScheduler(): void {
     this.stopScheduler();
     this.scheduleAhead();
-    this.schedulerId = window.setInterval(() => this.scheduleAhead(), SCHEDULER_INTERVAL_MS);
+    this.schedulerId = window.setInterval(() => {
+      try {
+        this.scheduleAhead();
+      } catch (err) {
+        this.stop();
+        this.callbacks.onError?.(err instanceof Error ? err : new Error(String(err)));
+      }
+    }, SCHEDULER_INTERVAL_MS);
   }
 
   private stopScheduler(): void {

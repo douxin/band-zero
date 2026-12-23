@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export interface ProjectSyncMessage {
-  type: 'project:created' | 'project:updated' | 'project:deleted';
+  type: 'project:created' | 'project:updated' | 'project:deleted' | 'cover:updated';
   projectId: string;
   timestamp: string;
 }

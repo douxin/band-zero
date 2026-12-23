@@ -36,7 +36,7 @@
 ```mermaid
 flowchart TD
     Agent["外部 AI Agent (pi / codex / antigravity)"]
-    Skill["内置 Agent Skill (.agents/skills/ + AGENTS.md)"]
+    Skill["项目作曲指南 (skills/ + AGENTS.md)"]
     CLI["Band CLI (校验 / 编译 / Patch / 乐理体检)"]
     FS["本地作品存储 (projects/<id>/score.json)"]
     Server["本地 Node/Vite 服务 (REST API + 文件监听 + SSE)"]
@@ -179,7 +179,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 
 ## 4. 内置乐器库与离线音频引擎设计
 
-### 4.1 首批核心乐器注册表（12 种）
+### 4.1 内置乐器注册表（27 种）
 通过统一的 `InstrumentRegistry` 管理乐器元数据（ID、展示名称、分类、专属图标 ID、主题色、推荐音域、是否打击乐、GM Program 映射、默认混音参数、发声引擎类型）：
 
 | # | Instrument ID | 名称 | 分类 | 推荐音域 | GM 映射 | 发声引擎方案 | 典型用途 |
@@ -196,6 +196,23 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 | 10 | `flute` | 长笛 | 木管 | C4–D7 (60–98) | Prog 73 | 本地 SoundFont 采样 | 清亮华彩、空气感旋律与点缀 |
 | 11 | `synth-pad` | 合成氛围垫音 | 合成 | C2–C7 (36–96) | Prog 89 | **本地 Web Audio 多振荡器立体声合成** | 现代电子、氛围铺底、空间层次 |
 | 12 | `synth-lead` | 合成主音 | 合成 | C3–C7 (48–96) | Prog 81 | **本地 Web Audio 减法/FM 合成** | 电子、Synthwave、强辨识度 Hook 主音 |
+| 13 | `viola` | 中提琴 | 弦乐 | C3–E6 (48–88) | Prog 41 | 本地 SoundFont 采样 | 中声部对位、连接高低弦乐。 |
+| 14 | `contrabass` | 低音提琴 | 弦乐 | E1–C4 (28–60) | Prog 43 | 本地 SoundFont 采样 | 以实音记谱，承托低音线与八度加厚。 |
+| 15 | `pizzicato-strings` | 拨弦弦乐 | 弦乐 | C2–E6 (36–88) | Prog 45 | 本地 SoundFont 采样 | 短促的拨奏脉冲、轻巧的节奏型。 |
+| 16 | `harp` | 竖琴 | 弹拨 | C1–G7 (24–103) | Prog 46 | 本地 SoundFont 采样 | 分解和弦、滑奏和段落过渡。 |
+| 17 | `french-horn` | 圆号 | 铜管 | A#1–F5 (34–77) | Prog 60 | 本地 SoundFont 采样 | 中音区长线条、和声与主题再现。 |
+| 18 | `trumpet` | 小号 | 铜管 | F#3–A#5 (54–82) | Prog 56 | 本地 SoundFont 采样 | 高音区号角动机与高潮重音。 |
+| 19 | `trombone` | 长号 | 铜管 | E2–C5 (40–72) | Prog 57 | 本地 SoundFont 采样 | 中低音和声与有力的节奏重音。 |
+| 20 | `tuba` | 大号 | 铜管 | E1–A#3 (28–58) | Prog 58 | 本地 SoundFont 采样 | 铜管低音基础与宽阔的终止式。 |
+| 21 | `oboe` | 双簧管 | 木管 | A#3–G6 (58–91) | Prog 68 | 本地 SoundFont 采样 | 清晰的独奏旋律与木管问答。 |
+| 22 | `clarinet` | 单簧管 | 木管 | D3–G6 (50–91) | Prog 71 | 本地 SoundFont 采样 | 温暖的低音区与流动的中高音旋律。 |
+| 23 | `bassoon` | 大管 | 木管 | A#1–D#5 (34–75) | Prog 70 | 本地 SoundFont 采样 | 木管低声部、低音对位和跳进。 |
+| 24 | `timpani` | 定音鼓 | 有音高打击乐 | D2–A3 (38–57) | Prog 47 | 本地 SoundFont 采样 | 用音高写重击和滚奏，适合强调根音或属音。 |
+| 25 | `tubular-bells` | 管钟 | 有音高打击乐 | C4–F5 (60–77) | Prog 14 | 本地 SoundFont 采样 | 长余音钟声，突出段落转折。 |
+| 26 | `glockenspiel` | 钟琴 | 有音高打击乐 | G5–C8 (79–108) | Prog 9 | 本地 SoundFont 采样 | 高音闪光、旋律点缀与八度加色。 |
+| 27 | `choir` | 合唱团 | 人声 | E2–C6 (40–84) | Prog 52 | 本地 SoundFont 采样 | 无词元音合唱，适合分声部长音与和声。 |
+
+轨道数按作品需要决定。同一乐器可分配给多个独立声部，每轨有唯一 ID、名称和混音参数。音高使用实际发声音高。仅套鼓用 `drum` 事件和打击乐音色库。定音鼓、管钟与钟琴使用 `pitch`、普通音色库和独立旋律通道。合唱团提供无词元音采样。
 
 #### 鼓组（`drum-kit`）标准映射表（兼容 GM Percussion Channel 10）
 
@@ -216,10 +233,10 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 ### 4.2 离线优先的混合音频架构
 1. **本地音色资产策略**：
    - 将开源可商用的轻量化 SoundFont（如精简裁剪仅含上述乐器的 `.sf2`/`.sf3` 音色库，目标体积控制在 **5–15 MB** 以内）直接内置于项目 `public/soundfonts/` 目录中，由本地 Vite/Node 服务静态托管。
-   - **离线保证**：所有 12 种默认乐器完全不请求外部 CDN，断网环境开箱即用；仅在未来用户主动扩展第三方大型采样包且本地未缓存时，才允许通过显式配置回退至 CDN。
+   - **离线保证**：所有 27 种默认乐器完全不请求外部 CDN，断网环境开箱即用；仅在未来用户主动扩展第三方大型采样包且本地未缓存时，才允许通过显式配置回退至 CDN。
 2. **音频引擎管线**：
    - **发声层**：
-     - 采样引擎：使用 `spessasynth_lib` 或 `smplr`（`Soundfont2Sampler`）加载本地 SoundFont，按需解码缓存。
+     - 采样引擎：使用 `soundfont2` 加载本地 `TimGM6mb.sf2`，按需解码缓存。
      - 物理建模钢琴：重构升级 v1 的 [PianoAudioEngine.ts](file:///Users/doux/Workspace/agent-piano/src/audio/PianoAudioEngine.ts)，将所有 `noteOn` / `noteOff` / `setSustainPedal` 改为接受精确 `audioTime: number` 参数（并兼容 `BaseAudioContext`，从而同时支持实时 `AudioContext` 和离线 `OfflineAudioContext`！）。
      - 内置合成器：`SynthPadEngine`、`SynthLeadEngine`（支持 detune 立体声锯齿/三角波、ADSR 包络、低通滤波调制）。
    - **混音总线（Master Mixer Graph）**：
@@ -243,7 +260,7 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 2. **导出 `.mid`**：
    - 编码为标准 **SMF Type-1（Multi-Track）**，分辨率 `480 PPQ`；
    - Track 0 写入曲名、拍号（Time Signature）、调号（Key Signature）及完整 `tempoMap` 速度事件；
-   - 后续每条乐器轨道映射为独立 MIDI Track，写入对应 GM Program Change、CC7（音量）、CC10（声像）、CC64（延音踏板），`drum-kit` 自动映射至 MIDI Channel 10；触发下载 `<project-id>.mid`。
+   - 后续每条乐器轨道映射为独立 MIDI Track，写入对应 GM Program Change、CC7（音量）、CC10（声像）、CC64（延音踏板），`drum-kit` 自动映射至 MIDI Channel 10；触发下载 `<project-id>.mid`。每端口可独立容纳 15 条有音高轨和 1 条套鼓轨，超出时为每轨写入 MIDI Port 元事件（FF 21），最多 128 个端口。忽略端口的播放器可能出现音色或控制器冲突，建议用 WAV 试听。
 
 ---
 
@@ -357,8 +374,8 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 
 ### 6.3 跨 Agent Skill 规范
 为保证用户使用 `pi`、`codex`、`antigravity` 等不同 Agent 打开项目目录时均可无缝发现和遵循同一套创作工作流：
-1. **标准 Skill 目录**：在仓库中提供 `.agents/skills/compose-music/SKILL.md`（并附带 `references/arrangement-guide.md` 与 `references/schema-cheatsheet.md`）。
-2. **根目录 `AGENTS.md` 同步更新**：在根目录 `AGENTS.md` 精炼声明项目结构、核心 CLI 命令速查以及指向 `.agents/skills/compose-music/SKILL.md` 的工作流入口。
+1. **标准 Skill 目录**：在仓库中提供 `skills/compose-music/SKILL.md`（并附带 `references/arrangement-guide.md` 与 `references/schema-cheatsheet.md`）。
+2. **根目录 `AGENTS.md` 同步更新**：在根目录 `AGENTS.md` 精炼声明项目结构、核心 CLI 命令速查以及指向 `skills/compose-music/SKILL.md` 的工作流入口。
 3. **Skill 内置核心编曲工作流**：
    - **新曲创作 SOP**：
      1. 运行 `band instruments --json` 确认可用乐器与音域；
@@ -403,11 +420,10 @@ v2 放弃 v1 的“绝对秒数”记谱法，全面采用**音乐拍数（Beat�
 ```text
 agent-piano/
 ├── AGENTS.md                         # 根目录 Agent 总指引（兼容 pi / codex / antigravity）
-├── .agents/
-│   └── skills/
-│       └── compose-music/
-│           ├── SKILL.md              # 作曲/编曲/改曲标准工作流 Skill
-│           └── references/           # Schema 速查与编曲配器参考
+├── skills/
+│   └── compose-music/
+│       ├── SKILL.md              # 作曲/编曲/改曲标准工作流 Skill
+│       └── references/           # Schema 速查与编曲配器参考
 ├── docs/
 │   ├── init-idea.md                  # v1 初始想法留档
 │   └── product-spec.md               # 本文档（v2 产品设计规格）
@@ -430,7 +446,7 @@ agent-piano/
 ├── src/
 │   ├── shared/
 │   │   ├── schema.ts                 # Zod Score Schema 与类型定义（前端/后端/CLI 共享）
-│   │   ├── instruments.ts            # 12 种乐器注册表与鼓件映射定义
+│   │   ├── instruments.ts            # 27 种乐器注册表与鼓件映射定义
 │   │   ├── musicTheory.ts            # 音名↔MIDI 转换、音域工具
 │   │   └── timeline.ts               # Beat↔Seconds 变速编译引擎
 │   ├── audio/
@@ -442,7 +458,7 @@ agent-piano/
 │   │       ├── wavExporter.ts        # OfflineAudioContext 离线渲染 .wav
 │   │       └── midiExporter.ts       # SMF Type-1 .mid 多轨编码器
 │   ├── components/
-│   │   ├── icons/InstrumentIcon.tsx  # 12 种乐器专属矢量 SVG 图标
+│   │   ├── icons/InstrumentIcon.tsx  # 27 种乐器专属矢量 SVG 图标
 │   │   ├── layout/                   # 顶栏与通用组件
 │   │   ├── projects/                 # 项目卡片、新建/重命名/删除弹窗
 │   │   └── score/
@@ -466,17 +482,17 @@ agent-piano/
 
 | 阶段 | 目标与交付物 |
 | :--- | :--- |
-| **Phase 1：基础架构与 Schema** | 引入 React + Tailwind + Zod，移除 `three` 与 3D 场景；完成 `src/shared/`（Score Schema、12 乐器注册表、Beat↔Seconds 时间轴编译器）与 `server/`（项目 CRUD API + 文件监听 SSE）。 |
+| **Phase 1：基础架构与 Schema** | 引入 React + Tailwind + Zod，移除 `three` 与 3D 场景；完成 `src/shared/`（Score Schema、乐器注册表、Beat↔Seconds 时间轴编译器）与 `server/`（项目 CRUD API + 文件监听 SSE）。 |
 | **Phase 2：现有曲目迁移** | 编写迁移脚本将 v1 全部 7 首钢琴曲完整无损转为 `projects/*/score.json`，并创建 1 首多乐器示范曲验证多轨结构。 |
-| **Phase 3：离线多乐器音频与导出引擎** | 内置离线 SoundFont 资源；升级 v1 钢琴引擎支持精确 `audioTime` 与 `OfflineAudioContext`；实现 12 种乐器发声、Lookahead 调度器、Seek/Loop、以及 `.wav` 与 `.mid` 导出。 |
+| **Phase 3：离线多乐器音频与导出引擎** | 内置离线 SoundFont 资源；升级 v1 钢琴引擎支持精确 `audioTime` 与 `OfflineAudioContext`；实现 27 种乐器发声、Lookahead 调度器、Seek/Loop、以及 `.wav` 与 `.mid` 导出。 |
 | **Phase 4：前端只读多轨谱面与项目管理** | 完成作品库首页与作品详情页；实现 Canvas 高性能多轨只读 Piano-Roll、鼓件分槽、音名内联标注、播放高亮、缩放与 SSE 实时热更新反馈。 |
-| **Phase 5：Agent CLI 与 Skill 闭环** | 实现 `band` 全套 CLI 命令与校验体检；编写 `.agents/skills/compose-music/SKILL.md` 并更新 `AGENTS.md`；端到端联调验证“Agent 创作 → 前端自动更新 → 点击播放 & 导出 → Agent 局部修改 → 前端同步更新”完整链路。 |
+| **Phase 5：Agent CLI 与 Skill 闭环** | 实现 `band` 全套 CLI 命令与校验体检；编写 `skills/compose-music/SKILL.md` 并更新 `AGENTS.md`；端到端联调验证“Agent 创作 → 前端自动更新 → 点击播放 & 导出 → Agent 局部修改 → 前端同步更新”完整链路。 |
 
 ---
 
 ## 10. 核心验收标准（Acceptance Criteria）
 
-1. **离线可用性**：断开互联网连接后启动本地应用，所有 12 种内置乐器均能正常加载、发声并完成 `.wav` 离线渲染导出，无必须依赖外部 CDN 的报错。
+1. **离线可用性**：断开互联网连接后启动本地应用，所有 27 种内置乐器均能正常加载、发声并完成 `.wav` 离线渲染导出，无必须依赖外部 CDN 的报错。
 2. **多乐器合奏同步**：在同时包含鼓组、贝斯、钢琴、弦乐的作品中连续播放及多次 Seek 跳转后，各乐器节奏严丝合缝，无明显漂移、爆音或音符残留（卡音）。
 3. **谱面可读性与只读约束**：
    - 进入首页可正常浏览、创建、重命名、复制、删除项目；

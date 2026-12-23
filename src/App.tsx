@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   type CreateProjectPayload,
   createProject,
@@ -14,7 +14,7 @@ import type { ProjectSummary } from './shared/schema';
 
 function parseProjectIdFromPath(pathname: string): string | null {
   const match = /^\/projects\/([^/]+)\/?$/.exec(pathname);
-  return match ? decodeURIComponent(match[1]) : null;
+  try { return match ? decodeURIComponent(match[1]) : null; } catch { return null; }
 }
 
 export function App() {
@@ -23,15 +23,22 @@ export function App() {
   );
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const latestList = useRef(0);
   const [lastSyncEvent, setLastSyncEvent] = useState<ProjectSyncMessage | null>(null);
 
   const refreshProjects = useCallback(async (silent = false) => {
+    const token = ++latestList.current;
     try {
       if (!silent) setLoadingProjects(true);
       const list = await fetchProjects();
+      if (token !== latestList.current) return;
+      setLoadError('');
       setProjects(list);
+    } catch {
+      if (token === latestList.current) setLoadError('无法加载作品库，请检查本地服务。');
     } finally {
-      setLoadingProjects(false);
+      if (token === latestList.current) setLoadingProjects(false);
     }
   }, []);
 
@@ -60,12 +67,29 @@ export function App() {
   const syncStatus = useProjectSync(
     useCallback(
       (event) => {
-        setLastSyncEvent(event);
+        if (event.type !== 'cover:updated' && event.projectId === activeProjectId) setLastSyncEvent(event);
         void refreshProjects(true);
       },
-      [refreshProjects]
+      [refreshProjects, activeProjectId]
     )
   );
+
+  const wasOffline = useRef(false);
+  useEffect(() => {
+    if (syncStatus === 'disconnected') wasOffline.current = true;
+    if (syncStatus === 'connected' && wasOffline.current) {
+      wasOffline.current = false;
+      void refreshProjects(true);
+      if (activeProjectId) setLastSyncEvent({
+        type: 'project:updated', projectId: activeProjectId, timestamp: new Date().toISOString(),
+      });
+    }
+  }, [syncStatus, activeProjectId, refreshProjects]);
+
+  const backToLibrary = useCallback(() => {
+    navigateToProject(null);
+    void refreshProjects(true);
+  }, [navigateToProject, refreshProjects]);
 
   const handleCreateProject = async (payload: CreateProjectPayload) => {
     const { project } = await createProject(payload);
@@ -97,13 +121,12 @@ export function App() {
   if (activeProjectId) {
     return (
       <ProjectDetailPage
+        key={activeProjectId}
         projectId={activeProjectId}
+        coverVersion={projects.find(p => p.id === activeProjectId)?.coverVersion}
         syncStatus={syncStatus}
         lastSyncEvent={lastSyncEvent}
-        onBack={() => {
-          navigateToProject(null);
-          void refreshProjects(true);
-        }}
+        onBack={backToLibrary}
       />
     );
   }
@@ -112,6 +135,8 @@ export function App() {
     <ProjectsPage
       projects={projects}
       loading={loadingProjects}
+      loadError={loadError}
+      onRetry={() => void refreshProjects()}
       syncStatus={syncStatus}
       onOpenProject={(id) => navigateToProject(id)}
       onCreateProject={handleCreateProject}

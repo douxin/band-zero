@@ -1,0 +1,7044 @@
+{
+  "schemaVersion": 2,
+  "id": "first-reply",
+  "meta": {
+    "title": "第一句回音 · The First Reply",
+    "subtitle": "ChatGPT 上线之夜，一个人第一次和它对话",
+    "composer": "Agent Band",
+    "genre": "科幻电影配乐",
+    "description": "钢琴用三个音问了一句，光标闪了两下。右边的电钢琴把那句话升高八度，添了一个升 D。两边的句子渐渐接在一起。镜头从屏幕上的字移向人的眼睛，弦乐展开。夜深了，这一次，先开口的是电钢琴。",
+    "createdAt": "2026-12-23T01:55:54.983Z",
+    "updatedAt": "2026-12-23T01:55:54.989Z"
+  },
+  "timing": {
+    "bpm": 72,
+    "timeSignature": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "keySignature": "B minor → B major",
+    "tempoMap": [
+      {
+        "startBeat": 0,
+        "endBeat": 12,
+        "startBpm": 72,
+        "endBpm": 76,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 12,
+        "endBeat": 16,
+        "startBpm": 76,
+        "endBpm": 58,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 16,
+        "endBeat": 32,
+        "startBpm": 70,
+        "endBpm": 78,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 32,
+        "endBeat": 48,
+        "startBpm": 78,
+        "endBpm": 82,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 48,
+        "endBeat": 80,
+        "startBpm": 82,
+        "endBpm": 103,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 80,
+        "endBeat": 92,
+        "startBpm": 103,
+        "endBpm": 106,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 92,
+        "endBeat": 96,
+        "startBpm": 106,
+        "endBpm": 72,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 96,
+        "endBeat": 112,
+        "startBpm": 88,
+        "endBpm": 93,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 112,
+        "endBeat": 124,
+        "startBpm": 93,
+        "endBpm": 96,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 124,
+        "endBeat": 128,
+        "startBpm": 96,
+        "endBpm": 78,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 128,
+        "endBeat": 144,
+        "startBpm": 84,
+        "endBpm": 68,
+        "curve": "linear"
+      },
+      {
+        "startBeat": 144,
+        "endBeat": 160,
+        "startBpm": 68,
+        "endBpm": 46,
+        "curve": "linear"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "ask",
+      "name": "你在吗？",
+      "startBeat": 0,
+      "endBeat": 16,
+      "color": "#6986ad"
+    },
+    {
+      "id": "reply",
+      "name": "第一句回音",
+      "startBeat": 16,
+      "endBeat": 48,
+      "color": "#50bcb5"
+    },
+    {
+      "id": "talk",
+      "name": "越问越快",
+      "startBeat": 48,
+      "endBeat": 80,
+      "color": "#608ce8"
+    },
+    {
+      "id": "breath",
+      "name": "抬起头",
+      "startBeat": 80,
+      "endBeat": 96,
+      "color": "#9584c5"
+    },
+    {
+      "id": "wonder",
+      "name": "眼睛里的光",
+      "startBeat": 96,
+      "endBeat": 128,
+      "color": "#f1b55e"
+    },
+    {
+      "id": "dawn",
+      "name": "万千扇窗",
+      "startBeat": 128,
+      "endBeat": 144,
+      "color": "#e08c73"
+    },
+    {
+      "id": "again",
+      "name": "轮到你了",
+      "startBeat": 144,
+      "endBeat": 160,
+      "color": "#92b9c2"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "question",
+      "instrument": "grand-piano",
+      "name": "提问 · 三角钢琴",
+      "mix": {
+        "volume": 0.87,
+        "pan": -0.19,
+        "reverbSend": 0.3
+      },
+      "notes": [
+        {
+          "startBeat": 0,
+          "durationBeats": 0.63,
+          "pitch": "B3",
+          "velocity": 0.557,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 0.76,
+          "durationBeats": 1.13,
+          "pitch": "F#4",
+          "velocity": 0.677,
+          "articulation": "legato",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 2.04,
+          "durationBeats": 1.48,
+          "pitch": "E4",
+          "velocity": 0.568,
+          "articulation": "legato",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 4,
+          "durationBeats": 2.8,
+          "pitch": "B2",
+          "velocity": 0.486,
+          "articulation": "legato",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 4.55,
+          "durationBeats": 1.8,
+          "pitch": "F#3",
+          "velocity": 0.412,
+          "articulation": "legato",
+          "microOffsetSec": -0.006
+        },
+        {
+          "startBeat": 5.56,
+          "durationBeats": 1.1,
+          "pitch": "D4",
+          "velocity": 0.505,
+          "articulation": "legato",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 6.77,
+          "durationBeats": 0.76,
+          "pitch": "C#4",
+          "velocity": 0.446,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 8,
+          "durationBeats": 0.63,
+          "pitch": "B3",
+          "velocity": 0.61,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 8.76,
+          "durationBeats": 1.13,
+          "pitch": "F#4",
+          "velocity": 0.723,
+          "articulation": "legato",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 10.04,
+          "durationBeats": 1.48,
+          "pitch": "E4",
+          "velocity": 0.619,
+          "articulation": "legato",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 20,
+          "durationBeats": 2.78,
+          "pitch": "E2",
+          "velocity": 0.465,
+          "articulation": "legato",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 20.05,
+          "durationBeats": 2.73,
+          "pitch": "B2",
+          "velocity": 0.432,
+          "articulation": "legato",
+          "microOffsetSec": -0.0044
+        },
+        {
+          "startBeat": 20.1,
+          "durationBeats": 2.68,
+          "pitch": "F#3",
+          "velocity": 0.441,
+          "articulation": "legato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 24.51,
+          "durationBeats": 0.59,
+          "pitch": "G#3",
+          "velocity": 0.566,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 25.25,
+          "durationBeats": 1.09,
+          "pitch": "D#4",
+          "velocity": 0.682,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 26.51,
+          "durationBeats": 1.3,
+          "pitch": "C#4",
+          "velocity": 0.553,
+          "articulation": "legato",
+          "microOffsetSec": 0.0021
+        },
+        {
+          "startBeat": 32,
+          "durationBeats": 0.67,
+          "pitch": "E2",
+          "velocity": 0.497,
+          "articulation": "normal",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 32.48,
+          "durationBeats": 0.7,
+          "pitch": "F#4",
+          "velocity": 0.63,
+          "articulation": "normal",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 32.5,
+          "durationBeats": 0.67,
+          "pitch": "B2",
+          "velocity": 0.358,
+          "articulation": "normal",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 33.26,
+          "durationBeats": 1.12,
+          "pitch": "B4",
+          "velocity": 0.733,
+          "articulation": "legato",
+          "microOffsetSec": 0.0006
+        },
+        {
+          "startBeat": 33.5,
+          "durationBeats": 0.67,
+          "pitch": "F#3",
+          "velocity": 0.525,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 34.52,
+          "durationBeats": 0.91,
+          "pitch": "A#4",
+          "velocity": 0.581,
+          "articulation": "normal",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 35,
+          "durationBeats": 0.67,
+          "pitch": "G#3",
+          "velocity": 0.488,
+          "articulation": "normal",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 36,
+          "durationBeats": 0.67,
+          "pitch": "D#2",
+          "velocity": 0.447,
+          "articulation": "normal",
+          "microOffsetSec": -0.0005
+        },
+        {
+          "startBeat": 37.5,
+          "durationBeats": 0.67,
+          "pitch": "B2",
+          "velocity": 0.485,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 38,
+          "durationBeats": 0.67,
+          "pitch": "F#3",
+          "velocity": 0.356,
+          "articulation": "normal",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 40,
+          "durationBeats": 0.67,
+          "pitch": "C#2",
+          "velocity": 0.525,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 40.25,
+          "durationBeats": 0.57,
+          "pitch": "E4",
+          "velocity": 0.65,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 40.5,
+          "durationBeats": 0.67,
+          "pitch": "G#2",
+          "velocity": 0.376,
+          "articulation": "normal",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 41,
+          "durationBeats": 0.72,
+          "pitch": "G#4",
+          "velocity": 0.731,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 41.5,
+          "durationBeats": 0.67,
+          "pitch": "G#3",
+          "velocity": 0.536,
+          "articulation": "normal",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 41.99,
+          "durationBeats": 0.41,
+          "pitch": "B4",
+          "velocity": 0.671,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 42,
+          "durationBeats": 0.67,
+          "pitch": "E3",
+          "velocity": 0.386,
+          "articulation": "normal",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 42.5,
+          "durationBeats": 1.17,
+          "pitch": "D#5",
+          "velocity": 0.706,
+          "articulation": "legato",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 43,
+          "durationBeats": 0.67,
+          "pitch": "D#4",
+          "velocity": 0.516,
+          "articulation": "normal",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 44,
+          "durationBeats": 0.67,
+          "pitch": "F#1",
+          "velocity": 0.44,
+          "articulation": "normal",
+          "microOffsetSec": 0.0017
+        },
+        {
+          "startBeat": 45,
+          "durationBeats": 0.67,
+          "pitch": "C#2",
+          "velocity": 0.385,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 46,
+          "durationBeats": 0.67,
+          "pitch": "F#3",
+          "velocity": 0.334,
+          "articulation": "normal",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 0.42,
+          "pitch": "E2",
+          "velocity": 0.544,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 48.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.407,
+          "articulation": "normal",
+          "microOffsetSec": -0.0037
+        },
+        {
+          "startBeat": 49,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.459,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 49.5,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.578,
+          "articulation": "normal",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 50,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.412,
+          "articulation": "normal",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 50.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.431,
+          "articulation": "normal",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 51,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.549,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 51.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.414,
+          "articulation": "normal",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 52,
+          "durationBeats": 0.42,
+          "pitch": "G#1",
+          "velocity": 0.531,
+          "articulation": "normal",
+          "microOffsetSec": -0.0033
+        },
+        {
+          "startBeat": 52.5,
+          "durationBeats": 0.42,
+          "pitch": "D#2",
+          "velocity": 0.38,
+          "articulation": "normal",
+          "microOffsetSec": 0.0012
+        },
+        {
+          "startBeat": 53,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.456,
+          "articulation": "normal",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 53.5,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.552,
+          "articulation": "normal",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 54,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.397,
+          "articulation": "normal",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 54.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.428,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 55,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.54,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 55.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.409,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 0.42,
+          "pitch": "C#2",
+          "velocity": 0.562,
+          "articulation": "normal",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 56.5,
+          "durationBeats": 0.42,
+          "pitch": "G#2",
+          "velocity": 0.406,
+          "articulation": "normal",
+          "microOffsetSec": 0.004
+        },
+        {
+          "startBeat": 57,
+          "durationBeats": 0.42,
+          "pitch": "E3",
+          "velocity": 0.461,
+          "articulation": "normal",
+          "microOffsetSec": 0.0045
+        },
+        {
+          "startBeat": 57.5,
+          "durationBeats": 0.42,
+          "pitch": "E4",
+          "velocity": 0.585,
+          "articulation": "normal",
+          "microOffsetSec": -0.0023
+        },
+        {
+          "startBeat": 58,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.42,
+          "articulation": "normal",
+          "microOffsetSec": 0.0022
+        },
+        {
+          "startBeat": 58.5,
+          "durationBeats": 0.42,
+          "pitch": "E3",
+          "velocity": 0.439,
+          "articulation": "normal",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 59,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.548,
+          "articulation": "normal",
+          "microOffsetSec": 0.0058
+        },
+        {
+          "startBeat": 59.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.419,
+          "articulation": "normal",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 0.42,
+          "pitch": "B1",
+          "velocity": 0.582,
+          "articulation": "normal",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 60.5,
+          "durationBeats": 0.42,
+          "pitch": "F#2",
+          "velocity": 0.436,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 61,
+          "durationBeats": 0.42,
+          "pitch": "D#3",
+          "velocity": 0.489,
+          "articulation": "normal",
+          "microOffsetSec": 0.0012
+        },
+        {
+          "startBeat": 61.5,
+          "durationBeats": 0.42,
+          "pitch": "C#4",
+          "velocity": 0.612,
+          "articulation": "normal",
+          "microOffsetSec": 0.0036
+        },
+        {
+          "startBeat": 62,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.43,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 62.5,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.456,
+          "articulation": "normal",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 63,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.592,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 63.5,
+          "durationBeats": 0.42,
+          "pitch": "C#4",
+          "velocity": 0.456,
+          "articulation": "normal",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 0.42,
+          "pitch": "E2",
+          "velocity": 0.578,
+          "articulation": "normal",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 64.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.435,
+          "articulation": "normal",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 65,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.51,
+          "articulation": "normal",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 65.5,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.619,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 66,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.433,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 66.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.482,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 67,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.59,
+          "articulation": "normal",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 67.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.463,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 68,
+          "durationBeats": 0.42,
+          "pitch": "D#2",
+          "velocity": 0.613,
+          "articulation": "normal",
+          "microOffsetSec": -0.003
+        },
+        {
+          "startBeat": 68.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.437,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 69,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.52,
+          "articulation": "normal",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 69.5,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.632,
+          "articulation": "normal",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 70,
+          "durationBeats": 0.42,
+          "pitch": "C#4",
+          "velocity": 0.46,
+          "articulation": "normal",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 70.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.497,
+          "articulation": "normal",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 71,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.613,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 71.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.469,
+          "articulation": "normal",
+          "microOffsetSec": -0.0033
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 0.42,
+          "pitch": "C#2",
+          "velocity": 0.649,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 72.5,
+          "durationBeats": 0.42,
+          "pitch": "G#2",
+          "velocity": 0.477,
+          "articulation": "normal",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 73,
+          "durationBeats": 0.42,
+          "pitch": "E3",
+          "velocity": 0.561,
+          "articulation": "normal",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 73.5,
+          "durationBeats": 0.42,
+          "pitch": "E4",
+          "velocity": 0.671,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 74,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.499,
+          "articulation": "normal",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 74.5,
+          "durationBeats": 0.42,
+          "pitch": "E3",
+          "velocity": 0.529,
+          "articulation": "normal",
+          "microOffsetSec": -0.0056
+        },
+        {
+          "startBeat": 75,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.64,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 75.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.501,
+          "articulation": "normal",
+          "microOffsetSec": 0.0021
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 0.42,
+          "pitch": "F#1",
+          "velocity": 0.666,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 76.5,
+          "durationBeats": 0.42,
+          "pitch": "C#2",
+          "velocity": 0.497,
+          "articulation": "normal",
+          "microOffsetSec": -0.0055
+        },
+        {
+          "startBeat": 77,
+          "durationBeats": 0.42,
+          "pitch": "C#3",
+          "velocity": 0.557,
+          "articulation": "normal",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 77.5,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.705,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 78,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.507,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 78.5,
+          "durationBeats": 0.42,
+          "pitch": "C#4",
+          "velocity": 0.524,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 79,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.66,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 79.5,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.506,
+          "articulation": "normal",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 0.42,
+          "pitch": "G#1",
+          "velocity": 0.685,
+          "articulation": "normal",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 80.5,
+          "durationBeats": 0.42,
+          "pitch": "D#2",
+          "velocity": 0.505,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 81,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.593,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 81.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.715,
+          "articulation": "normal",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 82,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.51,
+          "articulation": "normal",
+          "microOffsetSec": 0.0033
+        },
+        {
+          "startBeat": 82.5,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.549,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 83,
+          "durationBeats": 0.42,
+          "pitch": "G#4",
+          "velocity": 0.691,
+          "articulation": "normal",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 83.5,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.541,
+          "articulation": "normal",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 0.42,
+          "pitch": "D#2",
+          "velocity": 0.631,
+          "articulation": "normal",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 84.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.45,
+          "articulation": "normal",
+          "microOffsetSec": 0.0041
+        },
+        {
+          "startBeat": 85,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.517,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 85.5,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.655,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 86,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.457,
+          "articulation": "normal",
+          "microOffsetSec": 0.0026
+        },
+        {
+          "startBeat": 86.5,
+          "durationBeats": 0.42,
+          "pitch": "C#4",
+          "velocity": 0.485,
+          "articulation": "normal",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 87,
+          "durationBeats": 0.42,
+          "pitch": "B4",
+          "velocity": 0.625,
+          "articulation": "normal",
+          "microOffsetSec": -0.0004
+        },
+        {
+          "startBeat": 87.5,
+          "durationBeats": 0.42,
+          "pitch": "B3",
+          "velocity": 0.488,
+          "articulation": "normal",
+          "microOffsetSec": -0.0035
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 0.42,
+          "pitch": "E2",
+          "velocity": 0.654,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 88.5,
+          "durationBeats": 0.42,
+          "pitch": "B2",
+          "velocity": 0.48,
+          "articulation": "normal",
+          "microOffsetSec": 0.0036
+        },
+        {
+          "startBeat": 89,
+          "durationBeats": 0.42,
+          "pitch": "F#3",
+          "velocity": 0.566,
+          "articulation": "normal",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.696,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 90,
+          "durationBeats": 0.42,
+          "pitch": "F#4",
+          "velocity": 0.505,
+          "articulation": "normal",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 90.5,
+          "durationBeats": 0.42,
+          "pitch": "D#4",
+          "velocity": 0.524,
+          "articulation": "normal",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 91,
+          "durationBeats": 0.42,
+          "pitch": "B4",
+          "velocity": 0.67,
+          "articulation": "normal",
+          "microOffsetSec": 0.0034
+        },
+        {
+          "startBeat": 91.5,
+          "durationBeats": 0.42,
+          "pitch": "G#3",
+          "velocity": 0.51,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 92,
+          "durationBeats": 0.48,
+          "pitch": "F#1",
+          "velocity": 0.64,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 92.018,
+          "durationBeats": 0.462,
+          "pitch": "C#3",
+          "velocity": 0.606,
+          "articulation": "normal",
+          "microOffsetSec": 0.0022
+        },
+        {
+          "startBeat": 92.036,
+          "durationBeats": 0.444,
+          "pitch": "A#3",
+          "velocity": 0.608,
+          "articulation": "normal",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 92.054,
+          "durationBeats": 0.426,
+          "pitch": "F#4",
+          "velocity": 0.601,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 0.48,
+          "pitch": "G1",
+          "velocity": 0.8,
+          "articulation": "normal",
+          "microOffsetSec": -0.0005
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 2.4,
+          "pitch": "D5",
+          "velocity": 0.671,
+          "articulation": "legato",
+          "microOffsetSec": 0.006
+        },
+        {
+          "startBeat": 96.026,
+          "durationBeats": 1.68,
+          "pitch": "G2",
+          "velocity": 0.628,
+          "articulation": "legato",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 96.5,
+          "durationBeats": 0.48,
+          "pitch": "D2",
+          "velocity": 0.58,
+          "articulation": "normal",
+          "microOffsetSec": -0.0002
+        },
+        {
+          "startBeat": 97,
+          "durationBeats": 0.48,
+          "pitch": "B2",
+          "velocity": 0.695,
+          "articulation": "normal",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 97.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.86,
+          "articulation": "normal",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 97.53,
+          "durationBeats": 0.8,
+          "pitch": "A4",
+          "velocity": 0.615,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 98,
+          "durationBeats": 0.48,
+          "pitch": "F#3",
+          "velocity": 0.598,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 98.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.635,
+          "articulation": "normal",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 98.5,
+          "durationBeats": 0.46,
+          "pitch": "B4",
+          "velocity": 0.55,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.48,
+          "pitch": "F#4",
+          "velocity": 0.823,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.96,
+          "pitch": "D5",
+          "velocity": 0.652,
+          "articulation": "normal",
+          "microOffsetSec": 0.0017
+        },
+        {
+          "startBeat": 99.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.63,
+          "articulation": "normal",
+          "microOffsetSec": 0.0043
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 0.48,
+          "pitch": "F#1",
+          "velocity": 0.721,
+          "articulation": "normal",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 2.91,
+          "pitch": "F#5",
+          "velocity": 0.708,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 100.026,
+          "durationBeats": 1.68,
+          "pitch": "F#2",
+          "velocity": 0.551,
+          "articulation": "legato",
+          "microOffsetSec": -0.0001
+        },
+        {
+          "startBeat": 100.5,
+          "durationBeats": 0.48,
+          "pitch": "D2",
+          "velocity": 0.519,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 101,
+          "durationBeats": 0.48,
+          "pitch": "A2",
+          "velocity": 0.591,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 101.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.756,
+          "articulation": "normal",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 101.53,
+          "durationBeats": 0.8,
+          "pitch": "A4",
+          "velocity": 0.535,
+          "articulation": "normal",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 102,
+          "durationBeats": 0.48,
+          "pitch": "E3",
+          "velocity": 0.535,
+          "articulation": "normal",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 102.5,
+          "durationBeats": 0.48,
+          "pitch": "A3",
+          "velocity": 0.557,
+          "articulation": "normal",
+          "microOffsetSec": 0.0044
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.48,
+          "pitch": "F#4",
+          "velocity": 0.71,
+          "articulation": "normal",
+          "microOffsetSec": 0.0012
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.94,
+          "pitch": "E5",
+          "velocity": 0.624,
+          "articulation": "normal",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 103.03,
+          "durationBeats": 0.71,
+          "pitch": "D5",
+          "velocity": 0.582,
+          "articulation": "normal",
+          "microOffsetSec": 0.0017
+        },
+        {
+          "startBeat": 103.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.546,
+          "articulation": "normal",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 0.48,
+          "pitch": "A1",
+          "velocity": 0.756,
+          "articulation": "normal",
+          "microOffsetSec": -0.0056
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 1.46,
+          "pitch": "C#5",
+          "velocity": 0.616,
+          "articulation": "legato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 104.026,
+          "durationBeats": 1.68,
+          "pitch": "A2",
+          "velocity": 0.594,
+          "articulation": "legato",
+          "microOffsetSec": 0.001
+        },
+        {
+          "startBeat": 104.5,
+          "durationBeats": 0.48,
+          "pitch": "E2",
+          "velocity": 0.556,
+          "articulation": "normal",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 105,
+          "durationBeats": 0.48,
+          "pitch": "B2",
+          "velocity": 0.649,
+          "articulation": "normal",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 0.48,
+          "pitch": "A3",
+          "velocity": 0.786,
+          "articulation": "normal",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 1.41,
+          "pitch": "E5",
+          "velocity": 0.661,
+          "articulation": "legato",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 105.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.576,
+          "articulation": "normal",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 106,
+          "durationBeats": 0.48,
+          "pitch": "E3",
+          "velocity": 0.57,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 106.5,
+          "durationBeats": 0.48,
+          "pitch": "C#4",
+          "velocity": 0.602,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 0.48,
+          "pitch": "E4",
+          "velocity": 0.77,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 1.88,
+          "pitch": "B5",
+          "velocity": 0.719,
+          "articulation": "legato",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 107.03,
+          "durationBeats": 0.71,
+          "pitch": "C#5",
+          "velocity": 0.618,
+          "articulation": "normal",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 107.5,
+          "durationBeats": 0.48,
+          "pitch": "A3",
+          "velocity": 0.591,
+          "articulation": "normal",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 0.48,
+          "pitch": "G#1",
+          "velocity": 0.737,
+          "articulation": "normal",
+          "microOffsetSec": 0.001
+        },
+        {
+          "startBeat": 108.026,
+          "durationBeats": 1.68,
+          "pitch": "G#2",
+          "velocity": 0.576,
+          "articulation": "legato",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 108.5,
+          "durationBeats": 0.48,
+          "pitch": "E2",
+          "velocity": 0.525,
+          "articulation": "normal",
+          "microOffsetSec": 0.0032
+        },
+        {
+          "startBeat": 109,
+          "durationBeats": 0.48,
+          "pitch": "B2",
+          "velocity": 0.626,
+          "articulation": "normal",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 109,
+          "durationBeats": 1.44,
+          "pitch": "G#5",
+          "velocity": 0.671,
+          "articulation": "legato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 109.5,
+          "durationBeats": 0.48,
+          "pitch": "E4",
+          "velocity": 0.766,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 109.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.562,
+          "articulation": "normal",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 110,
+          "durationBeats": 0.48,
+          "pitch": "F#3",
+          "velocity": 0.541,
+          "articulation": "normal",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 110.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.571,
+          "articulation": "normal",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 110.5,
+          "durationBeats": 0.47,
+          "pitch": "F#5",
+          "velocity": 0.607,
+          "articulation": "normal",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 111,
+          "durationBeats": 0.48,
+          "pitch": "G#4",
+          "velocity": 0.731,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 111,
+          "durationBeats": 0.86,
+          "pitch": "E5",
+          "velocity": 0.596,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 111.5,
+          "durationBeats": 0.48,
+          "pitch": "E4",
+          "velocity": 0.553,
+          "articulation": "normal",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 0.48,
+          "pitch": "C2",
+          "velocity": 0.841,
+          "articulation": "normal",
+          "microOffsetSec": -0.0035
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 1.47,
+          "pitch": "G5",
+          "velocity": 0.712,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 112.026,
+          "durationBeats": 1.68,
+          "pitch": "C3",
+          "velocity": 0.66,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 112.5,
+          "durationBeats": 0.48,
+          "pitch": "G2",
+          "velocity": 0.614,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 113,
+          "durationBeats": 0.48,
+          "pitch": "E3",
+          "velocity": 0.706,
+          "articulation": "normal",
+          "microOffsetSec": -0.006
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.877,
+          "articulation": "normal",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 1.45,
+          "pitch": "D6",
+          "velocity": 0.771,
+          "articulation": "legato",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 113.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.626,
+          "articulation": "normal",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 114,
+          "durationBeats": 0.48,
+          "pitch": "G3",
+          "velocity": 0.634,
+          "articulation": "normal",
+          "microOffsetSec": 0.0014
+        },
+        {
+          "startBeat": 114.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.667,
+          "articulation": "normal",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.48,
+          "pitch": "G4",
+          "velocity": 0.841,
+          "articulation": "normal",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.98,
+          "pitch": "C6",
+          "velocity": 0.725,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 115.03,
+          "durationBeats": 0.71,
+          "pitch": "D5",
+          "velocity": 0.685,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 115.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.634,
+          "articulation": "normal",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 0.48,
+          "pitch": "B1",
+          "velocity": 0.757,
+          "articulation": "normal",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 2.37,
+          "pitch": "B5",
+          "velocity": 0.71,
+          "articulation": "legato",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 116.026,
+          "durationBeats": 1.68,
+          "pitch": "B2",
+          "velocity": 0.608,
+          "articulation": "legato",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 116.5,
+          "durationBeats": 0.48,
+          "pitch": "G2",
+          "velocity": 0.556,
+          "articulation": "normal",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 117,
+          "durationBeats": 0.48,
+          "pitch": "D3",
+          "velocity": 0.647,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 117.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.79,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 117.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.57,
+          "articulation": "normal",
+          "microOffsetSec": 0.0038
+        },
+        {
+          "startBeat": 118,
+          "durationBeats": 0.48,
+          "pitch": "G3",
+          "velocity": 0.559,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 118.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.609,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 118.5,
+          "durationBeats": 0.45,
+          "pitch": "A5",
+          "velocity": 0.624,
+          "articulation": "normal",
+          "microOffsetSec": -0.0018
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.48,
+          "pitch": "G4",
+          "velocity": 0.754,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.92,
+          "pitch": "G5",
+          "velocity": 0.631,
+          "articulation": "normal",
+          "microOffsetSec": -0.0021
+        },
+        {
+          "startBeat": 119.03,
+          "durationBeats": 0.71,
+          "pitch": "D5",
+          "velocity": 0.624,
+          "articulation": "normal",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 119.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.593,
+          "articulation": "normal",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 0.48,
+          "pitch": "A1",
+          "velocity": 0.832,
+          "articulation": "normal",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 1.46,
+          "pitch": "E5",
+          "velocity": 0.699,
+          "articulation": "legato",
+          "microOffsetSec": -0.0055
+        },
+        {
+          "startBeat": 120.026,
+          "durationBeats": 1.68,
+          "pitch": "A2",
+          "velocity": 0.66,
+          "articulation": "legato",
+          "microOffsetSec": -0.003
+        },
+        {
+          "startBeat": 120.5,
+          "durationBeats": 0.48,
+          "pitch": "E2",
+          "velocity": 0.604,
+          "articulation": "normal",
+          "microOffsetSec": 0.0041
+        },
+        {
+          "startBeat": 121,
+          "durationBeats": 0.48,
+          "pitch": "D3",
+          "velocity": 0.691,
+          "articulation": "normal",
+          "microOffsetSec": 0.0048
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.869,
+          "articulation": "normal",
+          "microOffsetSec": -0.0044
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 1.45,
+          "pitch": "A5",
+          "velocity": 0.761,
+          "articulation": "legato",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 121.53,
+          "durationBeats": 0.8,
+          "pitch": "A4",
+          "velocity": 0.631,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 122,
+          "durationBeats": 0.48,
+          "pitch": "E3",
+          "velocity": 0.618,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 122.5,
+          "durationBeats": 0.48,
+          "pitch": "D4",
+          "velocity": 0.668,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.48,
+          "pitch": "E4",
+          "velocity": 0.822,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.87,
+          "pitch": "F#5",
+          "velocity": 0.616,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 123.03,
+          "durationBeats": 0.71,
+          "pitch": "D5",
+          "velocity": 0.664,
+          "articulation": "normal",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 123.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.619,
+          "articulation": "normal",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 0.48,
+          "pitch": "F#1",
+          "velocity": 0.716,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 1.45,
+          "pitch": "E5",
+          "velocity": 0.619,
+          "articulation": "legato",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 124.026,
+          "durationBeats": 1.68,
+          "pitch": "F#2",
+          "velocity": 0.56,
+          "articulation": "legato",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 124.5,
+          "durationBeats": 0.48,
+          "pitch": "C#2",
+          "velocity": 0.514,
+          "articulation": "normal",
+          "microOffsetSec": -0.0052
+        },
+        {
+          "startBeat": 125,
+          "durationBeats": 0.48,
+          "pitch": "C#3",
+          "velocity": 0.614,
+          "articulation": "normal",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 0.48,
+          "pitch": "C#4",
+          "velocity": 0.763,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 1.33,
+          "pitch": "C#5",
+          "velocity": 0.555,
+          "articulation": "legato",
+          "microOffsetSec": -0.0058
+        },
+        {
+          "startBeat": 125.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.556,
+          "articulation": "normal",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 126,
+          "durationBeats": 0.48,
+          "pitch": "F#3",
+          "velocity": 0.528,
+          "articulation": "normal",
+          "microOffsetSec": 0.0045
+        },
+        {
+          "startBeat": 126.5,
+          "durationBeats": 0.48,
+          "pitch": "B3",
+          "velocity": 0.566,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 127,
+          "durationBeats": 0.48,
+          "pitch": "F#4",
+          "velocity": 0.714,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 127,
+          "durationBeats": 0.89,
+          "pitch": "B4",
+          "velocity": 0.538,
+          "articulation": "normal",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 127.03,
+          "durationBeats": 0.71,
+          "pitch": "C#5",
+          "velocity": 0.571,
+          "articulation": "normal",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 127.5,
+          "durationBeats": 0.48,
+          "pitch": "C#4",
+          "velocity": 0.554,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 0.48,
+          "pitch": "B1",
+          "velocity": 0.838,
+          "articulation": "normal",
+          "microOffsetSec": 0.0034
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 2.94,
+          "pitch": "F#5",
+          "velocity": 0.698,
+          "articulation": "legato",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 128.026,
+          "durationBeats": 1.68,
+          "pitch": "B2",
+          "velocity": 0.667,
+          "articulation": "legato",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 128.5,
+          "durationBeats": 0.48,
+          "pitch": "F#2",
+          "velocity": 0.619,
+          "articulation": "normal",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 129,
+          "durationBeats": 0.48,
+          "pitch": "D#3",
+          "velocity": 0.725,
+          "articulation": "normal",
+          "microOffsetSec": -0.0056
+        },
+        {
+          "startBeat": 129.5,
+          "durationBeats": 0.48,
+          "pitch": "C#4",
+          "velocity": 0.895,
+          "articulation": "normal",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 129.53,
+          "durationBeats": 0.8,
+          "pitch": "B4",
+          "velocity": 0.646,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 130,
+          "durationBeats": 0.48,
+          "pitch": "F#3",
+          "velocity": 0.627,
+          "articulation": "normal",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 130.5,
+          "durationBeats": 0.48,
+          "pitch": "D#4",
+          "velocity": 0.674,
+          "articulation": "normal",
+          "microOffsetSec": 0.0026
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.48,
+          "pitch": "F#4",
+          "velocity": 0.86,
+          "articulation": "normal",
+          "microOffsetSec": -0.0052
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.97,
+          "pitch": "E5",
+          "velocity": 0.642,
+          "articulation": "normal",
+          "microOffsetSec": 0.0005
+        },
+        {
+          "startBeat": 131.03,
+          "durationBeats": 0.71,
+          "pitch": "C#5",
+          "velocity": 0.677,
+          "articulation": "normal",
+          "microOffsetSec": 0.0053
+        },
+        {
+          "startBeat": 131.5,
+          "durationBeats": 0.48,
+          "pitch": "C#4",
+          "velocity": 0.666,
+          "articulation": "normal",
+          "microOffsetSec": 0
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 0.76,
+          "pitch": "E2",
+          "velocity": 0.641,
+          "articulation": "normal",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 132.5,
+          "durationBeats": 0.76,
+          "pitch": "B2",
+          "velocity": 0.467,
+          "articulation": "normal",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 133,
+          "durationBeats": 0.76,
+          "pitch": "F#3",
+          "velocity": 0.553,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 134,
+          "durationBeats": 0.76,
+          "pitch": "G#3",
+          "velocity": 0.475,
+          "articulation": "normal",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 134.5,
+          "durationBeats": 0.76,
+          "pitch": "F#4",
+          "velocity": 0.528,
+          "articulation": "normal",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 135.5,
+          "durationBeats": 0.76,
+          "pitch": "B4",
+          "velocity": 0.491,
+          "articulation": "normal",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 0.76,
+          "pitch": "F#1",
+          "velocity": 0.566,
+          "articulation": "normal",
+          "microOffsetSec": 0.0015
+        },
+        {
+          "startBeat": 136.5,
+          "durationBeats": 0.76,
+          "pitch": "F#2",
+          "velocity": 0.409,
+          "articulation": "normal",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 137.5,
+          "durationBeats": 0.76,
+          "pitch": "F#3",
+          "velocity": 0.604,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 138.5,
+          "durationBeats": 0.76,
+          "pitch": "D#3",
+          "velocity": 0.454,
+          "articulation": "normal",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 139,
+          "durationBeats": 0.76,
+          "pitch": "B3",
+          "velocity": 0.576,
+          "articulation": "normal",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 140,
+          "durationBeats": 0.76,
+          "pitch": "B1",
+          "velocity": 0.479,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 141,
+          "durationBeats": 0.76,
+          "pitch": "F#2",
+          "velocity": 0.417,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 141.06,
+          "durationBeats": 0.86,
+          "pitch": "D#4",
+          "velocity": 0.44,
+          "articulation": "normal",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 142,
+          "durationBeats": 0.76,
+          "pitch": "F#3",
+          "velocity": 0.367,
+          "articulation": "normal",
+          "microOffsetSec": -0.0052
+        },
+        {
+          "startBeat": 142.57,
+          "durationBeats": 0.83,
+          "pitch": "F#4",
+          "velocity": 0.4,
+          "articulation": "normal",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 147.65,
+          "durationBeats": 1.66,
+          "pitch": "D#4",
+          "velocity": 0.559,
+          "articulation": "legato",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 149.5,
+          "durationBeats": 0.51,
+          "pitch": "C#4",
+          "velocity": 0.473,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 150.33,
+          "durationBeats": 1.3,
+          "pitch": "B3",
+          "velocity": 0.512,
+          "articulation": "legato",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 152,
+          "durationBeats": 3.2,
+          "pitch": "B1",
+          "velocity": 0.438,
+          "articulation": "legato",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 152.095,
+          "durationBeats": 3.105,
+          "pitch": "B2",
+          "velocity": 0.397,
+          "articulation": "legato",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 152.19,
+          "durationBeats": 3.01,
+          "pitch": "F#3",
+          "velocity": 0.408,
+          "articulation": "legato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 152.285,
+          "durationBeats": 2.915,
+          "pitch": "D#4",
+          "velocity": 0.398,
+          "articulation": "legato",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 153.46,
+          "durationBeats": 0.61,
+          "pitch": "B3",
+          "velocity": 0.537,
+          "articulation": "normal",
+          "microOffsetSec": 0
+        },
+        {
+          "startBeat": 154.2,
+          "durationBeats": 0.82,
+          "pitch": "F#4",
+          "velocity": 0.585,
+          "articulation": "normal",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 155.44,
+          "durationBeats": 0.55,
+          "pitch": "E4",
+          "velocity": 0.445,
+          "articulation": "normal",
+          "microOffsetSec": -0.0013
+        }
+      ],
+      "controls": {
+        "sustain": [
+          {
+            "beat": 0,
+            "down": true
+          },
+          {
+            "beat": 3.7,
+            "down": false
+          },
+          {
+            "beat": 4,
+            "down": true
+          },
+          {
+            "beat": 7.87,
+            "down": false
+          },
+          {
+            "beat": 8,
+            "down": true
+          },
+          {
+            "beat": 11.72,
+            "down": false
+          },
+          {
+            "beat": 20,
+            "down": true
+          },
+          {
+            "beat": 23.87,
+            "down": false
+          },
+          {
+            "beat": 24.52,
+            "down": true
+          },
+          {
+            "beat": 27.88,
+            "down": false
+          },
+          {
+            "beat": 32,
+            "down": true
+          },
+          {
+            "beat": 35.87,
+            "down": false
+          },
+          {
+            "beat": 36,
+            "down": true
+          },
+          {
+            "beat": 39.87,
+            "down": false
+          },
+          {
+            "beat": 40,
+            "down": true
+          },
+          {
+            "beat": 43.87,
+            "down": false
+          },
+          {
+            "beat": 44,
+            "down": true
+          },
+          {
+            "beat": 47.87,
+            "down": false
+          },
+          {
+            "beat": 48,
+            "down": true
+          },
+          {
+            "beat": 51.87,
+            "down": false
+          },
+          {
+            "beat": 52,
+            "down": true
+          },
+          {
+            "beat": 55.87,
+            "down": false
+          },
+          {
+            "beat": 56,
+            "down": true
+          },
+          {
+            "beat": 59.87,
+            "down": false
+          },
+          {
+            "beat": 60,
+            "down": true
+          },
+          {
+            "beat": 63.87,
+            "down": false
+          },
+          {
+            "beat": 64,
+            "down": true
+          },
+          {
+            "beat": 67.87,
+            "down": false
+          },
+          {
+            "beat": 68,
+            "down": true
+          },
+          {
+            "beat": 71.87,
+            "down": false
+          },
+          {
+            "beat": 72,
+            "down": true
+          },
+          {
+            "beat": 75.87,
+            "down": false
+          },
+          {
+            "beat": 76,
+            "down": true
+          },
+          {
+            "beat": 79.87,
+            "down": false
+          },
+          {
+            "beat": 80,
+            "down": true
+          },
+          {
+            "beat": 83.87,
+            "down": false
+          },
+          {
+            "beat": 84,
+            "down": true
+          },
+          {
+            "beat": 87.87,
+            "down": false
+          },
+          {
+            "beat": 88,
+            "down": true
+          },
+          {
+            "beat": 91.87,
+            "down": false
+          },
+          {
+            "beat": 96,
+            "down": true
+          },
+          {
+            "beat": 99.87,
+            "down": false
+          },
+          {
+            "beat": 100,
+            "down": true
+          },
+          {
+            "beat": 103.87,
+            "down": false
+          },
+          {
+            "beat": 104,
+            "down": true
+          },
+          {
+            "beat": 107.87,
+            "down": false
+          },
+          {
+            "beat": 108,
+            "down": true
+          },
+          {
+            "beat": 111.87,
+            "down": false
+          },
+          {
+            "beat": 112,
+            "down": true
+          },
+          {
+            "beat": 115.87,
+            "down": false
+          },
+          {
+            "beat": 116,
+            "down": true
+          },
+          {
+            "beat": 119.87,
+            "down": false
+          },
+          {
+            "beat": 120,
+            "down": true
+          },
+          {
+            "beat": 123.87,
+            "down": false
+          },
+          {
+            "beat": 124,
+            "down": true
+          },
+          {
+            "beat": 127.87,
+            "down": false
+          },
+          {
+            "beat": 128,
+            "down": true
+          },
+          {
+            "beat": 131.87,
+            "down": false
+          },
+          {
+            "beat": 132,
+            "down": true
+          },
+          {
+            "beat": 135.87,
+            "down": false
+          },
+          {
+            "beat": 136,
+            "down": true
+          },
+          {
+            "beat": 139.87,
+            "down": false
+          },
+          {
+            "beat": 140,
+            "down": true
+          },
+          {
+            "beat": 143.87,
+            "down": false
+          },
+          {
+            "beat": 147.68,
+            "down": true
+          },
+          {
+            "beat": 149.42,
+            "down": false
+          },
+          {
+            "beat": 152,
+            "down": true
+          },
+          {
+            "beat": 155.99,
+            "down": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "reply",
+      "instrument": "electric-piano",
+      "name": "回答 · 电钢琴",
+      "mix": {
+        "volume": 0.91,
+        "pan": 0.32,
+        "reverbSend": 0.37
+      },
+      "notes": [
+        {
+          "startBeat": 16,
+          "durationBeats": 0.63,
+          "pitch": "B4",
+          "velocity": 0.59,
+          "articulation": "normal",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 16.76,
+          "durationBeats": 1.13,
+          "pitch": "F#5",
+          "velocity": 0.722,
+          "articulation": "legato",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 18.04,
+          "durationBeats": 1.48,
+          "pitch": "E5",
+          "velocity": 0.613,
+          "articulation": "legato",
+          "microOffsetSec": -0.0004
+        },
+        {
+          "startBeat": 19.65,
+          "durationBeats": 2.34,
+          "pitch": "D#5",
+          "velocity": 0.785,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 22.26,
+          "durationBeats": 0.62,
+          "pitch": "C#5",
+          "velocity": 0.574,
+          "articulation": "normal",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 23.04,
+          "durationBeats": 1.6,
+          "pitch": "B4",
+          "velocity": 0.551,
+          "articulation": "legato",
+          "microOffsetSec": -0.0052
+        },
+        {
+          "startBeat": 28,
+          "durationBeats": 0.58,
+          "pitch": "G#4",
+          "velocity": 0.624,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 28.75,
+          "durationBeats": 0.99,
+          "pitch": "D#5",
+          "velocity": 0.691,
+          "articulation": "normal",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 30,
+          "durationBeats": 0.72,
+          "pitch": "C#5",
+          "velocity": 0.638,
+          "articulation": "normal",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 30.89,
+          "durationBeats": 0.55,
+          "pitch": "B4",
+          "velocity": 0.584,
+          "articulation": "normal",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 31.56,
+          "durationBeats": 0.4,
+          "pitch": "F#4",
+          "velocity": 0.531,
+          "articulation": "normal",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 36,
+          "durationBeats": 0.68,
+          "pitch": "F#4",
+          "velocity": 0.549,
+          "articulation": "normal",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 36.75,
+          "durationBeats": 1,
+          "pitch": "B4",
+          "velocity": 0.669,
+          "articulation": "normal",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 38,
+          "durationBeats": 0.6,
+          "pitch": "A#4",
+          "velocity": 0.587,
+          "articulation": "normal",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 38.76,
+          "durationBeats": 0.41,
+          "pitch": "G#4",
+          "velocity": 0.581,
+          "articulation": "normal",
+          "microOffsetSec": -0.0043
+        },
+        {
+          "startBeat": 39.25,
+          "durationBeats": 0.62,
+          "pitch": "F#4",
+          "velocity": 0.477,
+          "articulation": "normal",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 44,
+          "durationBeats": 1.28,
+          "pitch": "C#5",
+          "velocity": 0.679,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 45.5,
+          "durationBeats": 0.54,
+          "pitch": "B4",
+          "velocity": 0.57,
+          "articulation": "normal",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 46.25,
+          "durationBeats": 0.48,
+          "pitch": "F#4",
+          "velocity": 0.528,
+          "articulation": "normal",
+          "microOffsetSec": 0.004
+        },
+        {
+          "startBeat": 47,
+          "durationBeats": 0.47,
+          "pitch": "C#4",
+          "velocity": 0.567,
+          "articulation": "normal",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 47.5,
+          "durationBeats": 0.44,
+          "pitch": "F#4",
+          "velocity": 0.577,
+          "articulation": "normal",
+          "microOffsetSec": 0.0015
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.425,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 49.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.445,
+          "articulation": "normal",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 51,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.428,
+          "articulation": "normal",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 51.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.322,
+          "articulation": "normal",
+          "microOffsetSec": 0.003
+        },
+        {
+          "startBeat": 53,
+          "durationBeats": 0.26,
+          "pitch": "D#4",
+          "velocity": 0.351,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 53.5,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.442,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 54.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.348,
+          "articulation": "normal",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 55.5,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.328,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.438,
+          "articulation": "normal",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 57,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.371,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 57.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.474,
+          "articulation": "normal",
+          "microOffsetSec": -0.0015
+        },
+        {
+          "startBeat": 58.5,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.354,
+          "articulation": "normal",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 59,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.447,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 60.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.332,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 61,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.398,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 62,
+          "durationBeats": 0.26,
+          "pitch": "C#5",
+          "velocity": 0.358,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 62.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.38,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 63.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.355,
+          "articulation": "normal",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.48,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 64.75,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.307,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 65,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.389,
+          "articulation": "normal",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 65.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.497,
+          "articulation": "normal",
+          "microOffsetSec": 0
+        },
+        {
+          "startBeat": 66,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.344,
+          "articulation": "normal",
+          "microOffsetSec": -0.0015
+        },
+        {
+          "startBeat": 66.25,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.303,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 67,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.471,
+          "articulation": "normal",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 67.25,
+          "durationBeats": 0.135,
+          "pitch": "F#4",
+          "velocity": 0.29,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 67.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.366,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 68.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.358,
+          "articulation": "normal",
+          "microOffsetSec": 0.004
+        },
+        {
+          "startBeat": 69,
+          "durationBeats": 0.226,
+          "pitch": "D#5",
+          "velocity": 0.408,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 69.25,
+          "durationBeats": 0.135,
+          "pitch": "D#5",
+          "velocity": 0.304,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 69.5,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.505,
+          "articulation": "normal",
+          "microOffsetSec": -0.0055
+        },
+        {
+          "startBeat": 70.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.382,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 70.75,
+          "durationBeats": 0.135,
+          "pitch": "D#5",
+          "velocity": 0.314,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 71,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.482,
+          "articulation": "normal",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 71.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.382,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.522,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 72.75,
+          "durationBeats": 0.135,
+          "pitch": "G#4",
+          "velocity": 0.342,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 73,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.444,
+          "articulation": "normal",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 73.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.551,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 74,
+          "durationBeats": 0.226,
+          "pitch": "G#4",
+          "velocity": 0.384,
+          "articulation": "normal",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 74.25,
+          "durationBeats": 0.135,
+          "pitch": "G#4",
+          "velocity": 0.344,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 74.5,
+          "durationBeats": 0.26,
+          "pitch": "E4",
+          "velocity": 0.414,
+          "articulation": "normal",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 75,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.525,
+          "articulation": "normal",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 75.25,
+          "durationBeats": 0.135,
+          "pitch": "E4",
+          "velocity": 0.327,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 75.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.413,
+          "articulation": "normal",
+          "microOffsetSec": 0.0015
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.545,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 76.5,
+          "durationBeats": 0.26,
+          "pitch": "C#4",
+          "velocity": 0.402,
+          "articulation": "normal",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 77,
+          "durationBeats": 0.226,
+          "pitch": "B4",
+          "velocity": 0.451,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 77.25,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.351,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 77.5,
+          "durationBeats": 0.26,
+          "pitch": "C#5",
+          "velocity": 0.566,
+          "articulation": "normal",
+          "microOffsetSec": -0.0058
+        },
+        {
+          "startBeat": 78,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.391,
+          "articulation": "normal",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 78.5,
+          "durationBeats": 0.26,
+          "pitch": "C#5",
+          "velocity": 0.433,
+          "articulation": "normal",
+          "microOffsetSec": 0.0048
+        },
+        {
+          "startBeat": 78.75,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.338,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 79,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.535,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 79.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.421,
+          "articulation": "normal",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.556,
+          "articulation": "normal",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 80.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.414,
+          "articulation": "normal",
+          "microOffsetSec": -0.006
+        },
+        {
+          "startBeat": 80.75,
+          "durationBeats": 0.135,
+          "pitch": "G#4",
+          "velocity": 0.35,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 81,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.458,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 81.5,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.567,
+          "articulation": "normal",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 82,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.403,
+          "articulation": "normal",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 82.25,
+          "durationBeats": 0.135,
+          "pitch": "G#4",
+          "velocity": 0.353,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 82.5,
+          "durationBeats": 0.26,
+          "pitch": "G#4",
+          "velocity": 0.454,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 83,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.561,
+          "articulation": "normal",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 83.25,
+          "durationBeats": 0.135,
+          "pitch": "D#4",
+          "velocity": 0.35,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 83.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.436,
+          "articulation": "normal",
+          "microOffsetSec": 0.0048
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.484,
+          "articulation": "normal",
+          "microOffsetSec": 0.0034
+        },
+        {
+          "startBeat": 84.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.372,
+          "articulation": "normal",
+          "microOffsetSec": 0.0005
+        },
+        {
+          "startBeat": 85,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.41,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 85.25,
+          "durationBeats": 0.135,
+          "pitch": "D#5",
+          "velocity": 0.319,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 85.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.529,
+          "articulation": "normal",
+          "microOffsetSec": 0.0022
+        },
+        {
+          "startBeat": 86,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.376,
+          "articulation": "normal",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 86.5,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.391,
+          "articulation": "normal",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 86.75,
+          "durationBeats": 0.135,
+          "pitch": "D#5",
+          "velocity": 0.309,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0058
+        },
+        {
+          "startBeat": 87,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.495,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 87.5,
+          "durationBeats": 0.26,
+          "pitch": "F#4",
+          "velocity": 0.374,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.531,
+          "articulation": "normal",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 88.5,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.395,
+          "articulation": "normal",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 88.75,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.346,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 89,
+          "durationBeats": 0.26,
+          "pitch": "B5",
+          "velocity": 0.461,
+          "articulation": "normal",
+          "microOffsetSec": 0.0045
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.56,
+          "articulation": "normal",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 90,
+          "durationBeats": 0.26,
+          "pitch": "D#5",
+          "velocity": 0.402,
+          "articulation": "normal",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 90.25,
+          "durationBeats": 0.135,
+          "pitch": "B4",
+          "velocity": 0.333,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 90.5,
+          "durationBeats": 0.26,
+          "pitch": "B4",
+          "velocity": 0.434,
+          "articulation": "normal",
+          "microOffsetSec": -0.0058
+        },
+        {
+          "startBeat": 91,
+          "durationBeats": 0.26,
+          "pitch": "F#5",
+          "velocity": 0.517,
+          "articulation": "normal",
+          "microOffsetSec": 0.0035
+        },
+        {
+          "startBeat": 91.25,
+          "durationBeats": 0.135,
+          "pitch": "F#4",
+          "velocity": 0.347,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 91.5,
+          "durationBeats": 0.26,
+          "pitch": "B5",
+          "velocity": 0.406,
+          "articulation": "normal",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 94.5,
+          "durationBeats": 0.31,
+          "pitch": "B4",
+          "velocity": 0.585,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 95.01,
+          "durationBeats": 0.33,
+          "pitch": "F#5",
+          "velocity": 0.614,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 95.53,
+          "durationBeats": 0.39,
+          "pitch": "E5",
+          "velocity": 0.535,
+          "articulation": "normal",
+          "microOffsetSec": 0.0035
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.648,
+          "articulation": "normal",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 97.5,
+          "durationBeats": 0.49,
+          "pitch": "A4",
+          "velocity": 0.678,
+          "articulation": "normal",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.49,
+          "pitch": "D5",
+          "velocity": 0.648,
+          "articulation": "normal",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 99.5,
+          "durationBeats": 0.49,
+          "pitch": "F#5",
+          "velocity": 0.495,
+          "articulation": "normal",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 0.49,
+          "pitch": "D5",
+          "velocity": 0.574,
+          "articulation": "normal",
+          "microOffsetSec": 0.0021
+        },
+        {
+          "startBeat": 101,
+          "durationBeats": 0.49,
+          "pitch": "A4",
+          "velocity": 0.48,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 101.5,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.585,
+          "articulation": "normal",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 102.5,
+          "durationBeats": 0.49,
+          "pitch": "A4",
+          "velocity": 0.46,
+          "articulation": "normal",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 103.5,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.43,
+          "articulation": "normal",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 0.49,
+          "pitch": "E4",
+          "velocity": 0.605,
+          "articulation": "normal",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.637,
+          "articulation": "normal",
+          "microOffsetSec": 0.0038
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 0.49,
+          "pitch": "C#5",
+          "velocity": 0.601,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 107.5,
+          "durationBeats": 0.49,
+          "pitch": "E5",
+          "velocity": 0.478,
+          "articulation": "normal",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 0.49,
+          "pitch": "E5",
+          "velocity": 0.594,
+          "articulation": "normal",
+          "microOffsetSec": -0.0035
+        },
+        {
+          "startBeat": 109,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.49,
+          "articulation": "normal",
+          "microOffsetSec": -0.0005
+        },
+        {
+          "startBeat": 109.5,
+          "durationBeats": 0.49,
+          "pitch": "G#4",
+          "velocity": 0.619,
+          "articulation": "normal",
+          "microOffsetSec": 0.0002
+        },
+        {
+          "startBeat": 110.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.477,
+          "articulation": "normal",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 111.5,
+          "durationBeats": 0.49,
+          "pitch": "G#4",
+          "velocity": 0.455,
+          "articulation": "normal",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 0.49,
+          "pitch": "G4",
+          "velocity": 0.676,
+          "articulation": "normal",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.699,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.49,
+          "pitch": "D5",
+          "velocity": 0.669,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 115.5,
+          "durationBeats": 0.49,
+          "pitch": "G5",
+          "velocity": 0.505,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 0.49,
+          "pitch": "D5",
+          "velocity": 0.605,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 117,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.506,
+          "articulation": "normal",
+          "microOffsetSec": 0.0046
+        },
+        {
+          "startBeat": 117.5,
+          "durationBeats": 0.49,
+          "pitch": "G4",
+          "velocity": 0.638,
+          "articulation": "normal",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 118.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.481,
+          "articulation": "normal",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 119.5,
+          "durationBeats": 0.49,
+          "pitch": "G4",
+          "velocity": 0.468,
+          "articulation": "normal",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 0.49,
+          "pitch": "E4",
+          "velocity": 0.665,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 0.49,
+          "pitch": "A4",
+          "velocity": 0.688,
+          "articulation": "normal",
+          "microOffsetSec": 0.0045
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.49,
+          "pitch": "D5",
+          "velocity": 0.664,
+          "articulation": "normal",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 123.5,
+          "durationBeats": 0.49,
+          "pitch": "E5",
+          "velocity": 0.495,
+          "articulation": "normal",
+          "microOffsetSec": 0.0032
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 0.49,
+          "pitch": "C#5",
+          "velocity": 0.588,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 125,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.483,
+          "articulation": "normal",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.616,
+          "articulation": "normal",
+          "microOffsetSec": -0.003
+        },
+        {
+          "startBeat": 126.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.47,
+          "articulation": "normal",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 127.5,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.443,
+          "articulation": "normal",
+          "microOffsetSec": -0.004
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 0.49,
+          "pitch": "F#4",
+          "velocity": 0.687,
+          "articulation": "normal",
+          "microOffsetSec": -0.0048
+        },
+        {
+          "startBeat": 129.5,
+          "durationBeats": 0.49,
+          "pitch": "B4",
+          "velocity": 0.712,
+          "articulation": "normal",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.49,
+          "pitch": "C#5",
+          "velocity": 0.688,
+          "articulation": "normal",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 131.5,
+          "durationBeats": 0.49,
+          "pitch": "F#5",
+          "velocity": 0.524,
+          "articulation": "normal",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 133.54,
+          "durationBeats": 0.55,
+          "pitch": "B4",
+          "velocity": 0.514,
+          "articulation": "normal",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 134.28,
+          "durationBeats": 0.61,
+          "pitch": "F#5",
+          "velocity": 0.574,
+          "articulation": "normal",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 135.07,
+          "durationBeats": 0.77,
+          "pitch": "E5",
+          "velocity": 0.528,
+          "articulation": "normal",
+          "microOffsetSec": -0.0052
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 1.91,
+          "pitch": "D#5",
+          "velocity": 0.518,
+          "articulation": "legato",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 138.53,
+          "durationBeats": 0.61,
+          "pitch": "C#5",
+          "velocity": 0.452,
+          "articulation": "normal",
+          "microOffsetSec": -0.0051
+        },
+        {
+          "startBeat": 139.29,
+          "durationBeats": 1.7,
+          "pitch": "B4",
+          "velocity": 0.426,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 144,
+          "durationBeats": 0.63,
+          "pitch": "B4",
+          "velocity": 0.497,
+          "articulation": "normal",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 144.76,
+          "durationBeats": 1.13,
+          "pitch": "F#5",
+          "velocity": 0.592,
+          "articulation": "legato",
+          "microOffsetSec": 0.0043
+        },
+        {
+          "startBeat": 146.04,
+          "durationBeats": 1.48,
+          "pitch": "E5",
+          "velocity": 0.502,
+          "articulation": "legato",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 156.14,
+          "durationBeats": 1.54,
+          "pitch": "D#5",
+          "velocity": 0.462,
+          "articulation": "legato",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 157.94,
+          "durationBeats": 1.53,
+          "pitch": "C#5",
+          "velocity": 0.341,
+          "articulation": "legato",
+          "microOffsetSec": -0.0028
+        }
+      ],
+      "controls": {
+        "sustain": [
+          {
+            "beat": 16,
+            "down": true
+          },
+          {
+            "beat": 19.61,
+            "down": false
+          },
+          {
+            "beat": 19.66,
+            "down": true
+          },
+          {
+            "beat": 21.98,
+            "down": false
+          },
+          {
+            "beat": 28,
+            "down": true
+          },
+          {
+            "beat": 30.8,
+            "down": false
+          },
+          {
+            "beat": 36.03,
+            "down": true
+          },
+          {
+            "beat": 37.47,
+            "down": false
+          },
+          {
+            "beat": 44.03,
+            "down": true
+          },
+          {
+            "beat": 45.47,
+            "down": false
+          },
+          {
+            "beat": 96,
+            "down": true
+          },
+          {
+            "beat": 97.42,
+            "down": false
+          },
+          {
+            "beat": 97.5,
+            "down": true
+          },
+          {
+            "beat": 98.91,
+            "down": false
+          },
+          {
+            "beat": 99,
+            "down": true
+          },
+          {
+            "beat": 99.89,
+            "down": false
+          },
+          {
+            "beat": 100,
+            "down": true
+          },
+          {
+            "beat": 101.42,
+            "down": false
+          },
+          {
+            "beat": 101.5,
+            "down": true
+          },
+          {
+            "beat": 102.91,
+            "down": false
+          },
+          {
+            "beat": 103,
+            "down": true
+          },
+          {
+            "beat": 103.89,
+            "down": false
+          },
+          {
+            "beat": 104,
+            "down": true
+          },
+          {
+            "beat": 105.42,
+            "down": false
+          },
+          {
+            "beat": 105.5,
+            "down": true
+          },
+          {
+            "beat": 106.91,
+            "down": false
+          },
+          {
+            "beat": 107,
+            "down": true
+          },
+          {
+            "beat": 107.89,
+            "down": false
+          },
+          {
+            "beat": 108,
+            "down": true
+          },
+          {
+            "beat": 109.42,
+            "down": false
+          },
+          {
+            "beat": 109.5,
+            "down": true
+          },
+          {
+            "beat": 110.91,
+            "down": false
+          },
+          {
+            "beat": 111,
+            "down": true
+          },
+          {
+            "beat": 111.89,
+            "down": false
+          },
+          {
+            "beat": 112,
+            "down": true
+          },
+          {
+            "beat": 113.42,
+            "down": false
+          },
+          {
+            "beat": 113.5,
+            "down": true
+          },
+          {
+            "beat": 114.91,
+            "down": false
+          },
+          {
+            "beat": 115,
+            "down": true
+          },
+          {
+            "beat": 115.89,
+            "down": false
+          },
+          {
+            "beat": 116,
+            "down": true
+          },
+          {
+            "beat": 117.42,
+            "down": false
+          },
+          {
+            "beat": 117.5,
+            "down": true
+          },
+          {
+            "beat": 118.91,
+            "down": false
+          },
+          {
+            "beat": 119,
+            "down": true
+          },
+          {
+            "beat": 119.89,
+            "down": false
+          },
+          {
+            "beat": 120,
+            "down": true
+          },
+          {
+            "beat": 121.42,
+            "down": false
+          },
+          {
+            "beat": 121.5,
+            "down": true
+          },
+          {
+            "beat": 122.91,
+            "down": false
+          },
+          {
+            "beat": 123,
+            "down": true
+          },
+          {
+            "beat": 123.89,
+            "down": false
+          },
+          {
+            "beat": 124,
+            "down": true
+          },
+          {
+            "beat": 125.42,
+            "down": false
+          },
+          {
+            "beat": 125.5,
+            "down": true
+          },
+          {
+            "beat": 126.91,
+            "down": false
+          },
+          {
+            "beat": 127,
+            "down": true
+          },
+          {
+            "beat": 127.89,
+            "down": false
+          },
+          {
+            "beat": 128,
+            "down": true
+          },
+          {
+            "beat": 129.42,
+            "down": false
+          },
+          {
+            "beat": 129.5,
+            "down": true
+          },
+          {
+            "beat": 130.91,
+            "down": false
+          },
+          {
+            "beat": 131,
+            "down": true
+          },
+          {
+            "beat": 131.89,
+            "down": false
+          },
+          {
+            "beat": 133.55,
+            "down": true
+          },
+          {
+            "beat": 134.98,
+            "down": false
+          },
+          {
+            "beat": 136,
+            "down": true
+          },
+          {
+            "beat": 138.33,
+            "down": false
+          },
+          {
+            "beat": 144,
+            "down": true
+          },
+          {
+            "beat": 147.49,
+            "down": false
+          },
+          {
+            "beat": 156.18,
+            "down": true
+          },
+          {
+            "beat": 159.61,
+            "down": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "light",
+      "instrument": "strings-ensemble",
+      "name": "视野 · 弦乐群",
+      "mix": {
+        "volume": 0.76,
+        "pan": -0.09,
+        "reverbSend": 0.41
+      },
+      "notes": [
+        {
+          "startBeat": 38,
+          "durationBeats": 5.75,
+          "pitch": "B3",
+          "velocity": 0.285,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 40,
+          "durationBeats": 3.87,
+          "pitch": "G#3",
+          "velocity": 0.283,
+          "articulation": "legato",
+          "microOffsetSec": -0.0058
+        },
+        {
+          "startBeat": 44,
+          "durationBeats": 3.71,
+          "pitch": "F#3",
+          "velocity": 0.308,
+          "articulation": "legato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 44.1,
+          "durationBeats": 3.6,
+          "pitch": "C#4",
+          "velocity": 0.255,
+          "articulation": "legato",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 5.45,
+          "pitch": "B3",
+          "velocity": 0.387,
+          "articulation": "legato",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 49.5,
+          "durationBeats": 2.41,
+          "pitch": "F#4",
+          "velocity": 0.377,
+          "articulation": "legato",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 52,
+          "durationBeats": 3.91,
+          "pitch": "D#4",
+          "velocity": 0.411,
+          "articulation": "legato",
+          "microOffsetSec": -0.003
+        },
+        {
+          "startBeat": 53.5,
+          "durationBeats": 2.44,
+          "pitch": "G#3",
+          "velocity": 0.405,
+          "articulation": "legato",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 3.97,
+          "pitch": "B3",
+          "velocity": 0.448,
+          "articulation": "legato",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 3.91,
+          "pitch": "E4",
+          "velocity": 0.481,
+          "articulation": "legato",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 3.91,
+          "pitch": "D#4",
+          "velocity": 0.476,
+          "articulation": "legato",
+          "microOffsetSec": 0.003
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 3.89,
+          "pitch": "F#4",
+          "velocity": 0.499,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 1.36,
+          "pitch": "B4",
+          "velocity": 0.589,
+          "articulation": "legato",
+          "microOffsetSec": -0.0055
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 3.94,
+          "pitch": "G#3",
+          "velocity": 0.388,
+          "articulation": "legato",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 64.012,
+          "durationBeats": 3.928,
+          "pitch": "D#4",
+          "velocity": 0.377,
+          "articulation": "legato",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 65.5,
+          "durationBeats": 1.47,
+          "pitch": "F#5",
+          "velocity": 0.638,
+          "articulation": "legato",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 67,
+          "durationBeats": 1.47,
+          "pitch": "E5",
+          "velocity": 0.64,
+          "articulation": "legato",
+          "microOffsetSec": -0.0057
+        },
+        {
+          "startBeat": 68,
+          "durationBeats": 3.94,
+          "pitch": "B3",
+          "velocity": 0.427,
+          "articulation": "legato",
+          "microOffsetSec": 0.0014
+        },
+        {
+          "startBeat": 68.012,
+          "durationBeats": 3.928,
+          "pitch": "C#4",
+          "velocity": 0.399,
+          "articulation": "legato",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 68.5,
+          "durationBeats": 2.41,
+          "pitch": "D#5",
+          "velocity": 0.59,
+          "articulation": "legato",
+          "microOffsetSec": 0.0019
+        },
+        {
+          "startBeat": 71,
+          "durationBeats": 0.94,
+          "pitch": "B4",
+          "velocity": 0.511,
+          "articulation": "normal",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 1.45,
+          "pitch": "G#4",
+          "velocity": 0.588,
+          "articulation": "legato",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 3.94,
+          "pitch": "G#3",
+          "velocity": 0.451,
+          "articulation": "legato",
+          "microOffsetSec": -0.0021
+        },
+        {
+          "startBeat": 72.012,
+          "durationBeats": 3.928,
+          "pitch": "D#4",
+          "velocity": 0.421,
+          "articulation": "legato",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 73.5,
+          "durationBeats": 1.46,
+          "pitch": "B4",
+          "velocity": 0.607,
+          "articulation": "legato",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 75,
+          "durationBeats": 1,
+          "pitch": "D#5",
+          "velocity": 0.65,
+          "articulation": "normal",
+          "microOffsetSec": -0.0005
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 2.86,
+          "pitch": "C#5",
+          "velocity": 0.605,
+          "articulation": "legato",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 3.94,
+          "pitch": "F#3",
+          "velocity": 0.481,
+          "articulation": "legato",
+          "microOffsetSec": 0.0026
+        },
+        {
+          "startBeat": 76.012,
+          "durationBeats": 3.928,
+          "pitch": "B3",
+          "velocity": 0.433,
+          "articulation": "legato",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 79,
+          "durationBeats": 0.97,
+          "pitch": "B4",
+          "velocity": 0.561,
+          "articulation": "normal",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 2.91,
+          "pitch": "F#5",
+          "velocity": 0.698,
+          "articulation": "legato",
+          "microOffsetSec": 0.0015
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 3.94,
+          "pitch": "F#3",
+          "velocity": 0.515,
+          "articulation": "legato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 80.012,
+          "durationBeats": 3.928,
+          "pitch": "B3",
+          "velocity": 0.465,
+          "articulation": "legato",
+          "microOffsetSec": 0.0022
+        },
+        {
+          "startBeat": 83,
+          "durationBeats": 0.92,
+          "pitch": "G#5",
+          "velocity": 0.705,
+          "articulation": "normal",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 1.49,
+          "pitch": "F#5",
+          "velocity": 0.641,
+          "articulation": "legato",
+          "microOffsetSec": 0.0014
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 3.94,
+          "pitch": "B3",
+          "velocity": 0.53,
+          "articulation": "legato",
+          "microOffsetSec": 0.0044
+        },
+        {
+          "startBeat": 84.012,
+          "durationBeats": 3.928,
+          "pitch": "C#4",
+          "velocity": 0.497,
+          "articulation": "legato",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 85.5,
+          "durationBeats": 1.46,
+          "pitch": "D#5",
+          "velocity": 0.599,
+          "articulation": "legato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 87,
+          "durationBeats": 0.92,
+          "pitch": "B4",
+          "velocity": 0.574,
+          "articulation": "normal",
+          "microOffsetSec": 0.0006
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 1.47,
+          "pitch": "E5",
+          "velocity": 0.66,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 3.94,
+          "pitch": "G#3",
+          "velocity": 0.575,
+          "articulation": "legato",
+          "microOffsetSec": 0.0007
+        },
+        {
+          "startBeat": 88.012,
+          "durationBeats": 3.928,
+          "pitch": "D#4",
+          "velocity": 0.528,
+          "articulation": "legato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 1.46,
+          "pitch": "F#5",
+          "velocity": 0.722,
+          "articulation": "legato",
+          "microOffsetSec": -0.0001
+        },
+        {
+          "startBeat": 91,
+          "durationBeats": 0.91,
+          "pitch": "G#5",
+          "velocity": 0.772,
+          "articulation": "normal",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 92,
+          "durationBeats": 0.48,
+          "pitch": "F#5",
+          "velocity": 0.593,
+          "articulation": "normal",
+          "microOffsetSec": -0.0004
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 2.4,
+          "pitch": "D5",
+          "velocity": 0.776,
+          "articulation": "legato",
+          "microOffsetSec": -0.0003
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 3.91,
+          "pitch": "D3",
+          "velocity": 0.631,
+          "articulation": "legato",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 96.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.572,
+          "articulation": "legato",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 96.07,
+          "durationBeats": 3.84,
+          "pitch": "F#4",
+          "velocity": 0.575,
+          "articulation": "legato",
+          "microOffsetSec": -0.006
+        },
+        {
+          "startBeat": 98.5,
+          "durationBeats": 0.46,
+          "pitch": "B4",
+          "velocity": 0.639,
+          "articulation": "normal",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.96,
+          "pitch": "D5",
+          "velocity": 0.718,
+          "articulation": "normal",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 2.91,
+          "pitch": "F#5",
+          "velocity": 0.81,
+          "articulation": "legato",
+          "microOffsetSec": -0.0002
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 3.91,
+          "pitch": "D3",
+          "velocity": 0.555,
+          "articulation": "legato",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 100.035,
+          "durationBeats": 3.875,
+          "pitch": "A3",
+          "velocity": 0.507,
+          "articulation": "legato",
+          "microOffsetSec": -0.0029
+        },
+        {
+          "startBeat": 100.07,
+          "durationBeats": 3.84,
+          "pitch": "E4",
+          "velocity": 0.508,
+          "articulation": "legato",
+          "microOffsetSec": -0.0043
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.94,
+          "pitch": "E5",
+          "velocity": 0.718,
+          "articulation": "normal",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 1.46,
+          "pitch": "C#5",
+          "velocity": 0.711,
+          "articulation": "legato",
+          "microOffsetSec": 0.0036
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 3.91,
+          "pitch": "E3",
+          "velocity": 0.581,
+          "articulation": "legato",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 104.035,
+          "durationBeats": 3.875,
+          "pitch": "C#4",
+          "velocity": 0.527,
+          "articulation": "legato",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 104.07,
+          "durationBeats": 3.84,
+          "pitch": "B4",
+          "velocity": 0.533,
+          "articulation": "legato",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 1.41,
+          "pitch": "E5",
+          "velocity": 0.769,
+          "articulation": "legato",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 1.88,
+          "pitch": "B5",
+          "velocity": 0.829,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 3.91,
+          "pitch": "E3",
+          "velocity": 0.568,
+          "articulation": "legato",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 108.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.524,
+          "articulation": "legato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 108.07,
+          "durationBeats": 3.84,
+          "pitch": "G#4",
+          "velocity": 0.508,
+          "articulation": "legato",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 109,
+          "durationBeats": 1.44,
+          "pitch": "G#5",
+          "velocity": 0.78,
+          "articulation": "legato",
+          "microOffsetSec": -0.0021
+        },
+        {
+          "startBeat": 110.5,
+          "durationBeats": 0.47,
+          "pitch": "F#5",
+          "velocity": 0.715,
+          "articulation": "normal",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 111,
+          "durationBeats": 0.86,
+          "pitch": "E5",
+          "velocity": 0.685,
+          "articulation": "normal",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 1.47,
+          "pitch": "G5",
+          "velocity": 0.819,
+          "articulation": "legato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 3.91,
+          "pitch": "G3",
+          "velocity": 0.689,
+          "articulation": "legato",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 112.035,
+          "durationBeats": 3.875,
+          "pitch": "D4",
+          "velocity": 0.637,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 112.07,
+          "durationBeats": 3.84,
+          "pitch": "B4",
+          "velocity": 0.637,
+          "articulation": "legato",
+          "microOffsetSec": 0.0053
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 1.45,
+          "pitch": "D6",
+          "velocity": 0.89,
+          "articulation": "legato",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.98,
+          "pitch": "C6",
+          "velocity": 0.848,
+          "articulation": "normal",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 2.37,
+          "pitch": "B5",
+          "velocity": 0.835,
+          "articulation": "legato",
+          "microOffsetSec": -0.002
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 3.91,
+          "pitch": "D3",
+          "velocity": 0.6,
+          "articulation": "legato",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 116.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.54,
+          "articulation": "legato",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 116.07,
+          "durationBeats": 3.84,
+          "pitch": "G4",
+          "velocity": 0.549,
+          "articulation": "legato",
+          "microOffsetSec": -0.0004
+        },
+        {
+          "startBeat": 118.5,
+          "durationBeats": 0.45,
+          "pitch": "A5",
+          "velocity": 0.72,
+          "articulation": "normal",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.92,
+          "pitch": "G5",
+          "velocity": 0.741,
+          "articulation": "normal",
+          "microOffsetSec": 0.0005
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 1.46,
+          "pitch": "E5",
+          "velocity": 0.795,
+          "articulation": "legato",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 3.91,
+          "pitch": "E3",
+          "velocity": 0.658,
+          "articulation": "legato",
+          "microOffsetSec": 0.006
+        },
+        {
+          "startBeat": 120.035,
+          "durationBeats": 3.875,
+          "pitch": "D4",
+          "velocity": 0.606,
+          "articulation": "legato",
+          "microOffsetSec": -0.004
+        },
+        {
+          "startBeat": 120.07,
+          "durationBeats": 3.84,
+          "pitch": "A4",
+          "velocity": 0.618,
+          "articulation": "legato",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 1.45,
+          "pitch": "A5",
+          "velocity": 0.871,
+          "articulation": "legato",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.87,
+          "pitch": "F#5",
+          "velocity": 0.729,
+          "articulation": "normal",
+          "microOffsetSec": -0.0038
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 1.45,
+          "pitch": "E5",
+          "velocity": 0.7,
+          "articulation": "legato",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 3.91,
+          "pitch": "C#3",
+          "velocity": 0.532,
+          "articulation": "legato",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 124.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.51,
+          "articulation": "legato",
+          "microOffsetSec": 0.0038
+        },
+        {
+          "startBeat": 124.07,
+          "durationBeats": 3.84,
+          "pitch": "F#4",
+          "velocity": 0.499,
+          "articulation": "legato",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 1.33,
+          "pitch": "C#5",
+          "velocity": 0.662,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 127,
+          "durationBeats": 0.89,
+          "pitch": "B4",
+          "velocity": 0.628,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 2.94,
+          "pitch": "F#5",
+          "velocity": 0.822,
+          "articulation": "legato",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 3.91,
+          "pitch": "D#3",
+          "velocity": 0.671,
+          "articulation": "legato",
+          "microOffsetSec": 0.0012
+        },
+        {
+          "startBeat": 128.035,
+          "durationBeats": 3.875,
+          "pitch": "C#4",
+          "velocity": 0.618,
+          "articulation": "legato",
+          "microOffsetSec": -0.0057
+        },
+        {
+          "startBeat": 128.07,
+          "durationBeats": 3.84,
+          "pitch": "F#4",
+          "velocity": 0.606,
+          "articulation": "legato",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.97,
+          "pitch": "E5",
+          "velocity": 0.753,
+          "articulation": "normal",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 2.38,
+          "pitch": "D#5",
+          "velocity": 0.71,
+          "articulation": "legato",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 3.91,
+          "pitch": "E3",
+          "velocity": 0.461,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 132.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.431,
+          "articulation": "legato",
+          "microOffsetSec": 0.006
+        },
+        {
+          "startBeat": 132.07,
+          "durationBeats": 3.84,
+          "pitch": "F#4",
+          "velocity": 0.435,
+          "articulation": "legato",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 134.5,
+          "durationBeats": 0.45,
+          "pitch": "C#5",
+          "velocity": 0.587,
+          "articulation": "normal",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 135,
+          "durationBeats": 0.91,
+          "pitch": "B4",
+          "velocity": 0.599,
+          "articulation": "normal",
+          "microOffsetSec": 0.0033
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 1.43,
+          "pitch": "F#4",
+          "velocity": 0.53,
+          "articulation": "legato",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 3.91,
+          "pitch": "D#3",
+          "velocity": 0.387,
+          "articulation": "legato",
+          "microOffsetSec": -0.0037
+        },
+        {
+          "startBeat": 136.035,
+          "durationBeats": 3.875,
+          "pitch": "B3",
+          "velocity": 0.353,
+          "articulation": "legato",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 137.5,
+          "durationBeats": 1.39,
+          "pitch": "C#5",
+          "velocity": 0.617,
+          "articulation": "legato",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 139,
+          "durationBeats": 3.62,
+          "pitch": "B4",
+          "velocity": 0.546,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 140,
+          "durationBeats": 3.91,
+          "pitch": "D#3",
+          "velocity": 0.257,
+          "articulation": "legato",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 140.035,
+          "durationBeats": 3.875,
+          "pitch": "F#3",
+          "velocity": 0.249,
+          "articulation": "legato",
+          "microOffsetSec": -0.0052
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "instrument": "cello",
+      "name": "呼吸 · 大提琴",
+      "mix": {
+        "volume": 0.66,
+        "pan": 0.13,
+        "reverbSend": 0.3
+      },
+      "notes": [
+        {
+          "startBeat": 28,
+          "durationBeats": 1.91,
+          "pitch": "D#3",
+          "velocity": 0.346,
+          "articulation": "legato",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 30,
+          "durationBeats": 1.92,
+          "pitch": "F#3",
+          "velocity": 0.381,
+          "articulation": "legato",
+          "microOffsetSec": -0.006
+        },
+        {
+          "startBeat": 32,
+          "durationBeats": 3.78,
+          "pitch": "E2",
+          "velocity": 0.465,
+          "articulation": "legato",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 36,
+          "durationBeats": 2.86,
+          "pitch": "D#2",
+          "velocity": 0.44,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 39,
+          "durationBeats": 0.96,
+          "pitch": "F#2",
+          "velocity": 0.397,
+          "articulation": "normal",
+          "microOffsetSec": 0.0035
+        },
+        {
+          "startBeat": 40,
+          "durationBeats": 2.89,
+          "pitch": "G#2",
+          "velocity": 0.461,
+          "articulation": "legato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 43,
+          "durationBeats": 0.91,
+          "pitch": "B2",
+          "velocity": 0.531,
+          "articulation": "normal",
+          "microOffsetSec": 0.0048
+        },
+        {
+          "startBeat": 44,
+          "durationBeats": 2.78,
+          "pitch": "F#2",
+          "velocity": 0.507,
+          "articulation": "legato",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 0.72,
+          "pitch": "B2",
+          "velocity": 0.543,
+          "articulation": "normal",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 48.75,
+          "durationBeats": 1.2,
+          "pitch": "F#3",
+          "velocity": 0.635,
+          "articulation": "legato",
+          "microOffsetSec": 0.0036
+        },
+        {
+          "startBeat": 50,
+          "durationBeats": 1.86,
+          "pitch": "E3",
+          "velocity": 0.587,
+          "articulation": "legato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 52,
+          "durationBeats": 2.19,
+          "pitch": "D#3",
+          "velocity": 0.552,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 54.25,
+          "durationBeats": 1.29,
+          "pitch": "B2",
+          "velocity": 0.451,
+          "articulation": "legato",
+          "microOffsetSec": -0.0024
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 1.49,
+          "pitch": "G#2",
+          "velocity": 0.522,
+          "articulation": "legato",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 57.5,
+          "durationBeats": 0.89,
+          "pitch": "B2",
+          "velocity": 0.534,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 58.5,
+          "durationBeats": 1.45,
+          "pitch": "E3",
+          "velocity": 0.619,
+          "articulation": "legato",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 2.45,
+          "pitch": "F#3",
+          "velocity": 0.589,
+          "articulation": "legato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 62.5,
+          "durationBeats": 1.45,
+          "pitch": "D#3",
+          "velocity": 0.539,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 1.49,
+          "pitch": "E3",
+          "velocity": 0.62,
+          "articulation": "legato",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 65.5,
+          "durationBeats": 1.46,
+          "pitch": "B3",
+          "velocity": 0.678,
+          "articulation": "legato",
+          "microOffsetSec": -0.0042
+        },
+        {
+          "startBeat": 67,
+          "durationBeats": 0.94,
+          "pitch": "G#3",
+          "velocity": 0.581,
+          "articulation": "normal",
+          "microOffsetSec": 0.0054
+        },
+        {
+          "startBeat": 68,
+          "durationBeats": 1.45,
+          "pitch": "F#3",
+          "velocity": 0.587,
+          "articulation": "legato",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 69.5,
+          "durationBeats": 0.92,
+          "pitch": "D#3",
+          "velocity": 0.521,
+          "articulation": "normal",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 70.5,
+          "durationBeats": 1.38,
+          "pitch": "B2",
+          "velocity": 0.531,
+          "articulation": "legato",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 1.4,
+          "pitch": "C#3",
+          "velocity": 0.579,
+          "articulation": "legato",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 73.5,
+          "durationBeats": 1.43,
+          "pitch": "E3",
+          "velocity": 0.637,
+          "articulation": "legato",
+          "microOffsetSec": 0.0041
+        },
+        {
+          "startBeat": 75,
+          "durationBeats": 0.92,
+          "pitch": "G#3",
+          "velocity": 0.655,
+          "articulation": "normal",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 1.94,
+          "pitch": "B3",
+          "velocity": 0.688,
+          "articulation": "legato",
+          "microOffsetSec": 0.0032
+        },
+        {
+          "startBeat": 78,
+          "durationBeats": 1.78,
+          "pitch": "F#3",
+          "velocity": 0.587,
+          "articulation": "legato",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 1.4,
+          "pitch": "G#2",
+          "velocity": 0.682,
+          "articulation": "legato",
+          "microOffsetSec": -0.0049
+        },
+        {
+          "startBeat": 81.5,
+          "durationBeats": 1.42,
+          "pitch": "D#3",
+          "velocity": 0.629,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 83,
+          "durationBeats": 0.85,
+          "pitch": "B2",
+          "velocity": 0.53,
+          "articulation": "normal",
+          "microOffsetSec": 0.001
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 2.92,
+          "pitch": "D#2",
+          "velocity": 0.57,
+          "articulation": "legato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 87,
+          "durationBeats": 0.93,
+          "pitch": "F#2",
+          "velocity": 0.556,
+          "articulation": "normal",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 1.39,
+          "pitch": "E2",
+          "velocity": 0.621,
+          "articulation": "legato",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 1.4,
+          "pitch": "B2",
+          "velocity": 0.681,
+          "articulation": "legato",
+          "microOffsetSec": -0.0016
+        },
+        {
+          "startBeat": 91,
+          "durationBeats": 0.82,
+          "pitch": "E3",
+          "velocity": 0.732,
+          "articulation": "normal",
+          "microOffsetSec": -0.0056
+        },
+        {
+          "startBeat": 92,
+          "durationBeats": 0.48,
+          "pitch": "F#2",
+          "velocity": 0.575,
+          "articulation": "normal",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 1.47,
+          "pitch": "G2",
+          "velocity": 0.738,
+          "articulation": "legato",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 97.5,
+          "durationBeats": 1.44,
+          "pitch": "D3",
+          "velocity": 0.657,
+          "articulation": "legato",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.9,
+          "pitch": "G3",
+          "velocity": 0.721,
+          "articulation": "normal",
+          "microOffsetSec": -0.0051
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 1.44,
+          "pitch": "F#3",
+          "velocity": 0.696,
+          "articulation": "legato",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 101.5,
+          "durationBeats": 1.41,
+          "pitch": "D3",
+          "velocity": 0.608,
+          "articulation": "legato",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.92,
+          "pitch": "A2",
+          "velocity": 0.536,
+          "articulation": "normal",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 1.45,
+          "pitch": "A2",
+          "velocity": 0.648,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 1.44,
+          "pitch": "E3",
+          "velocity": 0.698,
+          "articulation": "legato",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 0.95,
+          "pitch": "A3",
+          "velocity": 0.751,
+          "articulation": "normal",
+          "microOffsetSec": -0.0017
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 1.97,
+          "pitch": "G#3",
+          "velocity": 0.708,
+          "articulation": "legato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 110,
+          "durationBeats": 0.9,
+          "pitch": "F#3",
+          "velocity": 0.641,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 111,
+          "durationBeats": 0.88,
+          "pitch": "E3",
+          "velocity": 0.57,
+          "articulation": "normal",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 1.45,
+          "pitch": "C3",
+          "velocity": 0.778,
+          "articulation": "legato",
+          "microOffsetSec": 0.0032
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 1.44,
+          "pitch": "G3",
+          "velocity": 0.77,
+          "articulation": "legato",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.94,
+          "pitch": "E3",
+          "velocity": 0.688,
+          "articulation": "normal",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 1.46,
+          "pitch": "B2",
+          "velocity": 0.658,
+          "articulation": "legato",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 117.5,
+          "durationBeats": 1.44,
+          "pitch": "D3",
+          "velocity": 0.596,
+          "articulation": "legato",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.9,
+          "pitch": "G3",
+          "velocity": 0.66,
+          "articulation": "normal",
+          "microOffsetSec": 0.0041
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 1.46,
+          "pitch": "A2",
+          "velocity": 0.691,
+          "articulation": "legato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 1.45,
+          "pitch": "E3",
+          "velocity": 0.762,
+          "articulation": "legato",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.92,
+          "pitch": "A3",
+          "velocity": 0.749,
+          "articulation": "normal",
+          "microOffsetSec": -0.0018
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 1.42,
+          "pitch": "F#3",
+          "velocity": 0.628,
+          "articulation": "legato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 1.41,
+          "pitch": "C#3",
+          "velocity": 0.571,
+          "articulation": "legato",
+          "microOffsetSec": 0.0037
+        },
+        {
+          "startBeat": 127,
+          "durationBeats": 0.89,
+          "pitch": "F#2",
+          "velocity": 0.512,
+          "articulation": "normal",
+          "microOffsetSec": 0.0021
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 1.48,
+          "pitch": "B2",
+          "velocity": 0.709,
+          "articulation": "legato",
+          "microOffsetSec": 0.0041
+        },
+        {
+          "startBeat": 129.5,
+          "durationBeats": 1.42,
+          "pitch": "F#3",
+          "velocity": 0.698,
+          "articulation": "legato",
+          "microOffsetSec": -0.0023
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.98,
+          "pitch": "E3",
+          "velocity": 0.656,
+          "articulation": "normal",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 2.35,
+          "pitch": "D#3",
+          "velocity": 0.559,
+          "articulation": "legato",
+          "microOffsetSec": -0.0035
+        },
+        {
+          "startBeat": 134.5,
+          "durationBeats": 1.42,
+          "pitch": "B2",
+          "velocity": 0.493,
+          "articulation": "legato",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 2.87,
+          "pitch": "F#2",
+          "velocity": 0.439,
+          "articulation": "legato",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 139,
+          "durationBeats": 0.95,
+          "pitch": "A#2",
+          "velocity": 0.395,
+          "articulation": "normal",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 140,
+          "durationBeats": 3.12,
+          "pitch": "B2",
+          "velocity": 0.393,
+          "articulation": "legato",
+          "microOffsetSec": 0.0059
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "instrument": "flute",
+      "name": "微光 · 长笛",
+      "mix": {
+        "volume": 0.59,
+        "pan": -0.27,
+        "reverbSend": 0.43
+      },
+      "notes": [
+        {
+          "startBeat": 73.52,
+          "durationBeats": 0.93,
+          "pitch": "G#4",
+          "velocity": 0.383,
+          "articulation": "normal",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 74.52,
+          "durationBeats": 1.35,
+          "pitch": "B4",
+          "velocity": 0.491,
+          "articulation": "legato",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 1.43,
+          "pitch": "C#5",
+          "velocity": 0.476,
+          "articulation": "legato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 77.5,
+          "durationBeats": 1.32,
+          "pitch": "B4",
+          "velocity": 0.431,
+          "articulation": "legato",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 85.5,
+          "durationBeats": 0.94,
+          "pitch": "F#4",
+          "velocity": 0.448,
+          "articulation": "normal",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 86.5,
+          "durationBeats": 1.38,
+          "pitch": "B4",
+          "velocity": 0.53,
+          "articulation": "legato",
+          "microOffsetSec": -0.0059
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 1.4,
+          "pitch": "D#5",
+          "velocity": 0.548,
+          "articulation": "legato",
+          "microOffsetSec": 0.004
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 1.27,
+          "pitch": "E5",
+          "velocity": 0.571,
+          "articulation": "legato",
+          "microOffsetSec": -0.0045
+        },
+        {
+          "startBeat": 91,
+          "durationBeats": 0.81,
+          "pitch": "G#5",
+          "velocity": 0.553,
+          "articulation": "normal",
+          "microOffsetSec": 0.0014
+        },
+        {
+          "startBeat": 97.5,
+          "durationBeats": 0.85,
+          "pitch": "B4",
+          "velocity": 0.472,
+          "articulation": "normal",
+          "microOffsetSec": 0.0002
+        },
+        {
+          "startBeat": 98.5,
+          "durationBeats": 1.26,
+          "pitch": "F#5",
+          "velocity": 0.512,
+          "articulation": "legato",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 1.46,
+          "pitch": "E5",
+          "velocity": 0.47,
+          "articulation": "legato",
+          "microOffsetSec": -0.004
+        },
+        {
+          "startBeat": 101.5,
+          "durationBeats": 1.31,
+          "pitch": "D5",
+          "velocity": 0.422,
+          "articulation": "legato",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.89,
+          "pitch": "A4",
+          "velocity": 0.346,
+          "articulation": "normal",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 2.4,
+          "pitch": "B4",
+          "velocity": 0.482,
+          "articulation": "legato",
+          "microOffsetSec": -0.005
+        },
+        {
+          "startBeat": 106.5,
+          "durationBeats": 0.41,
+          "pitch": "C#5",
+          "velocity": 0.438,
+          "articulation": "normal",
+          "microOffsetSec": 0.0045
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 2.36,
+          "pitch": "E5",
+          "velocity": 0.542,
+          "articulation": "legato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 109.5,
+          "durationBeats": 1.24,
+          "pitch": "D#5",
+          "velocity": 0.41,
+          "articulation": "legato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 1.42,
+          "pitch": "E5",
+          "velocity": 0.531,
+          "articulation": "legato",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 1.38,
+          "pitch": "G5",
+          "velocity": 0.623,
+          "articulation": "legato",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.87,
+          "pitch": "F#5",
+          "velocity": 0.519,
+          "articulation": "normal",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 2.38,
+          "pitch": "D5",
+          "velocity": 0.458,
+          "articulation": "legato",
+          "microOffsetSec": 0.0058
+        },
+        {
+          "startBeat": 118.5,
+          "durationBeats": 0.42,
+          "pitch": "B4",
+          "velocity": 0.403,
+          "articulation": "normal",
+          "microOffsetSec": 0.0058
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.93,
+          "pitch": "D5",
+          "velocity": 0.486,
+          "articulation": "normal",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 1.44,
+          "pitch": "A5",
+          "velocity": 0.549,
+          "articulation": "legato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 1.3,
+          "pitch": "B5",
+          "velocity": 0.603,
+          "articulation": "legato",
+          "microOffsetSec": 0.001
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.87,
+          "pitch": "A5",
+          "velocity": 0.538,
+          "articulation": "normal",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 1.44,
+          "pitch": "F#5",
+          "velocity": 0.489,
+          "articulation": "legato",
+          "microOffsetSec": 0.0011
+        },
+        {
+          "startBeat": 125.5,
+          "durationBeats": 1.27,
+          "pitch": "E5",
+          "velocity": 0.411,
+          "articulation": "legato",
+          "microOffsetSec": 0.0009
+        },
+        {
+          "startBeat": 127,
+          "durationBeats": 0.84,
+          "pitch": "C#5",
+          "velocity": 0.45,
+          "articulation": "normal",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 2.66,
+          "pitch": "D#5",
+          "velocity": 0.551,
+          "articulation": "legato",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 131,
+          "durationBeats": 0.9,
+          "pitch": "B4",
+          "velocity": 0.42,
+          "articulation": "normal",
+          "microOffsetSec": 0.002
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 2.81,
+          "pitch": "G#4",
+          "velocity": 0.358,
+          "articulation": "legato",
+          "microOffsetSec": 0.0042
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "instrument": "synth-pad",
+      "name": "屏幕 · 合成器",
+      "mix": {
+        "volume": 0.54,
+        "pan": 0.05,
+        "reverbSend": 0.44
+      },
+      "notes": [
+        {
+          "startBeat": 4.1,
+          "durationBeats": 6.2,
+          "pitch": "B2",
+          "velocity": 0.314,
+          "articulation": "legato",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 4.112,
+          "durationBeats": 6.188,
+          "pitch": "F#3",
+          "velocity": 0.287,
+          "articulation": "legato",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 20,
+          "durationBeats": 7.54,
+          "pitch": "E3",
+          "velocity": 0.391,
+          "articulation": "legato",
+          "microOffsetSec": -0.0054
+        },
+        {
+          "startBeat": 20.19,
+          "durationBeats": 7.35,
+          "pitch": "B3",
+          "velocity": 0.337,
+          "articulation": "legato",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 20.38,
+          "durationBeats": 7.16,
+          "pitch": "G#4",
+          "velocity": 0.356,
+          "articulation": "legato",
+          "microOffsetSec": -0.0001
+        },
+        {
+          "startBeat": 32,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.367,
+          "articulation": "legato",
+          "microOffsetSec": -0.0043
+        },
+        {
+          "startBeat": 32.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.333,
+          "articulation": "legato",
+          "microOffsetSec": -0.0018
+        },
+        {
+          "startBeat": 36,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.327,
+          "articulation": "legato",
+          "microOffsetSec": -0.0001
+        },
+        {
+          "startBeat": 36.09,
+          "durationBeats": 3.73,
+          "pitch": "C#4",
+          "velocity": 0.311,
+          "articulation": "legato",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 40,
+          "durationBeats": 3.82,
+          "pitch": "E3",
+          "velocity": 0.387,
+          "articulation": "legato",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 40.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.342,
+          "articulation": "legato",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.399,
+          "articulation": "legato",
+          "microOffsetSec": -0.0002
+        },
+        {
+          "startBeat": 48.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.367,
+          "articulation": "legato",
+          "microOffsetSec": -0.0019
+        },
+        {
+          "startBeat": 52,
+          "durationBeats": 3.82,
+          "pitch": "B2",
+          "velocity": 0.377,
+          "articulation": "legato",
+          "microOffsetSec": -0.0031
+        },
+        {
+          "startBeat": 52.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.352,
+          "articulation": "legato",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 3.82,
+          "pitch": "E3",
+          "velocity": 0.4,
+          "articulation": "legato",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 56.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.359,
+          "articulation": "legato",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 3.82,
+          "pitch": "D#3",
+          "velocity": 0.429,
+          "articulation": "legato",
+          "microOffsetSec": -0.0011
+        },
+        {
+          "startBeat": 60.09,
+          "durationBeats": 3.73,
+          "pitch": "C#4",
+          "velocity": 0.385,
+          "articulation": "legato",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.44,
+          "articulation": "legato",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 64.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.385,
+          "articulation": "legato",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 68,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.45,
+          "articulation": "legato",
+          "microOffsetSec": -0.0023
+        },
+        {
+          "startBeat": 68.09,
+          "durationBeats": 3.73,
+          "pitch": "C#4",
+          "velocity": 0.41,
+          "articulation": "legato",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 3.82,
+          "pitch": "E3",
+          "velocity": 0.467,
+          "articulation": "legato",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 72.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.442,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 3.82,
+          "pitch": "C#3",
+          "velocity": 0.492,
+          "articulation": "legato",
+          "microOffsetSec": -0.0013
+        },
+        {
+          "startBeat": 76.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.463,
+          "articulation": "legato",
+          "microOffsetSec": 0.0022
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.463,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 84.09,
+          "durationBeats": 3.73,
+          "pitch": "C#4",
+          "velocity": 0.404,
+          "articulation": "legato",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.482,
+          "articulation": "legato",
+          "microOffsetSec": -0.0048
+        },
+        {
+          "startBeat": 88.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.449,
+          "articulation": "legato",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 3.82,
+          "pitch": "B2",
+          "velocity": 0.604,
+          "articulation": "legato",
+          "microOffsetSec": 0.0033
+        },
+        {
+          "startBeat": 96.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.544,
+          "articulation": "legato",
+          "microOffsetSec": 0.0047
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 3.82,
+          "pitch": "A2",
+          "velocity": 0.53,
+          "articulation": "legato",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 100.09,
+          "durationBeats": 3.73,
+          "pitch": "A3",
+          "velocity": 0.48,
+          "articulation": "legato",
+          "microOffsetSec": -0.0039
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 3.82,
+          "pitch": "B2",
+          "velocity": 0.566,
+          "articulation": "legato",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 104.09,
+          "durationBeats": 3.73,
+          "pitch": "A3",
+          "velocity": 0.518,
+          "articulation": "legato",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 3.82,
+          "pitch": "B2",
+          "velocity": 0.531,
+          "articulation": "legato",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 108.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.482,
+          "articulation": "legato",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 3.82,
+          "pitch": "E3",
+          "velocity": 0.624,
+          "articulation": "legato",
+          "microOffsetSec": 0.0027
+        },
+        {
+          "startBeat": 112.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.552,
+          "articulation": "legato",
+          "microOffsetSec": -0.0018
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 3.82,
+          "pitch": "D3",
+          "velocity": 0.545,
+          "articulation": "legato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 116.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.5,
+          "articulation": "legato",
+          "microOffsetSec": 0.0042
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 3.82,
+          "pitch": "D3",
+          "velocity": 0.608,
+          "articulation": "legato",
+          "microOffsetSec": -0.0004
+        },
+        {
+          "startBeat": 120.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.561,
+          "articulation": "legato",
+          "microOffsetSec": 0.0035
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 3.82,
+          "pitch": "C#3",
+          "velocity": 0.522,
+          "articulation": "legato",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 124.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.472,
+          "articulation": "legato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 3.82,
+          "pitch": "D#3",
+          "velocity": 0.612,
+          "articulation": "legato",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 128.09,
+          "durationBeats": 3.73,
+          "pitch": "C#4",
+          "velocity": 0.583,
+          "articulation": "legato",
+          "microOffsetSec": 0.0036
+        },
+        {
+          "startBeat": 132,
+          "durationBeats": 3.82,
+          "pitch": "F#3",
+          "velocity": 0.483,
+          "articulation": "legato",
+          "microOffsetSec": -0.0046
+        },
+        {
+          "startBeat": 132.09,
+          "durationBeats": 3.73,
+          "pitch": "D#4",
+          "velocity": 0.449,
+          "articulation": "legato",
+          "microOffsetSec": -0.0053
+        },
+        {
+          "startBeat": 136,
+          "durationBeats": 3.82,
+          "pitch": "D#3",
+          "velocity": 0.426,
+          "articulation": "legato",
+          "microOffsetSec": 0.0058
+        },
+        {
+          "startBeat": 136.09,
+          "durationBeats": 3.73,
+          "pitch": "B3",
+          "velocity": 0.383,
+          "articulation": "legato",
+          "microOffsetSec": -0.0033
+        },
+        {
+          "startBeat": 148,
+          "durationBeats": 5.88,
+          "pitch": "B2",
+          "velocity": 0.308,
+          "articulation": "legato",
+          "microOffsetSec": 0.0056
+        },
+        {
+          "startBeat": 148.13,
+          "durationBeats": 5.75,
+          "pitch": "F#3",
+          "velocity": 0.293,
+          "articulation": "legato",
+          "microOffsetSec": 0
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "instrument": "drum-kit",
+      "name": "回车与心跳",
+      "mix": {
+        "volume": 0.49,
+        "pan": 0,
+        "reverbSend": 0.16
+      },
+      "notes": [
+        {
+          "startBeat": 8.51,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.187,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0043
+        },
+        {
+          "startBeat": 8.76,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.135,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0044
+        },
+        {
+          "startBeat": 9.5,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.177,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0004
+        },
+        {
+          "startBeat": 10.26,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.151,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0021
+        },
+        {
+          "startBeat": 10.5,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.123,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0006
+        },
+        {
+          "startBeat": 10.76,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.199,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 12,
+          "durationBeats": 0.19,
+          "drum": "rimshot",
+          "velocity": 0.43,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0003
+        },
+        {
+          "startBeat": 12.012,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.253,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 48,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.37,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 48.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.163,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0018
+        },
+        {
+          "startBeat": 52,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.394,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0012
+        },
+        {
+          "startBeat": 56,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.429,
+          "articulation": "staccato",
+          "microOffsetSec": -0.001
+        },
+        {
+          "startBeat": 56.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.2,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0057
+        },
+        {
+          "startBeat": 60,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.449,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0033
+        },
+        {
+          "startBeat": 64,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.484,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0013
+        },
+        {
+          "startBeat": 64.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.25,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0041
+        },
+        {
+          "startBeat": 66.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.342,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 68,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.521,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 70.75,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.367,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0026
+        },
+        {
+          "startBeat": 72,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.559,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0031
+        },
+        {
+          "startBeat": 72.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.273,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0044
+        },
+        {
+          "startBeat": 74.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.384,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0018
+        },
+        {
+          "startBeat": 76,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.6,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 77.5,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.382,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0032
+        },
+        {
+          "startBeat": 78.75,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.396,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 80,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.625,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 80.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.296,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0029
+        },
+        {
+          "startBeat": 81.5,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.38,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0024
+        },
+        {
+          "startBeat": 82.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.428,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0033
+        },
+        {
+          "startBeat": 84,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.668,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0049
+        },
+        {
+          "startBeat": 85.5,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.418,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0008
+        },
+        {
+          "startBeat": 86.75,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.457,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 88,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.711,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 88.75,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.345,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0035
+        },
+        {
+          "startBeat": 89.5,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.443,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0048
+        },
+        {
+          "startBeat": 90.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.466,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0027
+        },
+        {
+          "startBeat": 92,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.578,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 92.024,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.411,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0055
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.846,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 96,
+          "durationBeats": 0.19,
+          "drum": "crash",
+          "velocity": 0.326,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0052
+        },
+        {
+          "startBeat": 96.01,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.486,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 97.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.433,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0051
+        },
+        {
+          "startBeat": 99,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.568,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 100,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.608,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0032
+        },
+        {
+          "startBeat": 101.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.332,
+          "articulation": "staccato",
+          "microOffsetSec": 0.005
+        },
+        {
+          "startBeat": 103,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.418,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0022
+        },
+        {
+          "startBeat": 104,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.699,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0025
+        },
+        {
+          "startBeat": 105.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.377,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0007
+        },
+        {
+          "startBeat": 107,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.502,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0057
+        },
+        {
+          "startBeat": 108,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.539,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0036
+        },
+        {
+          "startBeat": 109.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.29,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0039
+        },
+        {
+          "startBeat": 110.51,
+          "durationBeats": 0.19,
+          "drum": "tom_mid",
+          "velocity": 0.381,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0059
+        },
+        {
+          "startBeat": 111,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.361,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0051
+        },
+        {
+          "startBeat": 111.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.527,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0028
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.902,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0034
+        },
+        {
+          "startBeat": 112,
+          "durationBeats": 0.19,
+          "drum": "crash",
+          "velocity": 0.325,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0028
+        },
+        {
+          "startBeat": 112.01,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.486,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0017
+        },
+        {
+          "startBeat": 113.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.476,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 115,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.621,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0009
+        },
+        {
+          "startBeat": 116,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.691,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0023
+        },
+        {
+          "startBeat": 117.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.369,
+          "articulation": "staccato",
+          "microOffsetSec": 0.001
+        },
+        {
+          "startBeat": 119,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.473,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0021
+        },
+        {
+          "startBeat": 120,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.803,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0012
+        },
+        {
+          "startBeat": 121.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.414,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0025
+        },
+        {
+          "startBeat": 122.51,
+          "durationBeats": 0.19,
+          "drum": "tom_mid",
+          "velocity": 0.401,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0014
+        },
+        {
+          "startBeat": 123,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.558,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0048
+        },
+        {
+          "startBeat": 123.5,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.52,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0001
+        },
+        {
+          "startBeat": 124,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.558,
+          "articulation": "staccato",
+          "microOffsetSec": -0.0047
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 0.19,
+          "drum": "kick",
+          "velocity": 0.811,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0016
+        },
+        {
+          "startBeat": 128,
+          "durationBeats": 0.19,
+          "drum": "crash",
+          "velocity": 0.325,
+          "articulation": "staccato",
+          "microOffsetSec": 0.0008
+        },
+        {
+          "startBeat": 128.01,
+          "durationBeats": 0.19,
+          "drum": "tom_low",
+          "velocity": 0.499,
+          "articulation": "staccato",
+          "microOffsetSec": 0
+        }
+      ]
+    }
+  ]
+}

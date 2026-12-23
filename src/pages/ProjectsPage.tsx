@@ -1,17 +1,10 @@
-import { useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import {
-  Clock,
-  Copy,
-  Disc3,
-  FolderPlus,
-  MoreVertical,
-  Music2,
-  Pencil,
-  Radio,
-  Search,
-  Sparkles,
-  Trash2,
+  ArrowUpDown, ChevronDown, Copy, Ellipsis, LayoutGrid, List, Loader2, Music2,
+  Pause, Pencil, Play, Plus, Search, Trash2, X,
 } from 'lucide-react';
+import { Cover } from '../components/projects/Cover';
+import { usePreview } from '../hooks/usePreview';
 import type { CreateProjectPayload } from '../api/client';
 import type { SyncConnectionState } from '../hooks/useProjectSync';
 import { INSTRUMENT_BY_ID } from '../shared/instruments';
@@ -39,32 +32,34 @@ type SortKey = 'updatedAt' | 'title' | 'duration';
 
 function formatRelativeDate(iso: string): string {
   const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleString('zh-CN', {
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  const minutes = Math.floor((Date.now() - date.getTime()) / 60000);
+  if (minutes < 1) return '刚刚';
+  if (minutes < 60) return minutes + ' 分钟前';
+  if (minutes < 1440) return Math.floor(minutes / 60) + ' 小时前';
+  return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
 }
 
+const Dynamics = memo(function Dynamics({ values }: { values: number[] }) {
+  return <svg viewBox="0 0 288 32" preserveAspectRatio="none" aria-hidden="true">
+    {values.map((v, i) => {
+      const height = 2 + v * 0.3;
+      return <rect key={i} x={i * 3} y={16 - height / 2} width="1.75" rx=".87" height={height} />;
+    })}
+  </svg>;
+});
+
 export function ProjectsPage({
-  projects,
-  loading,
-  syncStatus,
-  onOpenProject,
-  onCreateProject,
-  onRenameProject,
-  onDuplicateProject,
-  onDeleteProject,
-}: ProjectsPageProps) {
+  projects, loading, syncStatus, onOpenProject, onCreateProject, onRenameProject,
+  onDuplicateProject, onDeleteProject, loadError, onRetry,
+}: ProjectsPageProps & { loadError: string; onRetry: () => void }) {
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('updatedAt');
+  const [list, setList] = useState(() => typeof window !== 'undefined' && window.localStorage.getItem('band.view') === 'list');
   const [createOpen, setCreateOpen] = useState(false);
   const [renaming, setRenaming] = useState<ProjectSummary | null>(null);
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-
+  const [message, setMessage] = useState('');
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = projects.filter((p) => {
@@ -85,291 +80,163 @@ export function ProjectsPage({
       return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
     });
   }, [projects, query, sortBy]);
+  const preview = usePreview(filtered);
+  useEffect(() => {
+    if (!message) return;
+    const id = window.setTimeout(() => setMessage(''), 4000);
+    return () => window.clearTimeout(id);
+  }, [message]);
+
+  useEffect(() => {
+    const dismiss = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenMenuId(null);
+    };
+    const outside = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('.project-actions')) setOpenMenuId(null);
+    };
+    document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', outside);
+    return () => {
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', outside);
+    };
+  }, []);
+
+  const changeView = (asList: boolean) => {
+    setList(asList);
+    localStorage.setItem('band.view', asList ? 'list' : 'grid');
+  };
+
+  async function duplicate(id: string) {
+    setOpenMenuId(null);
+    try {
+      await onDuplicateProject(id);
+      setQuery('');
+      setMessage('已复制项目');
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : '复制失败');
+    }
+  }
 
   return (
-    <div
-      onClick={() => openMenuId && setOpenMenuId(null)}
-      className="min-h-screen bg-[#0a0c11] text-zinc-100"
-    >
-      {/* Top Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-white/8 bg-[#0d1018]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/25 bg-gradient-to-br from-indigo-500/25 to-sky-500/15 text-indigo-300 shadow-inner">
-              <Disc3 className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold tracking-tight text-zinc-100">Agent Band</h1>
-                <span className="rounded-full border border-indigo-400/25 bg-indigo-500/12 px-2 py-0.5 font-mono text-[10px] font-medium text-indigo-300">
-                  v2.0
-                </span>
-              </div>
-              <p className="text-xs text-zinc-400">
-                数字乐队作品库 · Agent 作曲与多轨谱面试听工作台
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <SyncBadge status={syncStatus} />
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-medium text-white shadow-md shadow-indigo-500/20 transition hover:bg-indigo-400 active:scale-[0.98]"
-            >
-              <FolderPlus className="h-4 w-4" />
-              <span>新建项目</span>
-            </button>
-          </div>
+    <div className="library">
+      <header className="masthead">
+        <div className="wrap">
+          <div className="brand"><img src="/band.svg" alt="" />Agent Band</div>
+          <label className="search-box">
+            <Search size={18} />
+            <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+              aria-label="搜索作品、曲风、调性或乐器" placeholder="搜索作品、曲风或乐器…" />
+          </label>
+          <SyncBadge status={syncStatus} />
+          <button className="primary" onClick={() => setCreateOpen(true)}><Plus size={19} />新建项目</button>
         </div>
       </header>
-
-      <main className="mx-auto max-w-7xl px-6 py-7">
-        {/* Search & Filter Toolbar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="relative min-w-[260px] flex-1 max-w-md">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索作品标题、曲风、调性或乐器..."
-              className="w-full rounded-xl border border-white/10 bg-[#121620] py-2 pr-3.5 pl-10 text-xs text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/15"
-            />
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-zinc-500">
-              共 <span className="text-zinc-300">{filtered.length}</span> 部作品
-            </span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="rounded-xl border border-white/10 bg-[#121620] px-3 py-2 text-xs text-zinc-300 outline-none focus:border-indigo-500/50"
-            >
-              <option value="updatedAt">按最近更新</option>
-              <option value="title">按作品名称</option>
-              <option value="duration">按曲目时长</option>
+      <main className="wrap">
+        <div className="library-tools">
+          <h1>作品库</h1><span className="count">{filtered.length}</span>
+          <label className="sort">
+            <ArrowUpDown size={16} />
+            {({ updatedAt: '最近更新', title: '作品名称', duration: '曲目时长' })[sortBy]}
+            <ChevronDown size={15} />
+            <select aria-label="排序方式" value={sortBy} onChange={e => setSortBy(e.target.value as SortKey)}>
+              <option value="updatedAt">最近更新</option>
+              <option value="title">作品名称</option>
+              <option value="duration">曲目时长</option>
             </select>
-          </div>
+          </label>
+          <span className="divider" />
+          <button className="icon-btn" title="网格视图" aria-pressed={!list} onClick={() => changeView(false)}><LayoutGrid size={18} /></button>
+          <button className="icon-btn" title="列表视图" aria-pressed={list} onClick={() => changeView(true)}><List size={20} /></button>
         </div>
 
-        {/* Projects Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div
-                key={n}
-                className="h-52 animate-pulse rounded-2xl border border-white/6 bg-[#121620]/70"
-              />
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#11141e]/60 px-6 py-20 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/12 text-indigo-300">
-              <Music2 className="h-6 w-6" />
-            </div>
-            <h2 className="mt-4 text-sm font-semibold text-zinc-200">
-              {query ? '没有找到匹配的作品' : '还没有音乐作品项目'}
-            </h2>
-            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-zinc-400">
-              {query
-                ? '尝试更换关键词，或清空搜索框查看全部项目。'
-                : '点击右上角“新建项目”，或直接在本仓库目录下通过 Agent（pi / codex / antigravity）运行 band CLI 生成全新多乐器乐曲。'}
-            </p>
-            {!query && (
-              <button
-                type="button"
-                onClick={() => setCreateOpen(true)}
-                className="mt-5 flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-400"
-              >
-                <FolderPlus className="h-3.5 w-3.5" />
-                创建第一个项目
+        {loadError && <div role="alert" className="error-line">{loadError}<button onClick={onRetry}>重新加载</button></div>}
+        {loading ? <div className="empty"><Loader2 className="animate-spin" />正在加载作品…</div>
+          : !filtered.length && !loadError ? (
+            <div className="empty">
+              <Music2 size={32} /><h2>{query ? '没有找到匹配的作品' : '还没有作品'}</h2>
+              <p>{query ? '试试其他标题、曲风或乐器。' : '新建一个项目，再让 Agent 在仓库里为它谱曲。'}</p>
+              <button className="primary" onClick={() => query ? setQuery('') : setCreateOpen(true)}>
+                {query ? '清空搜索' : '新建项目'}
               </button>
-            )}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((project) => {
-              const bpmLabel = project.bpmRange
-                ? `${project.bpmRange[0]}–${project.bpmRange[1]} BPM`
-                : `${Math.round(project.bpm)} BPM`;
-              const meterLabel = `${project.timeSignature.numerator}/${project.timeSignature.denominator}`;
-              const menuOpen = openMenuId === project.id;
-
-              return (
-                <div
-                  key={project.id}
-                  onClick={() => onOpenProject(project.id)}
-                  className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-white/8 bg-[#121621] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/35 hover:bg-[#151a27] hover:shadow-xl hover:shadow-black/30"
-                >
-                  <div>
-                    {/* Top Meta Row */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {project.genre && (
-                            <span className="rounded-md border border-white/8 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
-                              {project.genre}
-                            </span>
-                          )}
-                          <span className="font-mono text-[10px] text-zinc-500">{project.id}</span>
-                        </div>
-                        <h3 className="mt-2 truncate text-base font-semibold text-zinc-100 transition group-hover:text-white">
-                          {project.title}
-                        </h3>
-                        {project.subtitle && (
-                          <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
-                            {project.subtitle}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Card Action Menu */}
-                      <div
-                        className="relative"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setOpenMenuId(menuOpen ? null : project.id)}
-                          aria-label="项目操作"
-                          className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-white/8 hover:text-zinc-100"
-                        >
-                          <MoreVertical className="h-4 w-4" />
+            </div>
+          ) : (
+            <div className={list ? 'collection as-list' : 'collection'}>
+              {filtered.map(p => {
+                const active = preview.id === p.id;
+                const playing = active && preview.status === 'playing';
+                const busy = active && preview.status === 'loading';
+                const seconds = active ? preview.seconds : 0;
+                const menu = p.id === openMenuId;
+                const bpm = p.bpmRange?.join('–') ?? Math.round(p.bpm);
+                const meter = p.timeSignature.numerator + '/' + p.timeSignature.denominator;
+                const metadata = [p.genre, bpm + ' BPM', meter, p.keySignature].filter(Boolean).join('   ·   ');
+                return (
+                  <article key={p.id} className={'piece' + (active ? ' current' : '')}>
+                    <div className="art">
+                      <Cover id={p.id} version={p.coverVersion} />
+                      {p.noteCount > 0 && <div className="audition">
+                        <button className="audition-btn" title={(busy ? '取消加载' : playing ? '暂停' : '试听') + ' · ' + p.title}
+                          onClick={() => void preview.toggle(p)}>
+                          {busy ? <Loader2 className="animate-spin" size={18} /> : playing ?
+                            <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
                         </button>
-
-                        {menuOpen && (
-                          <div className="absolute right-0 z-30 mt-1 w-36 overflow-hidden rounded-xl border border-white/12 bg-[#171c2b] py-1 shadow-2xl">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setOpenMenuId(null);
-                                setRenaming(project);
-                              }}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-zinc-200 transition hover:bg-white/8"
-                            >
-                              <Pencil className="h-3.5 w-3.5 text-zinc-400" />
-                              重命名 / 信息
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setOpenMenuId(null);
-                                void onDuplicateProject(project.id);
-                              }}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-zinc-200 transition hover:bg-white/8"
-                            >
-                              <Copy className="h-3.5 w-3.5 text-zinc-400" />
-                              复制项目
-                            </button>
-                            <div className="my-1 h-px bg-white/8" />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setOpenMenuId(null);
-                                setDeleting(project);
-                              }}
-                              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-rose-400 transition hover:bg-rose-500/12"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                              删除项目
-                            </button>
-                          </div>
-                        )}
-                      </div>
+                        {p.dynamics && <div className="wave" title="按音符力度分布定位试听">
+                          <Dynamics values={p.dynamics} />
+                          {active && <div style={{ clipPath: 'inset(0 ' + (100 - 100 * seconds / p.durationSec) + '% 0 0)' }}>
+                            <Dynamics values={p.dynamics} />
+                          </div>}
+                          <input aria-label={p.title + ' 试听进度'} type="range" min={0} max={p.durationSec} step={0.1}
+                            value={seconds} onChange={e => void preview.toggle(p, Number(e.target.value))} />
+                        </div>}
+                        <time>{formatClock(active ? seconds : p.durationSec)}</time>
+                      </div>}
                     </div>
-
-                    {/* Musical Stats Badges */}
-                    <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#0b0e15] px-2 py-1 text-zinc-300">
-                        <Clock className="h-3 w-3 text-indigo-400" />
-                        {formatClock(project.durationSec)}
-                      </span>
-                      <span className="rounded-md bg-[#0b0e15] px-2 py-1">{bpmLabel}</span>
-                      <span className="rounded-md bg-[#0b0e15] px-2 py-1">{meterLabel}</span>
-                      <span className="rounded-md bg-[#0b0e15] px-2 py-1">{project.keySignature}</span>
-                    </div>
-                  </div>
-
-                  {/* Instrument Lineup & Footer */}
-                  <div className="mt-5 border-t border-white/6 pt-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {project.instruments.length === 0 ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
-                            <Sparkles className="h-3 w-3" />
-                            等待 Agent 编配乐器
-                          </span>
-                        ) : (
-                          project.instruments.map((instId) => {
-                            const spec = INSTRUMENT_BY_ID.get(instId);
-                            return (
-                              <span
-                                key={instId}
-                                title={spec ? `${spec.zhName} (${spec.name})` : instId}
-                                style={{
-                                  backgroundColor: spec?.accentBg ?? 'rgba(255,255,255,0.06)',
-                                  borderColor: spec ? `${spec.color}38` : 'rgba(255,255,255,0.1)',
-                                }}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border"
-                              >
-                                <InstrumentIcon instrument={instId} size={15} />
-                              </span>
-                            );
-                          })
-                        )}
-                      </div>
-
-                      <div className="shrink-0 text-right font-mono text-[10px] text-zinc-500">
-                        <div>
-                          {project.trackCount} 轨 · {project.noteCount} 音符
+                    <div className="details">
+                      <div className="title-line">
+                        <h2><button title={[p.title, p.subtitle, p.id].filter(Boolean).join(' · ')}
+                          onClick={() => onOpenProject(p.id)}>{p.title}</button></h2>
+                        <div className="project-actions">
+                          <button className="dots" title={'项目操作 · ' + p.title} aria-expanded={menu}
+                            onClick={() => setOpenMenuId(menu ? null : p.id)}><Ellipsis size={20} /></button>
+                          {menu && <div className="popup">
+                            <button onClick={() => { setOpenMenuId(null); setRenaming(p); }}><Pencil />编辑作品信息</button>
+                            <button onClick={() => void duplicate(p.id)}><Copy />复制项目</button>
+                            <button className="danger" onClick={() => { setOpenMenuId(null); setDeleting(p); }}><Trash2 />删除项目</button>
+                          </div>}
                         </div>
-                        <div className="mt-0.5">{formatRelativeDate(project.updatedAt)}</div>
                       </div>
+                      <p title={metadata + ' · ' + p.totalBars + ' 小节'}>{metadata}</p>
+                      <footer>
+                        <div className="instruments">
+                          {p.instruments.slice(0, 6).map(id => <span key={id} title={INSTRUMENT_BY_ID.get(id)?.zhName}>
+                            <InstrumentIcon instrument={id} size={21} />
+                          </span>)}
+                          {p.instruments.length > 6 && <span
+                            title={p.instruments.slice(6).map(id => INSTRUMENT_BY_ID.get(id)?.zhName).join('、')}
+                            aria-label={`另有 ${p.instruments.length - 6} 种乐器`}
+                          >+{p.instruments.length - 6}</span>}
+                        </div>
+                        <span title={p.totalBars + ' 小节 · ' + p.noteCount + ' 音符'}>{p.trackCount ? p.trackCount + ' 轨' : '等待编配'}</span>
+                        <time dateTime={p.updatedAt} title={new Date(p.updatedAt).toLocaleString()}>{formatRelativeDate(p.updatedAt)}</time>
+                      </footer>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
       </main>
-
-      {/* Modals */}
-      <CreateProjectModal
-        open={createOpen}
-        onClose={() => setCreateOpen(false)}
-        onCreate={onCreateProject}
-      />
-      <RenameProjectModal
-        project={renaming}
-        onClose={() => setRenaming(null)}
-        onSave={onRenameProject}
-      />
-      <DeleteProjectModal
-        project={deleting}
-        onClose={() => setDeleting(null)}
-        onConfirm={onDeleteProject}
-      />
+      {(message || preview.error) && <button className="notification" role="status"
+        onClick={() => { setMessage(''); preview.clearError(); }}>{preview.error || message}<X size={15} /></button>}
+      <CreateProjectModal open={createOpen} onClose={() => setCreateOpen(false)} onCreate={onCreateProject} />
+      <RenameProjectModal project={renaming} onClose={() => setRenaming(null)} onSave={onRenameProject} />
+      <DeleteProjectModal project={deleting} onClose={() => setDeleting(null)} onConfirm={onDeleteProject} />
     </div>
   );
 }
 
 export function SyncBadge({ status }: { status: SyncConnectionState }) {
-  const config =
-    status === 'connected'
-      ? { dot: 'bg-emerald-400', text: '实时同步已连接', cls: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300' }
-      : status === 'connecting'
-        ? { dot: 'bg-amber-400 animate-pulse', text: '同步连接中', cls: 'border-amber-500/25 bg-amber-500/10 text-amber-300' }
-        : { dot: 'bg-rose-400', text: '同步重连中', cls: 'border-rose-500/25 bg-rose-500/10 text-rose-300' };
-
-  return (
-    <div className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${config.cls}`}>
-      <Radio className="h-3 w-3 opacity-80" />
-      <span className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />
-      <span className="hidden sm:inline">{config.text}</span>
-    </div>
-  );
+  const label = status === 'connected' ? '已同步' : status === 'connecting' ? '连接中' : '重连中';
+  return <span className={'sync ' + status} title={'实时同步 · ' + label} role="status"><i />{label}</span>;
 }

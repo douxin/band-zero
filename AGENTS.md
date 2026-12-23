@@ -2,7 +2,11 @@
 
 - `@docs/init-idea.md`：v1 钢琴可行性验证初衷文档（已完成验证）。
 - `@docs/product-spec.md`：v2 数字乐队完整产品设计与技术规格文档。
-- `@.agents/skills/compose-music/SKILL.md`：**作曲 / 编曲 / 改曲标准 Agent Skill（创作或修改作品前请先阅读）**。
+- `@skills/compose-music/SKILL.md`：**作曲 / 编曲 / 改曲的现行项目指南，创作或修改作品前请先阅读**。若工具自动加载了 `.agents/skills/compose-music/` 下的旧版，以本文件和新版指南为准。
+
+## 编曲与配器
+
+**不设固定轨数或乐器数量，取消旧版的 3–7 件乐器要求。** 根据用户意图和音乐需要选择编制，独奏可用一轨，大型配乐可以超过 20 轨。同一音色可分配给多个独立声部，每轨使用唯一 ID。先规划主题、声部进出、高潮与留白，再决定轨数，不为凑数复制音符。配器与混音参阅 `skills/compose-music/references/arrangement-guide.md`。当前可用乐器、音域、混音参数以 `npm run band -- instruments --json` 为准。
 
 ## 目录与运行
 
@@ -15,7 +19,7 @@
 所有面向 Agent 的作曲、轨道增删和局部修改均应通过 `npm run band -- <cmd>` 完成（非交互式、支持 `--json`、自动校验与原子写入）：
 
 ```bash
-# 查看 12 种内置乐器与 11 种鼓件映射
+# 查看全部内置乐器与鼓件映射
 npm run band -- instruments --json
 
 # 项目管理
@@ -35,4 +39,16 @@ npm run band -- score validate <id> --json
 npm run band -- track add <id> --instrument <instId> --name "<轨名>" --file <notes.json> --json
 npm run band -- track remove <id> --track <trackId> --json
 npm run band -- track patch <id> --track <trackId> --mode replace-bars --bars 17-24 --file <patch.json> --json
+```
+
+## 作品封面（按需执行）
+
+**默认只做音乐。** 新建作品、作曲、编曲、改曲、改标题、校验或导出时，不构思封面、不生成图片或提示词、不调用封面命令，保留已有封面。没有自定义封面时，网页自动显示内置图库中的图片，不落盘。
+
+仅当用户明确要求生成、更新、更换或移除某部作品的封面时，读取 `docs/cover.md`，按独立流程处理。若用户同时要求作曲和封面，先完成乐谱校验，再单独处理封面。封面任务禁止改写 `score.json`。仅咨询方案、要求提示词或预览候选图时，不替换当前封面。
+
+```bash
+npm run band -- cover inspect <id> --json
+npm run band -- cover set <id> --file <image.png> --prompt-file <prompt.md> --json
+npm run band -- cover remove <id> --json
 ```

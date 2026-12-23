@@ -19,6 +19,7 @@ interface TrackLaneCanvasProps {
   pxPerBeat: number;
   laneHeight: number;
   viewportWidth: number;
+  headerWidth: number;
   scrollLeft: number;
   playheadBeat: number;
   currentTimeSec: number;
@@ -42,6 +43,7 @@ export function TrackLaneCanvas({
   pxPerBeat,
   laneHeight,
   viewportWidth,
+  headerWidth,
   scrollLeft,
   playheadBeat,
   currentTimeSec,
@@ -103,7 +105,7 @@ export function TrackLaneCanvas({
     return list;
   }, [compiledTrack.sustain, totalBeats]);
 
-  const canvasWidth = Math.max(300, Math.ceil(viewportWidth));
+  const canvasWidth = Math.ceil(viewportWidth);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -123,7 +125,7 @@ export function TrackLaneCanvas({
     ctx.scale(dpr, dpr);
 
     // Clear lane background
-    ctx.fillStyle = '#0c0f17';
+    ctx.fillStyle = '#101216';
     ctx.fillRect(0, 0, canvasWidth, laneHeight);
 
     const startBeatVis = Math.max(0, scrollLeft / pxPerBeat - 2);
@@ -173,14 +175,14 @@ export function TrackLaneCanvas({
     // 2. Vertical bar & beat grid lines
     const firstBar = Math.floor(startBeatVis / beatsPerBar);
     const lastBar = Math.ceil(endBeatVis / beatsPerBar);
-    const showBeatLines = pxPerBeat >= 22;
+    const showBeatLines = pxPerBeat >= 10;
 
     for (let bar = firstBar; bar <= lastBar; bar++) {
       const barBeat = bar * beatsPerBar;
       const xBar = Math.round(barBeat * pxPerBeat - scrollLeft) + 0.5;
 
       if (xBar >= -1 && xBar <= canvasWidth + 1) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.085)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(xBar, 0);
@@ -231,7 +233,7 @@ export function TrackLaneCanvas({
         const laneIdx = drumLaneIndexMap.get(note.drum);
         if (laneIdx === undefined) continue;
         const drumSpec = DRUM_BY_ID.get(note.drum);
-        const cx = note.startBeat * pxPerBeat - scrollLeft + 4;
+        const cx = note.startBeat * pxPerBeat - scrollLeft;
         const cy = (laneIdx + 0.5) * rowH;
 
         const isActive =
@@ -323,7 +325,7 @@ export function TrackLaneCanvas({
           currentTimeSec >= note.startSec - 0.01 &&
           currentTimeSec <= note.endSec + 0.03;
 
-        const fillAlpha = isActive ? 0.98 : 0.38 + note.velocity * 0.56;
+        const fillAlpha = isActive ? 0.98 : 0.53 + note.velocity * 0.45;
 
         ctx.save();
         if (isActive) {
@@ -356,7 +358,7 @@ export function TrackLaneCanvas({
     // 5. Vertical Playhead Line
     const playheadX = playheadBeat * pxPerBeat - scrollLeft;
     if (playheadX >= -2 && playheadX <= canvasWidth + 2) {
-      ctx.strokeStyle = '#f8fafc';
+      ctx.strokeStyle = '#54efb0';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(playheadX, 0);
@@ -411,7 +413,7 @@ export function TrackLaneCanvas({
     const padTop = 8;
     const padBottom = sustainIntervals.length > 0 ? 12 : 8;
     const usableH = laneHeight - padTop - padBottom;
-    const noteH = Math.max(6, Math.min(15, (usableH / (pitchBounds.span + 1)) * 1.15));
+    const noteH = Math.max(4, Math.min(15, (usableH / (pitchBounds.span + 1)) * 1.15));
 
     // Check matching notes intersecting pointer X and Y
     let best: CompiledNoteEvent | null = null;
@@ -459,11 +461,11 @@ export function TrackLaneCanvas({
   return (
     <canvas
       ref={canvasRef}
-      style={{ width: `${canvasWidth}px`, height: `${laneHeight}px` }}
+      style={{ left: headerWidth, width: `${canvasWidth}px`, height: `${laneHeight}px` }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => onHoverNote(null)}
       onClick={handleClick}
-      className="sticky left-0 block cursor-crosshair select-none"
+      className="sticky block cursor-crosshair select-none"
     />
   );
 }

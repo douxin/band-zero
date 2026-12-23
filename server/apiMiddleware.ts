@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { readCover } from './coverStore';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { DRUM_REGISTRY, INSTRUMENT_REGISTRY } from '../src/shared/instruments';
 import { TimeSignatureSchema } from '../src/shared/schema';
@@ -8,6 +10,7 @@ import {
   deleteProject,
   duplicateProject,
   getProject,
+  getScoreFilePath,
   listProjects,
   slugifyProjectId,
   updateProjectMeta,
@@ -36,7 +39,10 @@ export function createBandApiHandler(projectsDir?: string): {
   close: () => Promise<void>;
 } {
   const watcher = new ProjectFileWatcher(projectsDir);
-  void watcher.start();
+  const watching = watcher.start().then(() => true, err => {
+    console.error('Project sync unavailable:', err);
+    return false;
+  });
 
   const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const urlStr = req.url ?? '/';
@@ -62,6 +68,10 @@ export function createBandApiHandler(projectsDir?: string): {
 
         // GET /api/events (SSE)
         if (method === 'GET' && pathname === '/api/events') {
+          if (!await watching) {
+            sendJson(res, 503, { error: 'Project sync unavailable' });
+            return;
+          }
           res.statusCode = 200;
           res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
           res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -86,7 +96,7 @@ export function createBandApiHandler(projectsDir?: string): {
 
         // GET /api/projects
         if (method === 'GET' && pathname === '/api/projects') {
-          const projects = await listProjects(projectsDir);
+          const projects = await listProjects(projectsDir, true);
           sendJson(res, 200, { projects });
           return;
         }
@@ -118,6 +128,21 @@ export function createBandApiHandler(projectsDir?: string): {
             projectsDir
           );
           sendJson(res, 201, { project, summary: buildProjectSummary(project) });
+          return;
+        }
+
+        const coverMatch = /^\/api\/projects\/([^/]+)\/cover$/.exec(pathname);
+        if (method === 'GET' && coverMatch) {
+          const scorePath = getScoreFilePath(decodeURIComponent(coverMatch[1]), projectsDir);
+          const bytes = await readCover(path.dirname(scorePath));
+          if (!bytes) {
+            sendJson(res, 404, { error: 'Custom cover not found' });
+            return;
+          }
+          res.setHeader('Content-Type', 'image/jpeg');
+          res.setHeader('Cache-Control', 'no-store');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.end(bytes);
           return;
         }
 
@@ -204,6 +229,6 @@ export function createBandApiHandler(projectsDir?: string): {
 
   return {
     middleware,
-    close: () => watcher.close(),
+    close: async () => { await watching; await watcher.close(); },
   };
 }

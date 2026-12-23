@@ -11,6 +11,21 @@ export const INSTRUMENT_IDS = [
   'flute',
   'synth-pad',
   'synth-lead',
+  'viola',
+  'contrabass',
+  'pizzicato-strings',
+  'harp',
+  'french-horn',
+  'trumpet',
+  'trombone',
+  'tuba',
+  'oboe',
+  'clarinet',
+  'bassoon',
+  'timpani',
+  'tubular-bells',
+  'glockenspiel',
+  'choir',
 ] as const;
 
 export type InstrumentId = (typeof INSTRUMENT_IDS)[number];
@@ -31,7 +46,7 @@ export const DRUM_IDS = [
 
 export type DrumId = (typeof DRUM_IDS)[number];
 
-export type InstrumentCategory = 'keyboard' | 'plucked' | 'bass' | 'percussion' | 'strings' | 'woodwind' | 'synth';
+export type InstrumentCategory = 'keyboard' | 'plucked' | 'bass' | 'percussion' | 'strings' | 'woodwind' | 'brass' | 'vocal' | 'synth';
 
 export type SynthEngineKind = 'piano-physical' | 'soundfont' | 'synth-pad' | 'synth-lead';
 
@@ -41,6 +56,7 @@ export interface InstrumentSpec {
   zhName: string;
   category: InstrumentCategory;
   categoryLabel: string;
+  /** True only for unpitched drum-kit events using the GM percussion bank. */
   isPercussion: boolean;
   supportsSustain: boolean;
   minMidi: number;
@@ -287,6 +303,141 @@ export const INSTRUMENT_REGISTRY: readonly InstrumentSpec[] = [
     accentBg: 'rgba(45, 212, 191, 0.14)',
     defaultMix: { volume: 0.76, pan: 0.08, reverbSend: 0.24 },
     description: '明亮有穿透力的模拟合成主音，适合电子/Synthwave Hook 与 Solo。',
+  },
+  {
+    id: 'viola', name: 'Viola', zhName: '中提琴',
+    category: 'strings', categoryLabel: '弦乐',
+    minMidi: 48, maxMidi: 88, rangeLabel: 'C3–E6', gmProgram: 41,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#c59ae8', accentBg: 'rgba(197, 154, 232, 0.14)',
+    defaultMix: { volume: 0.71, pan: -0.09, reverbSend: 0.29 },
+    description: '中声部对位、连接高低弦乐。',
+  },
+  {
+    id: 'contrabass', name: 'Contrabass', zhName: '低音提琴',
+    category: 'strings', categoryLabel: '弦乐',
+    minMidi: 28, maxMidi: 60, rangeLabel: 'E1–C4', gmProgram: 43,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#bd9157', accentBg: 'rgba(189, 145, 87, 0.14)',
+    defaultMix: { volume: 0.71, pan: 0.08, reverbSend: 0.13 },
+    description: '以实音记谱，承托低音线与八度加厚。',
+  },
+  {
+    id: 'pizzicato-strings', name: 'Pizzicato Strings', zhName: '拨弦弦乐',
+    category: 'strings', categoryLabel: '弦乐',
+    minMidi: 36, maxMidi: 88, rangeLabel: 'C2–E6', gmProgram: 45,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#ef9bc5', accentBg: 'rgba(239, 155, 197, 0.14)',
+    defaultMix: { volume: 0.69, pan: -0.23, reverbSend: 0.23 },
+    description: '短促的拨奏脉冲、轻巧的节奏型。',
+  },
+  {
+    id: 'harp', name: 'Orchestral Harp', zhName: '竖琴',
+    category: 'plucked', categoryLabel: '弹拨',
+    minMidi: 24, maxMidi: 103, rangeLabel: 'C1–G7', gmProgram: 46,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#63dfb3', accentBg: 'rgba(99, 223, 179, 0.14)',
+    defaultMix: { volume: 0.72, pan: -0.35, reverbSend: 0.35 },
+    description: '分解和弦、滑奏和段落过渡。',
+  },
+  {
+    id: 'french-horn', name: 'French Horn', zhName: '圆号',
+    category: 'brass', categoryLabel: '铜管',
+    minMidi: 34, maxMidi: 77, rangeLabel: 'A#1–F5', gmProgram: 60,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#e5ad56', accentBg: 'rgba(229, 173, 86, 0.14)',
+    defaultMix: { volume: 0.68, pan: -0.27, reverbSend: 0.34 },
+    description: '中音区长线条、和声与主题再现。',
+  },
+  {
+    id: 'trumpet', name: 'Trumpet', zhName: '小号',
+    category: 'brass', categoryLabel: '铜管',
+    minMidi: 54, maxMidi: 82, rangeLabel: 'F#3–A#5', gmProgram: 56,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#ffd364', accentBg: 'rgba(255, 211, 100, 0.14)',
+    defaultMix: { volume: 0.62, pan: 0.19, reverbSend: 0.27 },
+    description: '高音区号角动机与高潮重音。',
+  },
+  {
+    id: 'trombone', name: 'Trombone', zhName: '长号',
+    category: 'brass', categoryLabel: '铜管',
+    minMidi: 40, maxMidi: 72, rangeLabel: 'E2–C5', gmProgram: 57,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#ef9663', accentBg: 'rgba(239, 150, 99, 0.14)',
+    defaultMix: { volume: 0.7, pan: 0.29, reverbSend: 0.26 },
+    description: '中低音和声与有力的节奏重音。',
+  },
+  {
+    id: 'tuba', name: 'Tuba', zhName: '大号',
+    category: 'brass', categoryLabel: '铜管',
+    minMidi: 28, maxMidi: 58, rangeLabel: 'E1–A#3', gmProgram: 58,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#cb8757', accentBg: 'rgba(203, 135, 87, 0.14)',
+    defaultMix: { volume: 0.66, pan: 0.14, reverbSend: 0.16 },
+    description: '铜管低音基础与宽阔的终止式。',
+  },
+  {
+    id: 'oboe', name: 'Oboe', zhName: '双簧管',
+    category: 'woodwind', categoryLabel: '木管',
+    minMidi: 58, maxMidi: 91, rangeLabel: 'A#3–G6', gmProgram: 68,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#5dcdd5', accentBg: 'rgba(93, 205, 213, 0.14)',
+    defaultMix: { volume: 0.65, pan: -0.12, reverbSend: 0.3 },
+    description: '清晰的独奏旋律与木管问答。',
+  },
+  {
+    id: 'clarinet', name: 'Clarinet', zhName: '单簧管',
+    category: 'woodwind', categoryLabel: '木管',
+    minMidi: 50, maxMidi: 91, rangeLabel: 'D3–G6', gmProgram: 71,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#66aee9', accentBg: 'rgba(102, 174, 233, 0.14)',
+    defaultMix: { volume: 0.69, pan: 0.21, reverbSend: 0.29 },
+    description: '温暖的低音区与流动的中高音旋律。',
+  },
+  {
+    id: 'bassoon', name: 'Bassoon', zhName: '大管',
+    category: 'woodwind', categoryLabel: '木管',
+    minMidi: 34, maxMidi: 75, rangeLabel: 'A#1–D#5', gmProgram: 70,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#88b7bd', accentBg: 'rgba(136, 183, 189, 0.14)',
+    defaultMix: { volume: 0.67, pan: 0.32, reverbSend: 0.24 },
+    description: '木管低声部、低音对位和跳进。',
+  },
+  {
+    id: 'timpani', name: 'Timpani', zhName: '定音鼓',
+    category: 'percussion', categoryLabel: '有音高打击乐',
+    minMidi: 38, maxMidi: 57, rangeLabel: 'D2–A3', gmProgram: 47,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#ec836f', accentBg: 'rgba(236, 131, 111, 0.14)',
+    defaultMix: { volume: 0.72, pan: 0.06, reverbSend: 0.22 },
+    description: '用音高写重击和滚奏，适合强调根音或属音。',
+  },
+  {
+    id: 'tubular-bells', name: 'Tubular Bells', zhName: '管钟',
+    category: 'percussion', categoryLabel: '有音高打击乐',
+    minMidi: 60, maxMidi: 77, rangeLabel: 'C4–F5', gmProgram: 14,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#e2cb87', accentBg: 'rgba(226, 203, 135, 0.14)',
+    defaultMix: { volume: 0.61, pan: 0.35, reverbSend: 0.39 },
+    description: '长余音钟声，突出段落转折。',
+  },
+  {
+    id: 'glockenspiel', name: 'Glockenspiel', zhName: '钟琴',
+    category: 'percussion', categoryLabel: '有音高打击乐',
+    minMidi: 79, maxMidi: 108, rangeLabel: 'G5–C8', gmProgram: 9,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#a1e6ff', accentBg: 'rgba(161, 230, 255, 0.14)',
+    defaultMix: { volume: 0.57, pan: -0.32, reverbSend: 0.33 },
+    description: '高音闪光、旋律点缀与八度加色。',
+  },
+  {
+    id: 'choir', name: 'Choir Aahs', zhName: '合唱团',
+    category: 'vocal', categoryLabel: '人声',
+    minMidi: 40, maxMidi: 84, rangeLabel: 'E2–C6', gmProgram: 52,
+    engine: 'soundfont', isPercussion: false, supportsSustain: false,
+    color: '#cdacff', accentBg: 'rgba(205, 172, 255, 0.14)',
+    defaultMix: { volume: 0.6, pan: 0, reverbSend: 0.45 },
+    description: '无词元音合唱，适合分声部长音与和声。',
   },
 ];
 

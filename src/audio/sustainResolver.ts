@@ -18,6 +18,8 @@ export function resolveSustainedNoteSpans(
 ): ScheduledNoteSpan[] {
   if (notes.length === 0) return [];
 
+  // Microtiming can reverse chronological order within a chord or across beats.
+  notes = [...notes].sort((a, b) => a.startSec - b.startSec);
   const sortedSustain = supportsSustain
     ? [...sustainEvents].sort((a, b) => a.timeSec - b.timeSec)
     : [];

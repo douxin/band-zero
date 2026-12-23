@@ -1,7 +1,25 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { X, AlertTriangle } from 'lucide-react';
 import type { CreateProjectPayload } from '../../api/client';
 import type { ProjectSummary } from '../../shared/schema';
+
+function Dialog({ children, onClose, busy }: { children: ReactNode; onClose: () => void; busy: boolean }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    dialog.showModal();
+    dialog.querySelector('input')?.focus();
+    return () => dialog.close();
+  }, []);
+  return (
+    <dialog ref={ref} className="project-dialog" onCancel={event => {
+      event.preventDefault();
+      if (!busy) onClose();
+    }}>
+      {children}
+    </dialog>
+  );
+}
 
 function makeSlug(text: string): string {
   const ascii = text
@@ -87,18 +105,19 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#121620] shadow-2xl">
+    <Dialog onClose={onClose} busy={submitting}>
+      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#191b1f] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold text-zinc-100">新建作品项目</h2>
+            <h2 className="text-base font-semibold text-zinc-100">新建项目</h2>
             <p className="mt-0.5 text-xs text-zinc-400">
-              创建后可在外部 Agent（pi / codex / antigravity）中为此项目编曲
+              创建后，在项目目录中让 Agent 为这部作品编曲。
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label="关闭"
             className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-white/6 hover:text-zinc-200"
           >
             <X className="h-4 w-4" />
@@ -114,7 +133,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="例如：夏夜星海 / Neon Boulevard"
-              className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-lg border border-white/10 bg-[#101114] px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-emerald-400/70 focus:ring-2 focus:ring-emerald-400/20"
             />
           </div>
 
@@ -131,7 +150,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
                   setId(e.target.value.toLowerCase());
                 }}
                 placeholder="kebab-case 自动生成"
-                className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3 py-2 font-mono text-xs text-zinc-200 placeholder-zinc-500 outline-none transition focus:border-indigo-500/60"
+                className="w-full rounded-lg border border-white/10 bg-[#101114] px-3 py-2 font-mono text-xs text-zinc-200 placeholder-zinc-500 outline-none transition focus:border-emerald-400/70"
               />
             </div>
 
@@ -142,7 +161,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
                 placeholder="City Pop / 影视配乐 / 爵士"
-                className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500/60"
+                className="w-full rounded-lg border border-white/10 bg-[#101114] px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-emerald-400/70"
               />
             </div>
           </div>
@@ -154,7 +173,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="可选：简要描述乐曲氛围或编配思路"
-              className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500/60"
+              className="w-full rounded-lg border border-white/10 bg-[#101114] px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-emerald-400/70"
             />
           </div>
 
@@ -164,10 +183,10 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
               <input
                 type="number"
                 min={20}
-                max={300}
+                max={320}
                 value={bpm}
                 onChange={(e) => setBpm(Number(e.target.value))}
-                className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+                className="w-full rounded-lg border border-white/10 bg-[#101114] px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
               />
             </div>
             <div>
@@ -175,7 +194,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
               <select
                 value={meter}
                 onChange={(e) => setMeter(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+                className="w-full rounded-lg border border-white/10 bg-[#101114] px-3 py-2 font-mono text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
               >
                 <option value="4/4">4/4</option>
                 <option value="3/4">3/4</option>
@@ -191,7 +210,7 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
                 value={keySignature}
                 onChange={(e) => setKeySignature(e.target.value)}
                 placeholder="C major"
-                className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3 py-2 text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+                className="w-full rounded-lg border border-white/10 bg-[#101114] px-3 py-2 text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
               />
             </div>
           </div>
@@ -213,14 +232,14 @@ export function CreateProjectModal({ open, onClose, onCreate }: CreateProjectMod
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-500 px-4 py-2 text-xs font-medium text-white shadow-sm shadow-indigo-500/20 transition hover:bg-indigo-400 disabled:opacity-50"
+              className="primary"
             >
               {submitting ? '创建中...' : '创建项目'}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </Dialog>
   );
 }
 
@@ -272,13 +291,14 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#121620] shadow-2xl">
+    <Dialog onClose={onClose} busy={saving}>
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#191b1f] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
           <h2 className="text-base font-semibold text-zinc-100">编辑作品信息</h2>
           <button
             type="button"
             onClick={onClose}
+            aria-label="关闭"
             className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-white/6 hover:text-zinc-200"
           >
             <X className="h-4 w-4" />
@@ -293,7 +313,7 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
               autoFocus
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+              className="w-full rounded-lg border border-white/10 bg-[#101114] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
             />
           </div>
           <div>
@@ -302,7 +322,7 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
               type="text"
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+              className="w-full rounded-lg border border-white/10 bg-[#101114] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
             />
           </div>
           <div>
@@ -311,7 +331,7 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
               type="text"
               value={genre}
               onChange={(e) => setGenre(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#0b0e15] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-indigo-500/60"
+              className="w-full rounded-lg border border-white/10 bg-[#101114] px-3.5 py-2 text-sm text-zinc-100 outline-none focus:border-emerald-400/70"
             />
           </div>
 
@@ -332,14 +352,14 @@ export function RenameProjectModal({ project, onClose, onSave }: RenameProjectMo
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-indigo-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-400 disabled:opacity-50"
+              className="primary"
             >
               {saving ? '保存中...' : '保存修改'}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </Dialog>
   );
 }
 
@@ -351,6 +371,8 @@ interface DeleteProjectModalProps {
 
 export function DeleteProjectModal({ project, onClose, onConfirm }: DeleteProjectModalProps) {
   const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => setError(''), [project]);
 
   if (!project) return null;
 
@@ -359,14 +381,16 @@ export function DeleteProjectModal({ project, onClose, onConfirm }: DeleteProjec
     try {
       await onConfirm(project.id);
       onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "删除失败，请重试");
     } finally {
       setDeleting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#121620] p-6 shadow-2xl">
+    <Dialog onClose={onClose} busy={deleting}>
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#191b1f] p-6 shadow-2xl">
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
             <AlertTriangle className="h-5 w-5" />
@@ -383,6 +407,7 @@ export function DeleteProjectModal({ project, onClose, onConfirm }: DeleteProjec
           </div>
         </div>
 
+        {error && <p role="alert" className="error-line">{error}</p>}
         <div className="mt-6 flex justify-end gap-2.5">
           <button
             type="button"
@@ -401,6 +426,6 @@ export function DeleteProjectModal({ project, onClose, onConfirm }: DeleteProjec
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }

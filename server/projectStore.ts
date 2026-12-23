@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { inspectCover } from './coverStore';
 import {
   ProjectIdSchema,
   type ProjectSummary,
@@ -25,7 +26,7 @@ export async function ensureProjectsDir(projectsDir?: string): Promise<string> {
   return dir;
 }
 
-export async function listProjects(projectsDir?: string): Promise<ProjectSummary[]> {
+export async function listProjects(projectsDir?: string, includeDynamics = false): Promise<ProjectSummary[]> {
   const dir = await ensureProjectsDir(projectsDir);
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const summaries: ProjectSummary[] = [];
@@ -40,8 +41,13 @@ export async function listProjects(projectsDir?: string): Promise<ProjectSummary
       const rawText = await fs.readFile(scorePath, 'utf-8');
       const rawJson = JSON.parse(rawText);
       const validation = validateScoreDetailed(rawJson);
-      if (validation.valid && validation.score) {
-        summaries.push(buildProjectSummary(validation.score));
+      if (validation.valid && validation.score?.id === entry.name) {
+        const summary = buildProjectSummary(validation.score, includeDynamics);
+        if (includeDynamics) {
+          const cover = await inspectCover(path.dirname(scorePath)).catch(() => null);
+          summary.coverVersion = cover?.version;
+        }
+        summaries.push(summary);
       }
     } catch {
       // Skip malformed or incomplete directories gracefully
@@ -66,6 +72,9 @@ export async function getProject(projectId: string, projectsDir?: string): Promi
         `Project "${projectId}" failed validation: ${validation.errors.map((e) => `${e.path}: ${e.message}`).join('; ')}`
       );
     }
+    if (validation.score.id !== parsedId.data) {
+      throw new Error('Project ID in score.json must match its directory');
+    }
     return validation.score;
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
@@ -78,7 +87,7 @@ export async function getProject(projectId: string, projectsDir?: string): Promi
 export async function writeProjectAtomic(
   scoreInput: Score,
   projectsDir?: string,
-  options?: { preserveUpdatedAt?: boolean }
+  options?: { preserveUpdatedAt?: boolean; createOnly?: boolean }
 ): Promise<Score> {
   const validation = validateScoreDetailed(scoreInput);
   if (!validation.valid || !validation.score) {
@@ -109,8 +118,17 @@ export async function writeProjectAtomic(
   );
 
   const payload = JSON.stringify(normalized, null, 2) + '\n';
-  await fs.writeFile(tmpPath, payload, 'utf-8');
-  await fs.rename(tmpPath, targetPath);
+  try {
+    await fs.writeFile(tmpPath, payload, 'utf-8');
+    // An atomic create must never overwrite a concurrent create or an Agent's first save.
+    if (options?.createOnly) await fs.link(tmpPath, targetPath);
+    else await fs.rename(tmpPath, targetPath);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'EEXIST') throw new Error('Project already exists: ' + normalized.id);
+    throw err;
+  } finally {
+    await fs.rm(tmpPath, { force: true });
+  }
 
   return normalized;
 }
@@ -158,7 +176,7 @@ export async function createEmptyProject(
     tracks: [],
   };
 
-  return writeProjectAtomic(score, projectsDir, { preserveUpdatedAt: true });
+  return writeProjectAtomic(score, projectsDir, { preserveUpdatedAt: true, createOnly: true });
 }
 
 export interface UpdateProjectMetaInput {
@@ -231,7 +249,7 @@ export async function duplicateProject(
     },
   };
 
-  return writeProjectAtomic(cloned, projectsDir, { preserveUpdatedAt: true });
+  return writeProjectAtomic(cloned, projectsDir, { preserveUpdatedAt: true, createOnly: true });
 }
 
 export async function deleteProject(projectId: string, projectsDir?: string): Promise<boolean> {

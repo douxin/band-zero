@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import process from 'node:process';
+import path from 'node:path';
+import { inspectCover, setCover, removeCover } from '../server/coverStore';
 import {
   createEmptyProject,
   deleteProject,
@@ -151,7 +153,10 @@ function extractNotesAndControls(input: unknown): {
   }
   if (input && typeof input === 'object') {
     const obj = input as Record<string, unknown>;
-    const rawNotes = Array.isArray(obj.notes) ? obj.notes : [];
+    if (!Array.isArray(obj.notes)) {
+      throw new Error('Missing notes array. Pass explicit notes: [] to clear a track.');
+    }
+    const rawNotes = obj.notes;
     const notes = rawNotes.map((item) => NoteEventSchema.parse(item));
     const rawSustain =
       obj.controls && typeof obj.controls === 'object' && Array.isArray((obj.controls as Record<string, unknown>).sustain)
@@ -182,7 +187,7 @@ Usage:
 
 Commands:
   instruments [--json]
-      List all 12 built-in instruments, ranges, and 11 drum pieces.
+      List all built-in instruments, ranges, and drum pieces.
 
   project list [--json]
       List all existing projects under projects/.
@@ -193,6 +198,15 @@ Commands:
 
   project delete <id> [--json]
       Delete a project permanently.
+
+  cover inspect <id> [--json]
+      Check for a custom cover. No image generation.
+
+  cover set <id> --file <image> [--prompt-file <text.md>] [--json]
+      Install a PNG, JPEG or WebP as a 2:1 cover via FFmpeg. Only on explicit request.
+
+  cover remove <id> [--json]
+      Remove the custom image and prompt, returning to the bundled artwork.
 
   score summary <id> [--json]
       Print a compact token-efficient overview (sections, tracks, bar spans, ranges).
@@ -237,20 +251,47 @@ async function run(): Promise<void> {
 
   // 1. instruments
   if (cmd === 'instruments') {
-    const payload = { instruments: INSTRUMENT_REGISTRY, drums: DRUM_REGISTRY };
+    const arrangement = {
+      guide: 'skills/compose-music/SKILL.md',
+      trackPolicy: 'No fixed ensemble size. Use independent parts as needed. Instruments may repeat with unique track IDs.',
+      pitchPolicy: 'Only drum-kit uses drum IDs. Use concert pitch for all other instruments, including timpani and bells.',
+    };
+    const payload = { instruments: INSTRUMENT_REGISTRY, drums: DRUM_REGISTRY, arrangement };
     const lines = [
-      'Built-in Instruments (12):',
+      arrangement.trackPolicy,
+      arrangement.pitchPolicy,
+      `Built-in Instruments (${INSTRUMENT_REGISTRY.length}):`,
       ...INSTRUMENT_REGISTRY.map(
         (i) =>
           `  - ${i.id.padEnd(18)} ${i.name.padEnd(18)} (${i.zhName}) | ${i.rangeLabel.padEnd(9)} | sustain=${i.supportsSustain ? 'yes' : 'no'} | engine=${i.engine}`
       ),
       '',
-      'Drum Kit Pieces (11, for instrument="drum-kit"):',
+      `Drum Kit Pieces (${DRUM_REGISTRY.length}, for instrument="drum-kit"):`,
       ...DRUM_REGISTRY.map(
         (d) => `  - ${d.id.padEnd(14)} [${d.shortLabel}] ${d.name} (${d.zhName}) | MIDI ${d.midi}`
       ),
     ];
     printOutput(asJson, payload, lines.join('\n'));
+    return;
+  }
+
+  if (cmd === 'cover') {
+    const id = ProjectIdSchema.parse(arg1);
+    if (!await getProject(id)) throw new Error('Project not found: ' + id);
+    const dir = path.dirname(getScoreFilePath(id));
+    if (sub === 'set') {
+      const file = getStr(flags, 'file', 'f');
+      if (!file) throw new Error('cover set requires --file <image>');
+      const prompt = getStr(flags, 'prompt-file');
+      if ('prompt-file' in flags && !prompt) throw new Error('Expected a path after --prompt-file');
+      await setCover(dir, file, prompt);
+    } else if (sub === 'remove') {
+      await removeCover(dir);
+    } else if (sub !== 'inspect') {
+      throw new Error('Use cover inspect, set or remove');
+    }
+    const cover = await inspectCover(dir);
+    printOutput(asJson, { ok: true, id, ...cover }, id + ': ' + (cover.file ?? 'bundled artwork'));
     return;
   }
 
@@ -644,12 +685,10 @@ async function run(): Promise<void> {
 
       if (mode !== 'remove-bars') {
         const fileFlag = getStr(flags, 'file', 'f');
-        if (fileFlag || !process.stdin.isTTY) {
-          const extracted = extractNotesAndControls(await readJsonInput(fileFlag));
-          incomingNotes = extracted.notes;
-          incomingSustain = extracted.sustain;
-          incomingMix = extracted.mix;
-        }
+        const extracted = extractNotesAndControls(await readJsonInput(fileFlag));
+        incomingNotes = extracted.notes;
+        incomingSustain = extracted.sustain;
+        incomingMix = extracted.mix;
       }
 
       if (mode === 'replace') {
@@ -667,6 +706,11 @@ async function run(): Promise<void> {
       } else if (mode === 'replace-bars' || mode === 'remove-bars') {
         if (!barsFlag) throw new Error(`--bars <start-end> is required for --mode ${mode}`);
         const range = parseBarsRange(barsFlag, tl.beatsPerBar);
+        const outside = (beat: number) => beat < range.startBeat - 1e-4 || beat >= range.endBeat - 1e-4;
+        if (incomingNotes.some(n => outside(n.startBeat)) ||
+            incomingSustain?.some(s => outside(s.beat) && !(s.beat === range.endBeat && !s.down))) {
+          throw new Error('Patch starts outside --bars. Use absolute beat positions within the selected bars.');
+        }
         const keptNotes = currentTrack.notes.filter(
           (n) => n.startBeat < range.startBeat - 1e-4 || n.startBeat >= range.endBeat - 1e-4
         );

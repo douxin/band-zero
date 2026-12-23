@@ -7,7 +7,7 @@ interface InstrumentIconProps extends SVGProps<SVGSVGElement> {
 }
 
 /**
- * Custom crisp vector icon set for all 12 built-in digital band instruments.
+ * Vector icons shared by the library and score lanes.
  */
 export function InstrumentIcon({ instrument, size = 20, className = '', style, ...rest }: InstrumentIconProps) {
   const spec = INSTRUMENT_BY_ID.get(instrument);
@@ -108,6 +108,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'viola':
     case 'violin':
       return (
         <svg {...common}>
@@ -118,6 +119,7 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'contrabass':
     case 'cello':
       return (
         <svg {...common}>
@@ -139,6 +141,85 @@ export function InstrumentIcon({ instrument, size = 20, className = '', style, .
         </svg>
       );
 
+    case 'pizzicato-strings':
+      return (
+        <svg {...common}>
+          <path d="M5 3v18M10 3l3 9-3 9M17 3v18M20 9l2-2m-2 6h2" />
+          <circle cx="13" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+      );
+    case 'harp':
+      return (
+        <svg {...common}>
+          <path d="M4 3q5 5 10 2t6 2Q18 17 7 21H4ZM4 18h7M8 6v12m4-12v10m4-11v7" />
+        </svg>
+      );
+    case 'french-horn':
+      return (
+        <svg {...common}>
+          <circle cx="9.5" cy="14" r="7" />
+          <circle cx="9.5" cy="14" r="3.3" />
+          <path d="M10 7q7 0 11-4v11l-5-2M6 8 4 4M2 5l4-2" />
+        </svg>
+      );
+    case 'trumpet':
+      return (
+        <svg {...common}>
+          <path d="M2 10h13l6-4v11l-6-4H7a2 2 0 0 0 0 4h6v-7M7 7v3m3-3v3m3-3v3M2 9v2" />
+        </svg>
+      );
+    case 'trombone':
+      return (
+        <svg {...common}>
+          <path d="M2 10h14l5-4v8l-5-2H8a3 3 0 0 0 0 6h10a2 2 0 0 0 0-4H9m2 0v4M2 9v2" />
+        </svg>
+      );
+    case 'tuba':
+      return (
+        <svg {...common}>
+          <path d="M3 3h11l-4 6v7a2 2 0 1 0 4 0V9a3 3 0 0 1 6 0v6a7 7 0 0 1-14 0V9ZM10 12h7m-7 3h7" />
+        </svg>
+      );
+    case 'oboe':
+    case 'clarinet':
+      return (
+        <svg {...common}>
+          <path d="M15 6l3 3-9 10-1 3-6-6 3-1ZM17 7l4-4M12 10l2 2m-5 1 2 2m-5 1 2 2" />
+          {instrument === 'clarinet' && <path d="M18 5l1 1m-6 2 3 3" />}
+        </svg>
+      );
+    case 'bassoon':
+      return (
+        <svg {...common}>
+          <path d="M6 3h5v15h3V8h3v11q0 2-2 2H8q-2 0-2-2ZM15 8q0-4 6-3M7 8h3m-3 4h3" />
+        </svg>
+      );
+    case 'timpani':
+      return (
+        <svg {...common}>
+          <path d="M3 9h18a9 9 0 0 1-18 0ZM7 17l-2 4m12-4 2 4M5 2l5 5m9-5-5 5" />
+          <circle cx="10" cy="7" r="1" /><circle cx="14" cy="7" r="1" />
+        </svg>
+      );
+    case 'tubular-bells':
+      return (
+        <svg {...common}>
+          <path d="M3 3h18M5 4v17h4V4m1 0v14h4V4m1 0v11h4V4" />
+        </svg>
+      );
+    case 'glockenspiel':
+      return (
+        <svg {...common}>
+          <path d="M3 4h4v16H3zM10 6h4v12h-4zM17 8h4v8h-4zM7 10h3m4 0h3M7 14h3m4 0h3" />
+        </svg>
+      );
+    case 'choir':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="7" r="3" /><circle cx="4.5" cy="9" r="2" /><circle cx="19.5" cy="9" r="2" />
+          <path d="M2 18v-3q1-2 3-2m17 5v-3q-1-2-3-2M7 13l5 2 5-2v6l-5 2-5-2ZM12 15v6" />
+        </svg>
+      );
     case 'synth-pad':
       return (
         <svg {...common}>
